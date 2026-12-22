@@ -77,13 +77,14 @@ test("整个节点做成链接：没有格式时和以前一样", () => {
   assert.equal(unlinkText("[[笔记|普通文字]]", "笔记"), "普通文字");
 });
 
-test("链接到笔记：标题改成文件名，保留开头的任务框和标记", () => {
-  assert.equal(linkTitleText("普通文字", "笔记"), "[[笔记]]");
-  assert.equal(linkTitleText("**粗体**和颜色", "笔记"), "[[笔记]]");
-  assert.equal(linkTitleText("⭐ 旧标题", "文件 甲"), "⭐ [[文件 甲]]");
-  assert.equal(linkTitleText("[ ] ⭐ 待办", "文件"), "[ ] ⭐ [[文件]]");
-  assert.deepEqual(wikilinkOf("⭐ [[文件 甲]]"), { target: "文件 甲", alias: undefined });
-  assert.deepEqual(wikilinkOf("[ ] ⭐ [[文件]]"), { target: "文件", alias: undefined });
+test("链接到笔记：保留原文字，文件名用斜杠追加在后面，开头的任务框和标记留在外面", () => {
+  assert.equal(linkTitleText("普通文字", "笔记"), "[[笔记|普通文字/笔记]]");
+  assert.equal(linkTitleText("**粗体**和颜色", "笔记"), "**[[笔记|粗体]]**[[笔记|和颜色/笔记]]");
+  assert.equal(linkTitleText("⭐ 旧标题", "文件 甲"), "⭐ [[文件 甲|旧标题/文件 甲]]");
+  assert.equal(linkTitleText("[ ] ⭐ 待办", "文件"), "[ ] ⭐ [[文件|待办/文件]]");
+  assert.equal(linkTitleText("", "文件"), "[[文件]]");
+  assert.deepEqual(wikilinkOf("⭐ [[文件 甲|旧标题/文件 甲]]"), { target: "文件 甲", alias: "旧标题/文件 甲" });
+  assert.deepEqual(wikilinkOf("[ ] ⭐ [[文件|待办/文件]]"), { target: "文件", alias: "待办/文件" });
 });
 
 test("加粗、高亮颜色、斜体留在链接外面", () => {

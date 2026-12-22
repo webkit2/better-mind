@@ -2716,9 +2716,10 @@ export class MindMapCanvas {
       if (link) {
         el.classList.add("is-linked");
         el.dataset.link = link.target;
-        // 「链接到笔记」后节点标题就是文件名：放不下时由样式用省略号截断
+        // 「链接到笔记」后的标题（文件名，或“原文字/文件名”）：放不下时由样式用省略号截断
         const body = splitMarkers(node.text).rest.replace(/^\[( |x|X)\]\s+/, "");
-        el.classList.toggle("is-link-title", plainText(body) === link.target);
+        const shown = plainText(body);
+        el.classList.toggle("is-link-title", shown === link.target || shown.endsWith(`/${link.target}`));
       } else if (el.dataset.link) {
         delete el.dataset.link;
       }
@@ -13585,7 +13586,7 @@ export class MindMapCanvas {
 
   // ---------- 节点 ⇄ 笔记 ----------
 
-  /** 已链接：弹菜单（打开 / 取消链接）；未链接：挑一篇笔记或新建，把标题变成链接文件的文件名 [[笔记]] */
+  /** 已链接：弹菜单（打开 / 取消链接）；未链接：挑一篇笔记或新建，把标题变成链接并把「/文件名」追加在原文字后 */
   async linkSelectedToNote(): Promise<void> {
     // 正在编辑：链接选中的那段字（没选中就是整个节点）。⌘K 绑在命令上时也走这里
     if (this.editing) return this.linkEditSelection();

@@ -341,13 +341,15 @@ export function linkWholeText(text: string, target: string): string {
 }
 
 /**
- * 「链接到笔记」把整个节点做成链接时，标题改成笔记名（文件名）：只保留开头的任务框和 emoji 标记，
- * 原因标题里的文字和行内格式都不再保留。文件名与显示文字相同，所以直接写成 [[笔记]]。
+ * 「链接到笔记」把整个节点做成指向 target 的链接：保留原文字（含行内格式），文件名用 `/` 追加在后面。
+ * 开头已有的任务框和 emoji 标记留在链接外面；空标题只显示文件名，不加前导 `/`。
  */
 export function linkTitleText(text: string, target: string): string {
   const { markers, rest } = splitMarkers(text);
   const task = /^\[( |x|X)\]\s+/.exec(rest)?.[0] ?? "";
-  return joinMarkers(markers, task + linkWholeText(target, target));
+  const body = rest.slice(task.length);
+  const title = body.trim() ? `${body}/${target}` : target;
+  return joinMarkers(markers, task + linkWholeText(title, target));
 }
 
 /**
