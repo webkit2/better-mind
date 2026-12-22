@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { mergeLayout, moveItem, moveTo, NODEBAR_DEFAULT, nodebarDefault, sameAsDefault, visibleSeps } from "../../src/bar-layout";
 
-test("没存过：就是默认清单，可选按钮默认不显示", () => {
+test("没存过：就是默认清单，可选按钮默认不显示，添加关联线默认显示", () => {
   const l = mergeLayout(undefined, NODEBAR_DEFAULT);
   assert.equal(l.length, NODEBAR_DEFAULT.length);
-  assert.deepEqual(l.filter((x) => !x.on).map((x) => x.id), ["fontSize", "media", "rel", "table", "fold", "moveUp", "moveDown"]);
+  assert.deepEqual(l.filter((x) => !x.on).map((x) => x.id), ["fontSize", "media", "table", "fold", "moveUp", "moveDown"]);
+  assert.equal(l.find((x) => x.id === "rel")?.on, true);
   assert.ok(sameAsDefault(l, NODEBAR_DEFAULT));
 });
 
