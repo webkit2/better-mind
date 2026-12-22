@@ -15,7 +15,7 @@ import { assignReviewIds, deckIdOf, extractCards, type MapCard, newReviewId, REV
 
 export interface ReviewHost {
   app: App;
-  /** 插件文件夹（.obsidian/plugins/gogoga-mindmap） */
+  /** 插件文件夹（.obsidian/plugins/better-mindmap） */
   dir: string;
   prefs(): ReviewPrefs;
   rootRule(): RootRule;

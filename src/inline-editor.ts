@@ -73,7 +73,7 @@ function currentAddon(): InlineEditorAddon | null {
     return addonSource?.() ?? null;
   } catch (e) {
     // 对方插件改了内部结构：不接它照常编辑，别让编辑框建不起来
-    console.warn("[gogoga-mindmap] editor addon failed, editing without it", e);
+    console.warn("[better-mindmap] editor addon failed, editing without it", e);
     return null;
   }
 }

@@ -35,10 +35,10 @@ import { maxHeading } from "./heading-limit";
 
 /**
  * 脑图视图的类型名。一直用的是 "mindmap"，但 Mind Map（lynchjames）等插件也叫这个名字：
- * 它先加载时 Obsidian 不让重复登记，整个插件会加载失败（#34）。那时改用 gogoga-mindmap（main.ts 里登记时决定）
+ * 它先加载时 Obsidian 不让重复登记，整个插件会加载失败（#34）。那时改用 better-mindmap（main.ts 里登记时决定）
  */
 export let VIEW_TYPE_MINDMAP = "mindmap";
-export const VIEW_TYPE_MINDMAP_FALLBACK = "gogoga-mindmap";
+export const VIEW_TYPE_MINDMAP_FALLBACK = "better-mindmap";
 export function useFallbackViewType(): void {
   VIEW_TYPE_MINDMAP = VIEW_TYPE_MINDMAP_FALLBACK;
 }
@@ -1143,7 +1143,7 @@ export class MindMapView extends TextFileView implements ExcerptTarget {
       if (!file) throw e;
       // 按路径记下的状态（视口、锁定、备注……）坏了让图打不开：丢掉这些记录，按默认样子再打开一次。
       // 文件内容一点不动（B 站 FORMORE 2026-11-11：复杂的图点开就闪退，建个副本就能打开）
-      console.error("gogoga-mindmap: saved view state of", file.path, "broke opening it; reset", e);
+      console.error("better-mindmap: saved view state of", file.path, "broke opening it; reset", e);
       this.restoringViewport = false;
       this.plugin.forgetFileState(file.path);
       this.canvas?.resetView();

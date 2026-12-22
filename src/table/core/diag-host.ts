@@ -22,7 +22,7 @@ const pluginsOf = (app: App) => (app as unknown as { plugins: PluginsApi }).plug
 /** 另一个 gogoga 插件的诊断实例（两个插件的事件合起来才看得出谁写的） */
 export function peerDiags(app: App, self: Diag): Diag[] {
   const out: Diag[] = [];
-  for (const id of ["gogoga-mindmap", "gogoga-table"]) {
+  for (const id of ["better-mindmap", "gogoga-table"]) {
     const d = pluginsOf(app).plugins[id]?.diag;
     if (d && d !== self) out.push(d);
   }

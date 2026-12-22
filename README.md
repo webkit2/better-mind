@@ -62,7 +62,7 @@ Settings → Community plugins → turn off **Restricted mode** → **Browse**, 
 For offline machines (such as a company network) or to pin a specific version:
 
 1. Open the [Releases page](https://github.com/JackWeiGogoga/gogoga-mindmap/releases/latest) and download the three files `main.js`, `manifest.json`, `styles.css` under **Assets**. **Don't download the Source code archives**: they are the source code, which Obsidian can't load.
-2. In your vault's folder, go to `.obsidian/plugins/`, create a folder named `gogoga-mindmap`, and put the files in it, so you end up with paths like `<vault>/.obsidian/plugins/gogoga-mindmap/main.js`.
+2. In your vault's folder, go to `.obsidian/plugins/`, create a folder named `better-mindmap`, and put the files in it, so you end up with paths like `<vault>/.obsidian/plugins/better-mindmap/main.js`.
    - `.obsidian` is a hidden folder: press `⌘ ⇧ .` in Finder on macOS; on Windows, tick **Hidden items** under **View** in File Explorer.
 3. Restart Obsidian (or click the refresh button under Settings → Community plugins), then enable **better-mind** in the list of installed plugins.
 
@@ -113,7 +113,7 @@ Every feature is described in detail below; open a category to read it.
 
 Any note can hold a small mind map: write a `mindmap` code block with the same Markdown a mind map note uses. It renders in Reading view and Live Preview, and you can edit it in place (click the pencil or double-click a node).
 
-The block can also be named `gogoga-mindmap`; it works the same. If you also use Markmind, which claims `mindmap` blocks too, turn off "Render ```mindmap code blocks" in settings to leave `mindmap` to Markmind and use `gogoga-mindmap` for your own maps.
+The block can also be named `better-mindmap`; it works the same. If you also use Markmind, which claims `mindmap` blocks too, turn off "Render ```mindmap code blocks" in settings to leave `mindmap` to Markmind and use `better-mindmap` for your own maps.
 
 ````markdown
 ```mindmap
@@ -425,7 +425,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md) ([中文](CHANGE
 
 Pushing a tag publishes a release: `git tag 0.3.1 && git push --tags` (the tag must match `version` in manifest.json exactly, without a `v`). GitHub Actions builds the plugin and attaches `main.js`, `manifest.json`, and `styles.css` to the release.
 BRAT users can install it by entering the repository URL. To install manually, put these three files in
-`<vault>/.obsidian/plugins/gogoga-mindmap/`. Node isn't needed at runtime.
+`<vault>/.obsidian/plugins/better-mindmap/`. Node isn't needed at runtime.
 
 </details>
 

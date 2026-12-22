@@ -3,7 +3,7 @@ import sys, time, json, os, base64
 sys.path.insert(0, "/Users/jackwei/data/obsidian-projects/gogoga/e2e/mindmap")
 from reg import *
 
-P = 'app.plugins.plugins["gogoga-mindmap"]'
+P = 'app.plugins.plugins["better-mindmap"]'
 KEYS = ["toolbarPosition", "toolbarHidden", "toolbarAutoHide", "toolbarLayout"]
 keep = json.loads(ev('JSON.stringify(Object.fromEntries(%s.map(k=>[k,%s.settings[k]??null])))' % (json.dumps(KEYS), P)))
 

@@ -123,7 +123,7 @@ const MARKMIND_ID = "obsidian-markmind";
 const EXTENDED_HEADINGS_ID = "extended-headings";
 const truthyKey = (v: unknown): boolean => v === true || v === "true" || (typeof v === "string" && v.length > 0 && v !== "false");
 /** 页面预览的来源 id；注册后「页面预览」设置里会出现本插件的开关，默认和 Obsidian 一样按住 ⌘ 才弹 */
-const HOVER_SOURCE = "gogoga-mindmap";
+const HOVER_SOURCE = "better-mindmap";
 /** 文件列表插件（Notebook Navigator、Iconize 等）读的图标属性 */
 const ICON_KEY = "icon";
 
@@ -310,7 +310,7 @@ export default class MindMapPlugin extends Plugin {
 
   private mathReady = false;
   /** 大图节点尺寸的本机缓存（每个库一份） */
-  sizeDB = new SizeCacheDB(`gogoga-mindmap-sizes-${(this.app as unknown as { appId?: string }).appId ?? "vault"}`);
+  sizeDB = new SizeCacheDB(`better-mindmap-sizes-${(this.app as unknown as { appId?: string }).appId ?? "vault"}`);
 
   /**
    * 会影响节点大小的环境：插件版本、全部设置、Obsidian 主题和 CSS 片段、亮暗色。
@@ -1493,11 +1493,11 @@ export default class MindMapPlugin extends Plugin {
     const preview = getCustomTheme(PREVIEW_ID);
     const css = customThemeCss([...this.settings.customThemes, ...(preview ? [preview] : [])]);
     // 同一个 id 只留一份（插件重载前留下的旧元素直接接管）
-    let el = this.customCssEls.find((e) => e.ownerDocument === doc) ?? (doc.getElementById("gogoga-mindmap-custom-themes") as HTMLStyleElement | null) ?? undefined;
+    let el = this.customCssEls.find((e) => e.ownerDocument === doc) ?? (doc.getElementById("better-mindmap-custom-themes") as HTMLStyleElement | null) ?? undefined;
     if (el && !this.customCssEls.includes(el)) this.customCssEls.push(el);
     if (!el) {
       el = doc.createElement("style");
-      el.id = "gogoga-mindmap-custom-themes";
+      el.id = "better-mindmap-custom-themes";
       doc.head.append(el);
       this.customCssEls.push(el);
     }
@@ -1922,7 +1922,7 @@ export default class MindMapPlugin extends Plugin {
           if (!switched && !again) break;
         }
       } catch (e) {
-        console.error("gogoga-mindmap: follow active note failed", e);
+        console.error("better-mindmap: follow active note failed", e);
       } finally {
         running = false;
       }
@@ -2608,7 +2608,7 @@ export default class MindMapPlugin extends Plugin {
       editorCallback: (editor) => {
         const cur = editor.getCursor();
         const line = editor.getLine(cur.line);
-        const lang = this.settings.claimMindmapBlock ? "mindmap" : "gogoga-mindmap";
+        const lang = this.settings.claimMindmapBlock ? "mindmap" : "better-mindmap";
         const r = mindmapBlockInsert(line, cur.ch, lang, t("insert.blockRoot"));
         editor.replaceRange(r.text, { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
         editor.setCursor({ line: cur.line + r.cursor.line, ch: r.cursor.ch });
@@ -3295,14 +3295,15 @@ export default class MindMapPlugin extends Plugin {
       );
       ctx.addChild(child);
     };
-    // gogoga-mindmap 是专属名字，总能用；mindmap 和 Markmind 撞名，设置里可以让给它（改了重新加载插件生效）
+    // better-mindmap 是专属名字，总能用；旧的 gogoga-mindmap 代码块继续兼容；mindmap 和 Markmind 撞名，设置里可以让给它（改了重新加载插件生效）
+    this.registerMarkdownCodeBlockProcessor("better-mindmap", processor);
     this.registerMarkdownCodeBlockProcessor("gogoga-mindmap", processor);
     // mindmap 已经被别的插件（Markmind 等）登记了：让给它，不然整个插件加载失败（#34）
     if (this.settings.claimMindmapBlock)
       try {
         this.registerMarkdownCodeBlockProcessor("mindmap", processor);
       } catch (e) {
-        console.warn("better-mind: the mindmap code block is taken by another plugin; use gogoga-mindmap", e);
+        console.warn("better-mind: the mindmap code block is taken by another plugin; use better-mindmap", e);
       }
   }
 

@@ -1,10 +1,10 @@
 /**
- * 嵌入脑图的写回：在宿主笔记文本里找到 ```mindmap（或 ```gogoga-mindmap）代码块并替换其内容。
+ * 嵌入脑图的写回：在宿主笔记文本里找到 ```mindmap（或 ```better-mindmap / ```gogoga-mindmap）代码块并替换其内容。
  * 优先按文档里的代码块序号与内容核对，其次按渲染时拿到的行号与内容核对，再退回全文唯一内容匹配。
  */
 
 const FENCE_OPEN_RE = /^\s{0,3}(`{3,}|~{3,})(.*)$/;
-const MINDMAP_INFO_RE = /^\s*(?:gogoga-)?mindmap(?![\w-])/;
+const MINDMAP_INFO_RE = /^\s*(?:(?:gogoga|better)-)?mindmap(?![\w-])/;
 const CLOSE_RE = /^\s{0,3}(`{3,}|~{3,})\s*$/;
 
 export interface BlockRange {

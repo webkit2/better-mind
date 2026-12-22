@@ -39,7 +39,7 @@ If the meaning of some syntax ever has to change, that goes into 2.0 and is anno
 | Form | How to write it | What it does |
 |---|---|---|
 | Mind map note | A `.md` note with `mindmap: true` in its frontmatter | Opens in the mind map view by default; you can switch back to Markdown at any time |
-| Map inside a note | A fenced code block named `mindmap` (or `gogoga-mindmap`, same thing) in an ordinary note, holding the same Markdown | Drawn as a map in Reading view and Live Preview, and editable there |
+| Map inside a note | A fenced code block named `mindmap` (or `better-mindmap`, same thing) in an ordinary note, holding the same Markdown | Drawn as a map in Reading view and Live Preview, and editable there |
 | Existing map shown elsewhere | Embed it like a note: `![[Product launch]]` | Read-only preview that follows the original |
 
 A code block can start with its own frontmatter (between `---` lines) using the same keys; it doesn't need `mindmap: true`.
@@ -251,7 +251,7 @@ None of this is written into notes. Deleting it doesn't affect a map's content o
 | Viewport (pan, zoom, selected node) | This device only, in the vault's browser storage; not synced | The map opens centered |
 | Spaced review schedule | `review/` in the plugin folder, one `.json` per deck | Review progress starts over; the cards are still in the notes |
 
-The plugin folder is `<vault>/.obsidian/plugins/gogoga-mindmap/` (or under your renamed config folder).
+The plugin folder is `<vault>/.obsidian/plugins/better-mindmap/` (or under your renamed config folder).
 
 ## Without the plugin
 

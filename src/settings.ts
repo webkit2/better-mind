@@ -40,7 +40,7 @@ export interface MindMapSettings {
   indent: "tab" | "2" | "4";
   /** 代码块嵌入的最大高度 */
   codeBlockMaxHeight: number;
-  /** 是否接管 ```mindmap 代码块；关掉就只认 ```gogoga-mindmap，把 mindmap 让给 Markmind 等同名插件 */
+  /** 是否接管 ```mindmap 代码块；关掉就只认 ```better-mindmap（旧名 ```gogoga-mindmap 继续兼容），把 mindmap 让给 Markmind 等同名插件 */
   claimMindmapBlock: boolean;
   /** .xmind 被别的插件占了的提示已经弹过（只弹一次） */
   xmindTakenNoticed?: boolean;

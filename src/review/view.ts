@@ -16,7 +16,7 @@ import { todayCounts } from "./core/store";
 import { crumbOf, displayText, isMultiChoice, type MapCard } from "./mindmap-cards";
 import type { ReviewService, Scope as ReviewScope } from "./service";
 
-export const VIEW_TYPE_REVIEW = "gogoga-mindmap-review";
+export const VIEW_TYPE_REVIEW = "better-mindmap-review";
 
 export interface ReviewViewHost {
   service: ReviewService;

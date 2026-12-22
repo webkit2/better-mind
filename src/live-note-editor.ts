@@ -84,7 +84,7 @@ function editorClass(app: App): BaseCtor | null {
     const proto = typeof ctor === "function" ? (ctor.prototype as Partial<Record<"set" | "buildLocalExtensions", unknown>>) : null;
     if (ctor && proto && typeof proto.set === "function" && typeof proto.buildLocalExtensions === "function") found = ctor;
   } catch (e) {
-    console.warn("[gogoga-mindmap] 找不到 Obsidian 的编辑器，备注改用普通输入框", e);
+    console.warn("[better-mindmap] 找不到 Obsidian 的编辑器，备注改用普通输入框", e);
   }
   return found;
 }
@@ -199,7 +199,7 @@ export function createLiveNoteEditor(app: App, parent: HTMLElement, o: LiveNoteE
       },
     };
   } catch (e) {
-    console.warn("[gogoga-mindmap] 备注编辑框建不起来，改用普通输入框", e);
+    console.warn("[better-mindmap] 备注编辑框建不起来，改用普通输入框", e);
     return null;
   }
 }
@@ -229,7 +229,7 @@ export function markdownLanguage(app: App): Extension | null {
     if (ed._loaded) ed.unload();
     ed.destroy();
   } catch (e) {
-    console.warn("[gogoga-mindmap] 拿不到 Obsidian 的 Markdown 语言", e);
+    console.warn("[better-mindmap] 拿不到 Obsidian 的 Markdown 语言", e);
   }
   return mdLanguage;
 }

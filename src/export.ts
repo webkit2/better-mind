@@ -408,7 +408,7 @@ export async function svgToPdf(exp: SvgExport): Promise<ArrayBuffer> {
   const os = req("os") as { tmpdir(): string };
   const path = req("path") as { join(...p: string[]): string };
   const html = pdfHtml(exp);
-  const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "gogoga-mindmap-"));
+  const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "better-mindmap-"));
   const file = path.join(dir, "map.html");
   await fs.promises.writeFile(file, html);
   const win = new remote.BrowserWindow({ show: false, webPreferences: { javascript: false } });

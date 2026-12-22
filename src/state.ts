@@ -35,7 +35,7 @@ export type StateSection = keyof SectionValues;
 type StateData = { [S in StateSection]: Record<string, SectionValues[S]> };
 
 const SECTIONS: StateSection[] = ["hiddenCallouts", "locked", "notesExpanded", "noteCards"];
-const VIEWPORT_KEY = "gogoga-mindmap-viewports";
+const VIEWPORT_KEY = "better-mindmap-viewports";
 const MAX_VIEWPORTS = 50;
 
 /** 记下的平移、画布宽高的绝对值上限：再大就是坏数据（正常的图远到不了） */

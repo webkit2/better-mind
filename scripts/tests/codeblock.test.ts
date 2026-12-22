@@ -63,6 +63,15 @@ test("```gogoga-mindmap 也算脑图代码块，能定位和写回", () => {
   assert.equal(replaceBlock(text, range, "# 根\n- B"), "前文\n\n```gogoga-mindmap\n# 根\n- B\n```\n\n```mindmap-other\n# 不算\n```\n");
 });
 
+test("```better-mindmap 也算脑图代码块，旧的 ```gogoga-mindmap 继续兼容", () => {
+  const text = "前文\n\n```better-mindmap\n# 新名字\n- A\n```\n\n```gogoga-mindmap\n# 旧名字\n- B\n```\n";
+  const blocks = findMindmapBlocks(text);
+  assert.deepEqual(blocks.map((b) => b.inner), ["# 新名字\n- A", "# 旧名字\n- B"]);
+  const range = locateBlock(text, null, "# 新名字\n- A");
+  assert.ok(range);
+  assert.ok(replaceBlock(text, range, "# 新名字\n- C").includes("```better-mindmap\n# 新名字\n- C\n```"));
+});
+
 test("findMindmapBlocks 跳过嵌套在其他围栏和行内反引号里的伪代码块，兼容 CRLF", () => {
   const nested = [
     "# 示例",
