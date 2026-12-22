@@ -159,7 +159,7 @@ import {
   toggleTask,
   wikilinkOf,
   linkRange,
-  linkWholeText,
+  linkTitleText,
   unlinkText,
   noteSearchText,
   clozeSelector,
@@ -2716,6 +2716,9 @@ export class MindMapCanvas {
       if (link) {
         el.classList.add("is-linked");
         el.dataset.link = link.target;
+        // 「链接到笔记」后节点标题就是文件名：放不下时由样式用省略号截断
+        const body = splitMarkers(node.text).rest.replace(/^\[( |x|X)\]\s+/, "");
+        el.classList.toggle("is-link-title", plainText(body) === link.target);
       } else if (el.dataset.link) {
         delete el.dataset.link;
       }
@@ -13582,7 +13585,7 @@ export class MindMapCanvas {
 
   // ---------- 节点 ⇄ 笔记 ----------
 
-  /** 已链接：弹菜单（打开 / 取消链接）；未链接：挑一篇笔记或新建，把标签变成 [[笔记|原文]] */
+  /** 已链接：弹菜单（打开 / 取消链接）；未链接：挑一篇笔记或新建，把标题变成链接文件的文件名 [[笔记]] */
   async linkSelectedToNote(): Promise<void> {
     // 正在编辑：链接选中的那段字（没选中就是整个节点）。⌘K 绑在命令上时也走这里
     if (this.editing) return this.linkEditSelection();
@@ -13893,8 +13896,8 @@ export class MindMapCanvas {
   }
 
   applyNoteLink(node: MindNode, basename: string): void {
-    // 保留格式：颜色、加粗这些留着，每段文字各自包成链接（见 linkWholeText）
-    node.text = linkWholeText(node.text, basename);
+    // 「链接到笔记」后主题文字变成链接文件的文件名
+    node.text = linkTitleText(node.text, basename);
     this.select(node);
     this.render();
     this.notify();

@@ -59,7 +59,7 @@ test("光标贴着格式开头或结尾换行：换行挪到标签外面，不�
   assert.deepEqual(formatBreak(t, t.indexOf("当")), { pos: t.indexOf("当"), insert: `</span>\n${RED}` });
 });
 
-import { linkRange, linkWholeText, unlinkText, wikilinkOf } from "../../src/inline";
+import { linkRange, linkTitleText, linkWholeText, unlinkText, wikilinkOf } from "../../src/inline";
 
 test("整个节点做成链接：保留颜色，每段文字各自带链接", () => {
   const t = `我是，${RED}红色的字</span>`;
@@ -75,6 +75,15 @@ test("整个节点做成链接：没有格式时和以前一样", () => {
   assert.equal(linkWholeText("笔记", "笔记"), "[[笔记]]");
   assert.deepEqual(wikilinkOf("[[笔记|普通文字]]"), { target: "笔记", alias: "普通文字" });
   assert.equal(unlinkText("[[笔记|普通文字]]", "笔记"), "普通文字");
+});
+
+test("链接到笔记：标题改成文件名，保留开头的任务框和标记", () => {
+  assert.equal(linkTitleText("普通文字", "笔记"), "[[笔记]]");
+  assert.equal(linkTitleText("**粗体**和颜色", "笔记"), "[[笔记]]");
+  assert.equal(linkTitleText("⭐ 旧标题", "文件 甲"), "⭐ [[文件 甲]]");
+  assert.equal(linkTitleText("[ ] ⭐ 待办", "文件"), "[ ] ⭐ [[文件]]");
+  assert.deepEqual(wikilinkOf("⭐ [[文件 甲]]"), { target: "文件 甲", alias: undefined });
+  assert.deepEqual(wikilinkOf("[ ] ⭐ [[文件]]"), { target: "文件", alias: undefined });
 });
 
 test("加粗、高亮颜色、斜体留在链接外面", () => {

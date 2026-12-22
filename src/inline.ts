@@ -261,10 +261,13 @@ const isUrl = (href: string) => /^[a-z][\w+.-]*:/i.test(href);
  * （[[笔记|前面]][<span style="color:…">红字</span>](笔记.md)），去掉格式记号后只剩这些链接的也算
  */
 export function wikilinkOf(text: string): { target: string; alias?: string } | null {
-  const m = WIKILINK_ONLY.exec(text);
+  // 节点开头可以带任务框和 emoji 标记，它们不属于链接文字
+  const { rest } = splitMarkers(text);
+  const body = rest.replace(/^\[( |x|X)\]\s+/, "");
+  const m = WIKILINK_ONLY.exec(body);
   if (m) return { target: m[1].trim(), alias: m[2]?.trim() };
   // Markdown 写的笔记链接先换成 [[笔记]]，再按段检查
-  const t = text.replace(MDLINK_G, (all, _label: string, href: string) => (isUrl(href) ? all : `[[${noteHref(href)}]]`));
+  const t = body.replace(MDLINK_G, (all, _label: string, href: string) => (isUrl(href) ? all : `[[${noteHref(href)}]]`));
   const parts = t.split(MARKUP_RE).filter((p, i) => i % 2 === 0 && p.trim());
   if (!parts.length) return null;
   let target: string | null = null;
@@ -335,6 +338,16 @@ export function linkWholeText(text: string, target: string): string {
   // 没配对的标签：剩下的原样当普通文字处理
   out += depth > 0 ? text.slice(segStart) : linkPlain(text.slice(last), target);
   return out;
+}
+
+/**
+ * 「链接到笔记」把整个节点做成链接时，标题改成笔记名（文件名）：只保留开头的任务框和 emoji 标记，
+ * 原因标题里的文字和行内格式都不再保留。文件名与显示文字相同，所以直接写成 [[笔记]]。
+ */
+export function linkTitleText(text: string, target: string): string {
+  const { markers, rest } = splitMarkers(text);
+  const task = /^\[( |x|X)\]\s+/.exec(rest)?.[0] ?? "";
+  return joinMarkers(markers, task + linkWholeText(target, target));
 }
 
 /**

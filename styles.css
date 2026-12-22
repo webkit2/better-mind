@@ -1741,6 +1741,15 @@ body.is-mobile .gg-mm-root .mm-popover, body.is-mobile .mm-popover.mm-popover { 
 
 /* ---------- 节点 ⇄ 笔记链接 ---------- */
 .gg-mm-node.is-linked .mm-label .mm-link { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 2px; }
+/* 「链接到笔记」后整段标题就是文件名：保持一行，节点最宽也放不下时末尾用省略号（编辑时显示全文） */
+.gg-mm-node.is-link-title:not(.is-editing) > .mm-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .mm-picker-new { color: var(--interactive-accent, #155dff); }
 
 /* ---------- 公式与图片 ---------- */
