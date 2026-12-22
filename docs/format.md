@@ -1,8 +1,8 @@
-# gogoga Mind Map file format
+# better-mind file format
 
 **English** | [简体中文](format.zh-CN.md)
 
-gogoga Mind Map has passed 10,000 downloads in the Obsidian community plugin directory. People keep reading notes, courses and work plans in it, and the question we hear most is: **if I stop using this plugin one day, are my mind maps still there?**
+better-mind has passed 10,000 downloads in the Obsidian community plugin directory. People keep reading notes, courses and work plans in it, and the question we hear most is: **if I stop using this plugin one day, are my mind maps still there?**
 
 Yes. The plugin has no file format of its own. A mind map is a plain Markdown note: headings and list items are the nodes, and styling such as colors and folding lives in Obsidian comments (`%%…%%`). Uninstall the plugin and the note still reads and edits as usual; open it in any other Markdown editor and you get a clean outline.
 

@@ -583,7 +583,7 @@ export function packXmind(x: Pick<XmindExport, "sheets" | "resources">): ArrayBu
   return writeZip(
     new Map([
       ["content.json", json(x.sheets)],
-      ["metadata.json", json({ creator: { name: "gogoga Mind Map" }, dataStructureVersion: "2" })],
+      ["metadata.json", json({ creator: { name: "better-mind" }, dataStructureVersion: "2" })],
       ["manifest.json", json({ "file-entries": entries })],
       ...x.resources,
     ]),

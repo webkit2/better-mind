@@ -1,4 +1,4 @@
-# gogoga Mind Map
+# better-mind
 
 **English** | [简体中文](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/README.zh-CN.md)
 
@@ -54,7 +54,7 @@ A `mindmap` code block in an ordinary note is a small map you can edit in place;
 
 **Community plugins (recommended)**
 
-Settings → Community plugins → turn off **Restricted mode** → **Browse**, search for **gogoga Mind Map**, install it, then click **Enable**. Updates show up there too.
+Settings → Community plugins → turn off **Restricted mode** → **Browse**, search for **better-mind**, install it, then click **Enable**. Updates show up there too.
 
 <details>
 <summary><b>Manual install</b></summary>
@@ -64,7 +64,7 @@ For offline machines (such as a company network) or to pin a specific version:
 1. Open the [Releases page](https://github.com/JackWeiGogoga/gogoga-mindmap/releases/latest) and download the three files `main.js`, `manifest.json`, `styles.css` under **Assets**. **Don't download the Source code archives**: they are the source code, which Obsidian can't load.
 2. In your vault's folder, go to `.obsidian/plugins/`, create a folder named `gogoga-mindmap`, and put the files in it, so you end up with paths like `<vault>/.obsidian/plugins/gogoga-mindmap/main.js`.
    - `.obsidian` is a hidden folder: press `⌘ ⇧ .` in Finder on macOS; on Windows, tick **Hidden items** under **View** in File Explorer.
-3. Restart Obsidian (or click the refresh button under Settings → Community plugins), then enable **gogoga Mind Map** in the list of installed plugins.
+3. Restart Obsidian (or click the refresh button under Settings → Community plugins), then enable **better-mind** in the list of installed plugins.
 
 On phones, where moving files around is awkward, use the community plugins browser.
 
@@ -74,7 +74,7 @@ On phones, where moving files around is awkward, use the community plugins brows
 
 1. Command palette → **New mind map**, or add `mindmap: true` to the frontmatter of any note.
 2. Switch between the map and Markdown with the button in the top-right corner of the view.
-3. For a full tour, run "**gogoga Mind Map: Open the user guide**" from the command palette: a user guide written as a mind map, demonstrating every feature.
+3. For a full tour, run "**better-mind: Open the user guide**" from the command palette: a user guide written as a mind map, demonstrating every feature.
 
 ## Full feature reference
 
@@ -84,7 +84,7 @@ Every feature is described in detail below; open a category to read it.
 <summary><b>Opening, switching and exporting</b></summary>
 
 > [!TIP]
-> For a quick start, run "**gogoga Mind Map: Open the user guide**" from the command palette: the guide goes into a "Mind Map examples" folder in your vault and opens as a mind map. Or copy the [`examples/`](https://github.com/JackWeiGogoga/gogoga-mindmap/tree/main/examples) folder into your vault (the notes are in Chinese).
+> For a quick start, run "**better-mind: Open the user guide**" from the command palette: the guide goes into a "Mind Map examples" folder in your vault and opens as a mind map. Or copy the [`examples/`](https://github.com/JackWeiGogoga/gogoga-mindmap/tree/main/examples) folder into your vault (the notes are in Chinese).
 > [Mind Map 使用指南](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/examples/Mind%20Map%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md) (Mind Map user guide), opened as a mind map, is a clickable, foldable map of every feature, demonstrated by the plugin itself.
 > [脑图代码块嵌入示例](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/examples/%E8%84%91%E5%9B%BE%E4%BB%A3%E7%A0%81%E5%9D%97%E5%B5%8C%E5%85%A5%E7%A4%BA%E4%BE%8B.md) (code block example) is an ordinary note with `mindmap` blocks embedded in it. The folder also has a typical mind map, a meeting note with an embedded map, and an `.xmind` file to try the import.
 
@@ -233,7 +233,7 @@ Since a mind map is plain Markdown, any AI that can write a note can write a map
 <details>
 <summary><b>XMind-style elements: relationships, summaries, callouts, boundaries, floating topics</b></summary>
 
-- **Relationships**: right-click a node → **Add relationship** (or the command of the same name), then click the node to connect to. With nothing selected, run the command or right-click empty space and choose **Add relationship**, then click the start and end nodes. Before clicking the end node, click empty space and the line will pass through that point (press Esc, click × on the hint, or right-click to cancel). A dashed arrow joins the two, curving around the map. Click the line to select it, double-click it to type a label (Enter to finish), and drag the label (or, for a line without one, the dot that appears when it's selected) to change the curve; a selected line also shows a control handle near each end, which you can drag to shape the start and end of the curve separately, and the handles move with their nodes. Right-click the line to go to its start or end (selects that node and centers it), edit the text (with the format bar for bold and colors, as in summaries), reverse the direction, change the line color, reset the curve or delete it; Delete removes a selected line too. Lines whose end is folded away or hidden aren't drawn, deleting a node removes its lines, and PNG/SVG exports include them. Right-click a line → **Arrows** to put the arrowhead at the end, at both ends or nowhere, and **Line style** for dashed or solid; the **Relationship line arrows** and **Relationship line style** settings change the default for all lines ([#70](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/70)). Stored as `%%rel=r1 "Text"%%` on the start node and `%%id=r1%%` on the end node (plus `c=40,-60` for a dragged curve, or `c1=40,-60 c2=-30,-50` once the handles have been dragged, and `arrow=both` or `stroke=solid` when set for that line), so renaming or moving either node never breaks the line. Either end can also be a boundary: right-click it → **Add relationship**, or click its edge or title while connecting. The line starts at the edge and follows the boundary as it grows or moves, and removing the boundary removes its lines ([#93](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/93)).
+- **Relationships**: right-click a node → **Add relationship** (or the command of the same name), then click the node to connect to. With nothing selected, run the command or right-click empty space and choose **Add relationship**, then click the start and end nodes. Before clicking the end node, click empty space and the line will pass through that point (press Esc, click × on the hint, or right-click to cancel). A dashed arrow joins the two, curving around the map. Click the line to select it, double-click it to type a label (Enter to finish), and drag the label (or, for a line without one, the dot that appears when it's selected) to change the curve; a selected line also shows a control handle near each end, which you can drag to shape the start and end of the curve separately, and the handles move with their nodes. Right-click the line to go to its start or end (selects that node and centers it), edit the text (with the format bar for bold and colors, as in summaries), reverse the direction, change the line color, reset the curve or delete it; Delete removes a selected line too. Lines whose end is folded away or hidden aren't drawn, deleting a node removes its lines, and PNG/SVG exports include them. Right-click a line → **Arrows** to put the arrowhead at the end, at both ends or nowhere, and **Line style** for dashed or solid; the **Relationship line arrows** and **Relationship line style** settings change the default for all lines ([#70](https://github.com/webkit2/better-mind/issues/70)). Stored as `%%rel=r1 "Text"%%` on the start node and `%%id=r1%%` on the end node (plus `c=40,-60` for a dragged curve, or `c1=40,-60 c2=-30,-50` once the handles have been dragged, and `arrow=both` or `stroke=solid` when set for that line), so renaming or moving either node never breaks the line. Either end can also be a boundary: right-click it → **Add relationship**, or click its edge or title while connecting. The line starts at the edge and follows the boundary as it grows or moves, and removing the boundary removes its lines ([#93](https://github.com/webkit2/better-mind/issues/93)).
 - **Summaries**: select one or more adjacent siblings and right-click → **Add summary** (or the command "Add or remove a summary") to draw a curly brace on the outer side of them and their branches, with a short summary after it; type the text right away. The text is inline Markdown like node text, so links, bold and the like work. Double-click the summary to edit it, right-click it to remove it, and drag the small bar on its outer edge to set its width (double-click the bar to go back to automatic). **To change what it covers**, click the summary text (or hover it): handles appear at both ends of the brace; drag either one onto a sibling. The context menu also has "Extend range by one node" and "Shrink range by one node". Stored as `%%summary=2 "Text"%%` on the first node, plus `sw=240` for a dragged width; included in PNG/SVG exports.
 - **Summaries across branches**: when the selected nodes don't share a parent (they can be in different branches and at different levels), **Add summary** makes **one** summary: the brace runs from the first of them on the map to the last, covering both ends' branches and everything in between, and sits outside the outermost content in that stretch. When the text is taller than the stretch, the branches above and below make room. Editing, width and removing work like a normal summary, and Delete removes a selected one. Click the text and handles appear at both ends; drag one onto another node to move that end there. When one end is folded away the brace shrinks to what's visible, and deleting an end moves it to a node still inside the brace. It can't be added yet when the ends are on different sides of the central topic in the Mind map structure, when one end is in a floating topic, or between the main topics of a fishbone or timeline; you'll see why. Stored as `%%summary-to=r1 "Text"%%` on one end and `%%id=r1%%` on the other (the same ids relationships use), so renaming or moving never breaks it; `xsw=240` after it for a dragged width. XMind has no such summary, and older versions of the plugin don't know this marker and show it as text.
 - **Summary topics**: a summary can have its own subtopics (XMind's summary topic). Click the summary text and press Tab, or right-click the summary → **Add subtopic**: the summary text becomes a node (the summary topic) with a subtopic under it, and from then on it edits, takes children, folds and accepts dropped nodes like any node. When it's taller than the nodes it covers, the siblings above and below make room instead of overlapping. A summary topic follows the range it covers, so it can't be dragged or moved up and down on its own and has no siblings; change the range or remove it from the **Summary ▸** submenu, and **Convert to plain summary** when it has no children. Deleting the first covered node hands the summary to the next one; deleting them all leaves the summary topic behind as an ordinary node, subtree included. In Markdown it's the item right after the last node it covers: `- Notes %%summary-topic=2%%` (`=2` is how many preceding siblings it covers), with its subtopics written under it as usual; the outline panel lists it in that spot too.
@@ -319,7 +319,7 @@ Since a mind map is plain Markdown, any AI that can write a note can write a map
 | Scroll wheel / drag empty space | Pan; Shift + wheel pans sideways (set the wheel to zoom in settings → Mouse wheel; Shift + wheel then pans) |
 | ⌘+scroll wheel / pinch / ⌘= ⌘- | Zoom; ⌘0 to fit the canvas |
 
-These keys are handled by the map itself. Adding a child or sibling, inserting before, inserting a parent, editing, deleting, deleting only the node, moving up or down, promoting, demoting, expanding or collapsing all sub-branches expanding or collapsing one level, adding or removing the task checkbox, making nodes tasks, removing task checkboxes and marking tasks done / not done, as well as folding, showing down to a level, zooming to a branch, boundaries, summaries, callouts, numbering siblings or children and numbering styles, are also commands, so you can bind your own keys in Settings → Hotkeys (search for "gogoga Mind Map"), for example to match XMind. The built-in keys keep working; a key you bind to one of these commands takes priority, even Tab or Enter.
+These keys are handled by the map itself. Adding a child or sibling, inserting before, inserting a parent, editing, deleting, deleting only the node, moving up or down, promoting, demoting, expanding or collapsing all sub-branches expanding or collapsing one level, adding or removing the task checkbox, making nodes tasks, removing task checkboxes and marking tasks done / not done, as well as folding, showing down to a level, zooming to a branch, boundaries, summaries, callouts, numbering siblings or children and numbering styles, are also commands, so you can bind your own keys in Settings → Hotkeys (search for "better-mind"), for example to match XMind. The built-in keys keep working; a key you bind to one of these commands takes priority, even Tab or Enter.
 
 The node context menu has these too, so you don't need to remember the keys: **Insert ▸** holds insert sibling before and insert parent, "Expand all sub-branches" and "Collapse all sub-branches" sit as a pair on the first level, **Fold & view ▸** holds expand one level, collapse one level and show next level only, and "Delete this node only" is on the first level.
 
@@ -372,7 +372,7 @@ Desktop only. Notes are occasionally damaged by sync tools, git or an editor mer
 - **Everything stays on your computer**, in Obsidian's app data folder (`~/Library/Application Support/obsidian/gogoga-diagnostics/` on macOS, `%APPDATA%\obsidian\gogoga-diagnostics\` on Windows) — outside your vault, untouched by git or cloud sync. The plugin never uploads anything.
 - **You decide what to share**: Settings → "Diagnostics" lets you turn it off, clear it, open the folder, or export a bundle to send to the developer, optionally without note content and with file names hidden.
 
-gogoga Mind Map and gogoga Table share the same records and switches.
+better-mind and gogoga Table share the same records and switches.
 
 ## Development
 
@@ -431,7 +431,7 @@ BRAT users can install it by entering the repository URL. To install manually, p
 
 ## Community
 
-Bugs and feature requests: please open an [issue](https://github.com/JackWeiGogoga/gogoga-mindmap/issues) with a screenshot or recording and the version. Usage questions are welcome in [GitHub Discussions](https://github.com/JackWeiGogoga/gogoga-site/discussions/categories/q-a). Chinese-speaking users can also join the WeChat group: add `JackWeiGogoga` with the note “gogoga”, or scan the QR code on the [community page](https://obsidian.gogoga.top/en/community/).
+Bugs and feature requests: please open an [issue](https://github.com/webkit2/better-mind/issues) with a screenshot or recording and the version. Usage questions are welcome in [GitHub Discussions](https://github.com/JackWeiGogoga/gogoga-site/discussions/categories/q-a). Chinese-speaking users can also join the WeChat group: add `JackWeiGogoga` with the note “gogoga”, or scan the QR code on the [community page](https://obsidian.gogoga.top/en/community/).
 
 ## Support
 

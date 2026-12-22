@@ -1,9 +1,9 @@
 ---
 name: gogoga-mindmap
-description: Write mind maps for the gogoga Mind Map plugin for Obsidian. Use when the user asks to create, draft, or restructure a mind map, 思维导图 or 脑图 as an Obsidian note or as a mindmap code block inside a note, or to turn notes, an article, a book, a meeting or a plan into one. Covers which Markdown becomes nodes, the frontmatter keys for structure, theme and lines, and the %%…%% markers for color, folding, numbering, width, tables, boundaries, summaries, callouts, floating topics and relationships.
+description: Write mind maps for the better-mind plugin for Obsidian. Use when the user asks to create, draft, or restructure a mind map, 思维导图 or 脑图 as an Obsidian note or as a mindmap code block inside a note, or to turn notes, an article, a book, a meeting or a plan into one. Covers which Markdown becomes nodes, the frontmatter keys for structure, theme and lines, and the %%…%% markers for color, folding, numbering, width, tables, boundaries, summaries, callouts, floating topics and relationships.
 ---
 
-# gogoga Mind Map
+# better-mind
 
 The complete format reference is [docs/format.md](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/docs/format.md); this file is the part you need to write maps.
 

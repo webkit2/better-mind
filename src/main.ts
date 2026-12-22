@@ -444,12 +444,12 @@ export default class MindMapPlugin extends Plugin {
     const fresh = (await this.loadData()) == null;
     await this.loadSettings();
     initWhatsNew(this, {
-      name: "gogoga Mind Map",
+      name: "better-mind",
       icon: MINDMAP_ICON,
       notes: WHATS_NEW,
       changelogUrl: {
-        zh: "https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/CHANGELOG.zh-CN.md",
-        en: "https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/CHANGELOG.md",
+        zh: "https://github.com/webkit2/better-mind/blob/main/CHANGELOG.zh-CN.md",
+        en: "https://github.com/webkit2/better-mind/blob/main/CHANGELOG.md",
       },
       enabled: () => this.settings.whatsNew,
       lastSeen: () => this.settings.lastSeenVersion,
@@ -539,7 +539,7 @@ export default class MindMapPlugin extends Plugin {
     try {
       this.registerView(VIEW_TYPE_MINDMAP, (leaf) => new MindMapView(leaf, this));
     } catch (e) {
-      console.warn(`gogoga Mind Map: view type "${VIEW_TYPE_MINDMAP}" is taken by another plugin, using "${VIEW_TYPE_MINDMAP_FALLBACK}"`, e);
+      console.warn(`better-mind: view type "${VIEW_TYPE_MINDMAP}" is taken by another plugin, using "${VIEW_TYPE_MINDMAP_FALLBACK}"`, e);
       useFallbackViewType();
       this.registerView(VIEW_TYPE_MINDMAP, (leaf) => new MindMapView(leaf, this));
     }
@@ -548,7 +548,7 @@ export default class MindMapPlugin extends Plugin {
     try {
       this.registerExtensions(["xmind"], VIEW_TYPE_XMIND);
     } catch (e) {
-      console.warn("gogoga Mind Map: .xmind is opened by another plugin", e);
+      console.warn("better-mind: .xmind is opened by another plugin", e);
       if (!this.settings.xmindTakenNoticed) {
         new Notice(t("notice.xmindTaken"), 10000);
         this.settings.xmindTakenNoticed = true;
@@ -3302,7 +3302,7 @@ export default class MindMapPlugin extends Plugin {
       try {
         this.registerMarkdownCodeBlockProcessor("mindmap", processor);
       } catch (e) {
-        console.warn("gogoga Mind Map: the mindmap code block is taken by another plugin; use gogoga-mindmap", e);
+        console.warn("better-mind: the mindmap code block is taken by another plugin; use gogoga-mindmap", e);
       }
   }
 

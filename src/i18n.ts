@@ -770,8 +770,8 @@ const en = {
   "confirm.convert": "Convert",
   "notice.saveImageUnsupported": "Saving images isn't supported here",
   "notice.saveImageFailed": "Failed to save image: {error}",
-  "notice.oldTablePlugin": "gogoga Mind Map: your gogoga Table is {version}. Selecting text in a table inside a node's note shows the format bar (highlight, colors) only with gogoga Table {min} or later. Update it under Settings → Community plugins → Check for updates.",
-  "notice.xmindTaken": "gogoga Mind Map: another plugin already opens .xmind files, so .xmind files stay with that plugin. Mind maps in notes are not affected.",
+  "notice.oldTablePlugin": "better-mind: your gogoga Table is {version}. Selecting text in a table inside a node's note shows the format bar (highlight, colors) only with gogoga Table {min} or later. Update it under Settings → Community plugins → Check for updates.",
+  "notice.xmindTaken": "better-mind: another plugin already opens .xmind files, so .xmind files stay with that plugin. Mind maps in notes are not affected.",
   "notice.imageAddedToNote": "Image added to this node's note",
   "notice.noBlockId": "This node has no block ID yet; one can only be generated while editing",
   "notice.copied": "Copied {link}",
@@ -1285,7 +1285,7 @@ const en = {
   "settings.headingsOnly.desc": "Mind maps of notes show only headings as nodes; lists and paragraphs under a heading become its note, kept exactly as written. Code-block mind maps are not affected.",
   "settings.codeBlockHeight.name": "Maximum height of embedded code blocks",
   "settings.codeBlockHeight.desc": "Embedded mindmap code blocks fit their content, up to this height in pixels.",
-  "notice.stylesMissing": "gogoga Mind Map's stylesheet (styles.css) didn't load, so mind maps will look broken. Check that the plugin folder {dir} contains styles.css, or uninstall and reinstall the plugin in Settings → Community plugins.",
+  "notice.stylesMissing": "better-mind's stylesheet (styles.css) didn't load, so mind maps will look broken. Check that the plugin folder {dir} contains styles.css, or uninstall and reinstall the plugin in Settings → Community plugins.",
 } as const;
 
 export type Key = keyof typeof en;
@@ -2043,8 +2043,8 @@ const zh: Record<Key, string> = {
   "confirm.convert": "转换",
   "notice.saveImageUnsupported": "当前环境不支持保存图片",
   "notice.saveImageFailed": "保存图片失败：{error}",
-  "notice.oldTablePlugin": "gogoga 脑图：你装的 gogoga Table 是 {version}，备注里的表格选中文字出格式栏（高亮、颜色）要 gogoga Table {min} 以上。请在 设置 → 第三方插件 → 检查更新 里更新它。",
-  "notice.xmindTaken": "gogoga 脑图：已经有别的插件在打开 .xmind 文件，.xmind 继续交给它打开。笔记里的脑图不受影响。",
+  "notice.oldTablePlugin": "better-mind：你装的 gogoga Table 是 {version}，备注里的表格选中文字出格式栏（高亮、颜色）要 gogoga Table {min} 以上。请在 设置 → 第三方插件 → 检查更新 里更新它。",
+  "notice.xmindTaken": "better-mind：已经有别的插件在打开 .xmind 文件，.xmind 继续交给它打开。笔记里的脑图不受影响。",
   "notice.imageAddedToNote": "图片已加到这个节点的备注里",
   "notice.noBlockId": "这个节点还没有块 id，需要在可编辑状态下生成",
   "notice.copied": "已复制 {link}",
@@ -2552,7 +2552,7 @@ const zh: Record<Key, string> = {
   "settings.headingsOnly.desc": "笔记的脑图只把标题当节点，标题下面的列表和段落算作它的备注，原样保留。代码块里的脑图不受影响。",
   "settings.codeBlockHeight.name": "代码块嵌入的最大高度",
   "settings.codeBlockHeight.desc": "```mindmap 代码块按内容自适应高度，但不超过这个值（像素）。",
-  "notice.stylesMissing": "gogoga Mind Map 的样式文件 styles.css 没有加载，脑图会显示错乱。请看一下插件文件夹 {dir} 里有没有 styles.css，或者在「设置 → 第三方插件」里卸载后重新安装。",
+  "notice.stylesMissing": "better-mind 的样式文件 styles.css 没有加载，脑图会显示错乱。请看一下插件文件夹 {dir} 里有没有 styles.css，或者在「设置 → 第三方插件」里卸载后重新安装。",
 };
 
 export { en, zh };
