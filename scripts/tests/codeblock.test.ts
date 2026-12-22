@@ -54,19 +54,10 @@ test("替换块内容，围栏和其余文本原样保留", () => {
   assert.ok(emptied.includes("~~~mindmap\n~~~"), emptied);
 });
 
-test("```gogoga-mindmap 也算脑图代码块，能定位和写回", () => {
-  const text = "前文\n\n```gogoga-mindmap\n# 根\n- A\n```\n\n```mindmap-other\n# 不算\n```\n";
+test("```better-mindmap 是脑图代码块，旧的别名不再识别", () => {
+  const text = "前文\n\n```better-mindmap\n# 新名字\n- A\n```\n\n```gogoga-mindmap\n# 不再识别\n- B\n```\n\n```mindmap-other\n# 不算\n```\n";
   const blocks = findMindmapBlocks(text);
-  assert.deepEqual(blocks.map((b) => [b.lineStart, b.lineEnd, b.inner]), [[2, 5, "# 根\n- A"]]);
-  const range = locateBlock(text, null, "# 根\n- A");
-  assert.ok(range);
-  assert.equal(replaceBlock(text, range, "# 根\n- B"), "前文\n\n```gogoga-mindmap\n# 根\n- B\n```\n\n```mindmap-other\n# 不算\n```\n");
-});
-
-test("```better-mindmap 也算脑图代码块，旧的 ```gogoga-mindmap 继续兼容", () => {
-  const text = "前文\n\n```better-mindmap\n# 新名字\n- A\n```\n\n```gogoga-mindmap\n# 旧名字\n- B\n```\n";
-  const blocks = findMindmapBlocks(text);
-  assert.deepEqual(blocks.map((b) => b.inner), ["# 新名字\n- A", "# 旧名字\n- B"]);
+  assert.deepEqual(blocks.map((b) => b.inner), ["# 新名字\n- A"]);
   const range = locateBlock(text, null, "# 新名字\n- A");
   assert.ok(range);
   assert.ok(replaceBlock(text, range, "# 新名字\n- C").includes("```better-mindmap\n# 新名字\n- C\n```"));

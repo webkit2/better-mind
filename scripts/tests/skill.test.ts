@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseMarkdown, serializeMarkdown, unescapeNote } from "../../src/markdown";
 
-// skills/gogoga-mindmap/SKILL.md 是给 AI 看的写法说明：里面的示例要真能读成说明里讲的样子，
+// skills/better-mindmap/SKILL.md 是给 AI 看的写法说明：里面的示例要真能读成说明里讲的样子，
 // 改了解析规则忘了改文档时这里会挂
-const skill = readFileSync("skills/gogoga-mindmap/SKILL.md", "utf8");
+const skill = readFileSync("skills/better-mindmap/SKILL.md", "utf8");
 const blocks = [...skill.matchAll(/^(`{3,4})markdown\n([\s\S]*?)^\1$/gm)].map((m) => m[2]);
 
 test("SKILL.md 的脑图笔记示例：节点、备注、标记都按说明读出来，写回一字不差", () => {

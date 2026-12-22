@@ -1,5 +1,5 @@
 /**
- * 看大图（脑图、表格、图片插件共用；源头在 gogoga-mindmap/src/image-viewer.ts，表格经 sync-table.mjs、图片插件经 sync-shared.mjs 复制过去）。
+ * 看大图（脑图、表格、图片插件共用；源头在 better-mindmap/src/image-viewer.ts，表格经 sync-table.mjs、图片插件经 sync-shared.mjs 复制过去）。
  * 盖住整个窗口：普通图片完整显示；特别长、特别宽的先按能看清的大小显示，从开头看起（#63：长图缩成几十像素宽，什么都看不清）。
  * 滚轮、双指缩放，按住拖动，双击在「完整显示」和「原始大小」之间切换；点空白处、右上角的 × 或按 Esc 关闭。
  * 旋转按钮每点一次顺时针转 90°，只是看的时候转，不改图片文件；切到别的图、关掉以后恢复（gogoga-image#16）。

@@ -5,7 +5,7 @@ import { language } from "@codemirror/language";
 
 /**
  * 编辑备注用的「所见即所得」编辑框：嵌入 Obsidian 自己的实时预览编辑器（和在笔记里写字一样，列表、标题、
- * 图片、表格直接显示效果，装了 gogoga Table 的话表格也能点格子改）。
+ * 图片、表格直接显示效果，装了 表格插件 的话表格也能点格子改）。
  *
  * Obsidian 没有公开这个编辑器类，这里和 Kanban、Excalidraw 等插件一样，从 Markdown 嵌入的编辑模式里找到它的类再继承。
  * 找不到、建不起来（Obsidian 改了内部结构）就返回 null，调用方退回普通输入框。

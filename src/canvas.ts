@@ -234,12 +234,12 @@ export interface CanvasHost {
   /** 把二进制存成附件，返回可用于 ![[…]] 的链接文字 */
   saveBinary?: (name: string, data: ArrayBuffer) => Promise<string>;
   /**
-   * 粘贴、拖入、插入的图片交给 gogoga Image 存（按它的命名、转格式、保存位置，和 Markdown 模式里粘贴一样），
+   * 粘贴、拖入、插入的图片交给 图片插件 存（按它的命名、转格式、保存位置，和 Markdown 模式里粘贴一样），
    * 返回 ![[…]] 用的链接文字；没装、没启用、关了它的「粘贴时处理」返回 null，脑图照自己的方式存
    */
   saveImageVia?: (file: File) => Promise<string | null>;
   /**
-   * 节点里这张图的编辑项（gogoga Image 提供：裁剪旋转、标注、调整原图尺寸、透视校正、恢复编辑前的版本）。
+   * 节点里这张图的编辑项（图片插件 提供：裁剪旋转、标注、调整原图尺寸、透视校正、恢复编辑前的版本）。
    * null = 图片插件没装或没启用；[] = 这张图不能编辑（找不到文件、GIF/SVG 等）。
    * changed：图片文件改了；annotated：标注另存了新图，给出新图的链接文字
    */
@@ -261,12 +261,12 @@ export interface CanvasHost {
   dailyNote?: () => { name(v: { y: number; m: number; d: number }): string; parse(name: string): { y: number; m: number; d: number } | null };
   /** 用宿主的样式显示提示（Obsidian 的 setTooltip）；没有就退回原生 title */
   setTooltip?: (el: HTMLElement, text: string, placement: TooltipPlacement, delay?: number) => void;
-  /** 节点表格的加密格子：用 gogoga Table 的主密码会话（装着才有；没有就只显示 ••••••，不能解锁） */
+  /** 节点表格的加密格子：用 表格插件 的主密码会话（装着才有；没有就只显示 ••••••，不能解锁） */
   tableSecrets?: () => SecretBox | null;
-  /** 节点表格状态列的选项预设：gogoga Table 设置里的（装着才有；没有返回 null，节点表格里就没有预设） */
+  /** 节点表格状态列的选项预设：表格插件 设置里的（装着才有；没有返回 null，节点表格里就没有预设） */
   tablePresets?: () => { list: OptionPreset[]; save: (p: OptionPreset) => void } | null;
   /**
-   * 给查看备注时画的表格套上 gogoga Table 设置里的默认值（文字大小、对齐、样式……）：编辑备注时表格是它画的、带着这些设置，
+   * 给查看备注时画的表格套上 表格插件 设置里的默认值（文字大小、对齐、样式……）：编辑备注时表格是它画的、带着这些设置，
    * 查看时不套，两边就不一样大、进编辑跳一下（zhiqiang）。没装、没开就什么都不做
    */
   styleNoteTable?: (root: HTMLElement) => void;
@@ -12975,7 +12975,7 @@ export class MindMapCanvas {
   // ---------- 搜索 ----------
 
   openSearch(): void {
-    // 焦点在节点里的表格上（选着格子、在编辑）：⌘F 搜这张表，只显示对上的行（gogoga Table #24）
+    // 焦点在节点里的表格上（选着格子、在编辑）：⌘F 搜这张表，只显示对上的行（表格插件 #24）
     const active = this.el.ownerDocument.activeElement;
     if (active) {
       for (const { ed } of [...this.tableEds.values(), ...this.noteTableEds]) {
@@ -14171,7 +14171,7 @@ export class MindMapCanvas {
     // 节点里有图片时可以把图片本身复制出去（⌘C 复制的是 Markdown 文字）
     const img = this.els.get(node.id)?.querySelector<HTMLImageElement>(".mm-label img.mm-img");
     if (img) entries.push({ id: "copyImage", title: t("menu.copyImage"), icon: "image", run: () => void this.copyImage(img) });
-    // 编辑图片（gogoga Image）：右键按在哪张图上就编辑哪张，否则第一张
+    // 编辑图片（图片插件）：右键按在哪张图上就编辑哪张，否则第一张
     const target = this.menuImg && this.els.get(node.id)?.contains(this.menuImg) ? this.menuImg : img;
     const edit = editable && target ? this.imageEditEntry(node, target) : null;
     if (edit) entries.push(edit);
@@ -14784,7 +14784,7 @@ export class MindMapCanvas {
 
   /** 图片文件存成附件，返回嵌入用的链接文本；失败给提示、返回 null */
   private async saveImageFile(f: File): Promise<string | null> {
-    // 装了 gogoga Image：交给它存，和 Markdown 模式里粘贴的图同样命名、同样格式
+    // 装了 图片插件：交给它存，和 Markdown 模式里粘贴的图同样命名、同样格式
     if (f.type.startsWith("image/")) {
       const via = await this.opts.host?.saveImageVia?.(f).catch(() => null);
       if (via) return via;
@@ -14932,7 +14932,7 @@ export class MindMapCanvas {
 
   /** 把节点里的图片以 PNG 放进剪贴板：剪贴板只认 PNG，其他格式先画到 canvas 上转一下 */
   /**
-   * 「编辑图片 ▸」：gogoga Image 的编辑项。没装图片插件时灰着、说明装上就能用；网络图片、GIF、SVG 这些不能编辑的不出这一项。
+   * 「编辑图片 ▸」：图片插件 的编辑项。没装图片插件时灰着、说明装上就能用；网络图片、GIF、SVG 这些不能编辑的不出这一项。
    * 改的是图片文件本身，节点文字不变；标注另存新图时把节点里这张图的链接换成新图（⌘Z 撤回）
    */
   private imageEditEntry(node: MindNode, img: HTMLImageElement): MenuEntry | null {
@@ -17030,7 +17030,7 @@ export class MindMapCanvas {
     // 画布认不出是编辑框里的，会把表格又贴成一个新节点（群友 zhiqiang 2026-12-13）
     for (const type of ["keyup", "keypress", "dragover", "drop", "dblclick", "contextmenu", "paste", "copy", "cut"]) ed.el.addEventListener(type, (ev) => ev.stopPropagation());
     // 光标在编辑框里的表格格子上（格子是另一个小编辑器，外层的按键处理收不到）：Esc、⌘↵ 没人处理就关掉备注
-    // Obsidian 自己的表格格子会把 Esc 标成处理过、其实什么都不做，这种照样关；gogoga 表格（.ggt）的格子 Esc 是退出格子编辑，尊重它
+    // Obsidian 自己的表格格子会把 Esc 标成处理过、其实什么都不做，这种照样关；表格插件（.ggt）的格子 Esc 是退出格子编辑，尊重它
     ed.el.addEventListener("keydown", (ev) => {
       ev.stopPropagation();
       if (ev.isComposing) return;

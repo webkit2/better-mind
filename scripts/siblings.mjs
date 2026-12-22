@@ -1,6 +1,6 @@
 /**
  * 兄弟仓库（gogoga-table、gogoga-image、../gogoga-theme…）在哪。
- * 平时脚本在 plugins/gogoga-mindmap 里跑，兄弟仓库就在 `..`；在 git worktree（Orca、Claude 开的隔离副本）里跑时，
+ * 平时脚本在 plugins/better-mindmap 里跑，兄弟仓库就在 `..`；在 git worktree（Orca、Claude 开的隔离副本）里跑时，
  * worktree 不在 plugins/ 下面，`..` 找不到它们，所以按主仓库（git common dir 所在的那个 checkout）的位置找。
  */
 import { execFileSync } from "node:child_process";

@@ -6,6 +6,5 @@
   "description": "Edit Markdown notes as XMind-style mind maps. Headings and list items become nodes, and edits on either side stay in sync.",
   "author": "jackwei",
   "isDesktopOnly": false,
-  "authorUrl": "https://github.com/JackWeiGogoga",
-  "fundingUrl": "https://afdian.com/a/jackweigogoga"
+  "authorUrl": "https://github.com/JackWeiGogoga"
 }

@@ -215,7 +215,7 @@ A node with the `table` marker draws the first Markdown table in its note inside
 	<!-- gogoga-table: {"w":[120,null]} -->
 ```
 
-The `<!-- gogoga-table: {...} -->` line right under the table is [gogoga Table](https://github.com/JackWeiGogoga/gogoga-table)'s format. It stores what a GFM table can't hold: column widths, colors, merged cells and so on. It's an HTML comment, invisible elsewhere. Leave it out when writing by hand; deleting it only loses those styles, not the table's content.
+The `<!-- gogoga-table: {...} -->` line right under the table is the table plugin's format. It stores what a GFM table can't hold: column widths, colors, merged cells and so on. It's an HTML comment, invisible elsewhere. Leave it out when writing by hand; deleting it only loses those styles, not the table's content.
 
 ## Node text
 
@@ -238,7 +238,7 @@ A few things at the start of the text get special display, but they're just char
 - **Only the lines you changed.** Edit a node in the map and only that line (with its marker) changes in the file. Blank lines, indentation, list bullets, trailing spaces, line endings and your own comments stay byte for byte.
 - **Renaming.** When the central topic is a level-1 heading that matches the file name, editing it in the map renames the note, and Obsidian updates links in other notes. If they already differ, nothing is linked; this can be turned off in the settings.
 - **If an exact merge isn't possible**, the plugin falls back to writing the whole note in its own format: structure and content are the same, layout (blank lines, indentation) follows the plugin's style. This is rare.
-- **Diagnostics (desktop).** If a save empties a note, removes more than 30% of it, or leaves signs of a broken merge, the plugin warns you and keeps a copy of the text before and after outside the vault (in `gogoga-diagnostics/` under Obsidian's app data folder). It stays on this computer: not uploaded, not synced.
+- **Diagnostics (desktop).** If a save empties a note, removes more than 30% of it, or leaves signs of a broken merge, the plugin warns you and keeps a copy of the text before and after outside the vault (in `better-mind-diagnostics/` under Obsidian's app data folder). It stays on this computer: not uploaded, not synced.
 
 ## Data kept outside the note
 
@@ -311,4 +311,4 @@ The launch plan for Q3.
 3. Book the venue
 ````
 
-To have an AI write mind maps for you, give it [`skills/gogoga-mindmap/SKILL.md`](../skills/gogoga-mindmap/SKILL.md), a condensed version of this page.
+To have an AI write mind maps for you, give it [`skills/better-mindmap/SKILL.md`](../skills/better-mindmap/SKILL.md), a condensed version of this page.

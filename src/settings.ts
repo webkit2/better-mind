@@ -28,8 +28,6 @@ export function embedToolbarLayout(s: MindMapSettings): BarItem[] {
   return s.embedToolbar === "custom" ? mergeLayout(s.embedToolbarLayout, EMBED_TOOLBAR_DEFAULT) : mergeLayout(s.toolbarLayout, TOOLBAR_DEFAULT);
 }
 
-const FUNDING_URL = "https://afdian.com/a/jackweigogoga";
-
 export interface MindMapSettings {
   defaultStructure: Structure;
   defaultTheme: ThemeId;
@@ -40,7 +38,7 @@ export interface MindMapSettings {
   indent: "tab" | "2" | "4";
   /** 代码块嵌入的最大高度 */
   codeBlockMaxHeight: number;
-  /** 是否接管 ```mindmap 代码块；关掉就只认 ```better-mindmap（旧名 ```gogoga-mindmap 继续兼容），把 mindmap 让给 Markmind 等同名插件 */
+  /** 是否接管 ```mindmap 代码块；关掉就只认 ```better-mindmap，把 mindmap 让给 Markmind 等同名插件 */
   claimMindmapBlock: boolean;
   /** .xmind 被别的插件占了的提示已经弹过（只弹一次） */
   xmindTakenNoticed?: boolean;
@@ -894,13 +892,6 @@ export class MindMapSettingTab extends PluginSettingTab {
       this.customThemesPage(),
       // 诊断（只在电脑端）：异常时的副本、详细记录、导出
       ...(this.plugin.diag ? [page(t("settings.group.diag"), t("settings.page.diag"), diagSettingDefinitions(this.app, this.plugin.diag))] : []),
-      {
-        name: t("settings.support.name"),
-        desc: t("settings.support.desc"),
-        render: (setting) => {
-          setting.addButton((b) => b.setButtonText(t("settings.support.button")).onClick(() => window.open(FUNDING_URL)));
-        },
-      },
     ];
   }
 

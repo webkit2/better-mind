@@ -4,7 +4,7 @@
  * 透明度、自定义（系统取色器）。按下色板里的东西不让编辑器失焦（pointerdown / mousedown 都 preventDefault），
  * 所以透明度是自己画的滑块，不用 <input type="range">（它要拿焦点才能拖）
  *
- * gogoga Mind Map 和 gogoga Table 共用（源头在脑图，scripts/sync-table.mjs 复制到表格的 src/core/）：
+ * better-mind 和 表格插件 共用（源头在脑图，scripts/sync-table.mjs 复制到表格的 src/core/）：
  * 这里不引用哪一边的翻译，界面上的字由调用方在 PaletteOptions.text 里给
  */
 

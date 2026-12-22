@@ -1,18 +1,18 @@
 ---
-name: gogoga-mindmap
+name: better-mindmap
 description: Write mind maps for the better-mind plugin for Obsidian. Use when the user asks to create, draft, or restructure a mind map, 思维导图 or 脑图 as an Obsidian note or as a mindmap code block inside a note, or to turn notes, an article, a book, a meeting or a plan into one. Covers which Markdown becomes nodes, the frontmatter keys for structure, theme and lines, and the %%…%% markers for color, folding, numbering, width, tables, boundaries, summaries, callouts, floating topics and relationships.
 ---
 
 # better-mind
 
-The complete format reference is [docs/format.md](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/docs/format.md); this file is the part you need to write maps.
+The complete format reference is [docs/format.md](https://github.com/webkit2/better-mind/blob/main/docs/format.md); this file is the part you need to write maps.
 
 The plugin has no file format of its own: a mind map is a plain Markdown note. Headings and list items are the nodes, and styling lives in Obsidian comments (`%%…%%`) that don't show in Reading view. Write the note, and it opens as a mind map.
 
 ## Where to write it
 
 - **A mind map note**: a `.md` file with `mindmap: true` in its frontmatter. It opens as a map.
-- **A map inside an ordinary note**: a fenced code block named `mindmap` (or `gogoga-mindmap`, which works the same) holding the same Markdown. It can have its own frontmatter at the top of the block.
+- **A map inside an ordinary note**: a fenced code block named `mindmap` (or `better-mindmap`, which works the same) holding the same Markdown. It can have its own frontmatter at the top of the block.
 - **An existing map shown in another note**: embed it like any note. `![[Map]]` shows the whole map read-only, `![[Map|80%]]` opens it at 80% zoom, and `![[Map#Heading]]` or `![[Map#^blockid]]` shows only that branch.
 
 ## What becomes a node

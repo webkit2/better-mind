@@ -48,7 +48,7 @@ export function pairs() {
   return out;
 }
 
-const mark = (name, end) => `/* ---- ${end ? "end " : ""}shared ${name}（源头在 gogoga-mindmap/src/${name}，别在这里改，跑 sync-shared.mjs） ---- */`;
+const mark = (name, end) => `/* ---- ${end ? "end " : ""}shared ${name}（源头在 better-mindmap/src/${name}，别在这里改，跑 sync-shared.mjs） ---- */`;
 
 /** 一段共用样式放进标记之间的样子 */
 export function cssBlock(name) {

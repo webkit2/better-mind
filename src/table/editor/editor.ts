@@ -3199,7 +3199,7 @@ export class TableEditor {
     });
     this.on(this.tableEl, "dblclick", (ev) => {
       const target = ev.target as HTMLElement;
-      // 双击格子里的图片：放大看（和原生表格、gogoga Mind Map 一样）；双击别处进入编辑
+      // 双击格子里的图片：放大看（和原生表格、better-mind 一样）；双击别处进入编辑
       const img = !this.editing && target.closest(".ggt-cell") ? target.closest<HTMLImageElement>(".ggt-content img") : null;
       if (img) {
         ev.preventDefault();
@@ -3825,7 +3825,7 @@ export class TableEditor {
 
   private buildFormatBar(colors: { text: string[]; highlight: string[] }): HTMLElement {
     const doc = this.root.ownerDocument;
-    // 和 gogoga Mind Map 共用的格式栏（core/format-bar.ts）：按钮、色板、写法都一样，类名用 ggt- 前缀、样式在本插件的 styles.css
+    // 和 better-mind 共用的格式栏（core/format-bar.ts）：按钮、色板、写法都一样，类名用 ggt- 前缀、样式在本插件的 styles.css
     const bar = createFormatBar(doc, {
       ns: "ggt",
       text: {
@@ -4149,7 +4149,7 @@ export class TableEditor {
       if (el.value === this.suggestDone) return this.closeSuggest();
       this.suggestDone = null;
     }
-    // 中文输入法打出来的「【【」换成 [[、紧挨光标的「】】」换成 ]]（和 gogoga Mind Map 一样，省得切输入法）。长度不变，光标不用挪
+    // 中文输入法打出来的「【【」换成 [[、紧挨光标的「】】」换成 ]]（和 better-mind 一样，省得切输入法）。长度不变，光标不用挪
     {
       const v = el.value;
       const caret = el.selectionStart;

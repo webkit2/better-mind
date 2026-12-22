@@ -15,6 +15,6 @@ test("行里有字：前面的字留在原行，后面的字挪到代码块下�
 });
 
 test("光标在行尾：原行不动，代码块接在下面", () => {
-  const r = mindmapBlockInsert("一行字", 3, "gogoga-mindmap", "Central topic");
-  assert.equal(r.text, "一行字\n```gogoga-mindmap\n# Central topic\n```\n");
+  const r = mindmapBlockInsert("一行字", 3, "better-mindmap", "Central topic");
+  assert.equal(r.text, "一行字\n```better-mindmap\n# Central topic\n```\n");
 });

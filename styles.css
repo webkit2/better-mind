@@ -610,7 +610,7 @@ body { --gg-mm-styles-loaded: 1; }
 .mm-format-bar .mm-format-btn .mm-icon { font-size: 15px; }
 .mm-format-sep { width: 1px; height: 16px; margin: 0 3px; background: var(--background-modifier-border, #e3e3e3); }
 
-/* 色板、颜色「按钮 + 下拉」的样式在 gogoga Table 的 styles.css 里（color-palette.ts 两边共用），随表格同步段带过来；这里只有脑图自己的 */
+/* 色板、颜色「按钮 + 下拉」的样式在 表格插件 的 styles.css 里（color-palette.ts 两边共用），随表格同步段带过来；这里只有脑图自己的 */
 .mm-format-bar .mm-color-split { height: 28px; }
 .mm-swatch-more { all: unset; box-sizing: border-box; height: 18px; padding: 0 3px; margin-left: 1px; border-radius: 4px; font-size: 11px; letter-spacing: 1px; line-height: 18px; color: var(--text-muted, #888); cursor: pointer; }
 .mm-swatch-more:hover { background: var(--background-modifier-hover, rgba(0, 0, 0, 0.06)); color: var(--text-normal); }
@@ -1111,7 +1111,7 @@ body.is-mobile .gg-mm-root .mm-popover, body.is-mobile .mm-popover.mm-popover { 
   transform-origin: 0 0;
   pointer-events: none;
 }
-/* 备注里的表格（查看时脑图画的，编辑时装了 gogoga Table 由它画的）：和原生表格一样不超出备注框，长文字换行，
+/* 备注里的表格（查看时脑图画的，编辑时装了 表格插件 由它画的）：和原生表格一样不超出备注框，长文字换行，
    拖宽、拖窄备注框表格跟着变；列太多、实在放不下时才横向滚动。表格组件默认按内容排宽（width: max-content） */
 .mm-note-table .ggt-table, .mm-note-live .ggt-table { width: auto; max-width: 100%; }
 /* 表格插件为了压过 Minimal 等主题的限宽，给 .ggt-table 写了带 :not(#id) 的高权重 max-width: none；备注里的表格要跟着框宽换行，写得更具体一层压回来 */
@@ -1341,7 +1341,7 @@ body.is-mobile .gg-mm-root .mm-popover, body.is-mobile .mm-popover.mm-popover { 
 .mm-popover.is-live .mm-note-live .cm-scroller { padding: 0; font-size: inherit; }
 .mm-popover.is-live .mm-note-live .cm-content { padding: 0 12px 24px 12px; max-width: none; line-height: 1.55; }
 .mm-popover.is-live .mm-note-live .cm-line { line-height: inherit; }
-/* 备注里有表格：左边留出表格的行手柄、「在左边加列」按钮的位置（gogoga Table 把它们画在表格外面，编辑区自己滚动会裁掉） */
+/* 备注里有表格：左边留出表格的行手柄、「在左边加列」按钮的位置（表格插件 把它们画在表格外面，编辑区自己滚动会裁掉） */
 .mm-popover.is-live.has-table .mm-note-live .cm-content { padding-left: 30px; }
 /* 查看时和编辑时留一样的边：有表格时左边留手柄的位置；Obsidian 给编辑器设了 scrollbar-gutter: stable，右边总留着滚动条的位置，
    查看时也留。不然编辑时表格窄一截、换行位置变了，看着像字变大（群友 zhiqiang）。canvas.ts 只在能所见即所得编辑时加 is-live-twin */
@@ -1885,7 +1885,7 @@ body.is-mobile .gg-mm-root .mm-popover, body.is-mobile .mm-popover.mm-popover { 
 .mm-outline-host { flex: none; width: 0; height: 100%; overflow: hidden; }
 .mm-view-content.has-outline .mm-outline-host { width: 260px; border-right: 1px solid var(--background-modifier-border, #e3e3e3); }
 /* 拖右边框改大纲宽度（宽度写在内联样式里，260px 是没写时的默认） */
-/* 和 gogoga Outline 常驻面板的拖动条一样：10px 透明拖动区骑在分隔线上（right 多减 1px 是右边框，中心正好在线上），悬停 / 拖动时分隔线处亮一条 2px 主题色细线（像 Obsidian 分屏的分隔条） */
+/* 和 大纲插件 常驻面板的拖动条一样：10px 透明拖动区骑在分隔线上（right 多减 1px 是右边框，中心正好在线上），悬停 / 拖动时分隔线处亮一条 2px 主题色细线（像 Obsidian 分屏的分隔条） */
 .mm-view-content.has-outline .mm-outline-host { position: relative; overflow: visible; z-index: 3; }
 .mm-outline-resizer { position: absolute; top: 0; bottom: 0; right: -6px; width: 10px; cursor: col-resize; z-index: 5; touch-action: none; }
 .is-mobile .mm-outline-resizer { right: -12px; width: 22px; }
@@ -1959,7 +1959,7 @@ body.is-mobile .gg-mm-root .mm-popover, body.is-mobile .mm-popover.mm-popover { 
 .mm-outline-row:hover { background-color: var(--background-modifier-hover, #ececee); }
 .mm-outline-row.is-selected { background-color: color-mix(in srgb, var(--interactive-accent, #155dff) 14%, transparent); color: var(--text-normal, #1f1f1f); }
 /* 缩进竖线（设置里，默认开）：每行在它每一级上级的箭头中心（6 + 层级×14 − 4 + 9 = 11px 起，每级 14px）画一段竖线，
-   上下行接起来就是一条线，和 gogoga Outline、Obsidian 自带大纲一样用 --nav-indentation-guide-color */
+   上下行接起来就是一条线，和 大纲插件、Obsidian 自带大纲一样用 --nav-indentation-guide-color */
 body.gg-mm-outline-guides .mm-outline-row {
   background-image: repeating-linear-gradient(to right, var(--nav-indentation-guide-color, var(--background-modifier-border, #ddd)) 0 1px, transparent 1px 14px);
   background-size: calc(var(--depth, 0) * 14px) 100%;
@@ -1970,7 +1970,7 @@ body.gg-mm-outline-guides .mm-outline-row {
 .mm-outline-text.is-placeholder { color: var(--text-muted, #888); }
 /* 概要主题：文字前面加一个大括号，看得出它是前面几项的概要 */
 .mm-outline-row.is-summary-topic .mm-outline-text::before { content: "} "; color: var(--text-faint, #999); }
-/* 折叠箭头：和 gogoga Outline 的面板一致（18px 点击区、14px chevron-right，展开时转 90°） */
+/* 折叠箭头：和 大纲插件 的面板一致（18px 点击区、14px chevron-right，展开时转 90°） */
 .mm-outline-chevron { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-inline-start: -4px; border-radius: var(--radius-s, 4px); color: var(--text-muted, #888); cursor: pointer; }
 .mm-outline-chevron svg { width: 14px; height: 14px; stroke-width: 2.25; transform: rotate(90deg); transition: transform 120ms ease; }
 .mm-outline-chevron.is-folded svg { transform: none; }
@@ -1997,7 +1997,7 @@ body.gg-mm-outline-wrap .mm-outline-row > :not(.mm-outline-text) { margin-top: 0
 .mm-outline-row[style*="--depth: 0"] .mm-outline-text { font-weight: 600; }
 .mm-outline-row[style*="--depth: 1"] .mm-outline-text { font-weight: 500; }
 .mm-outline-row.is-editing .mm-outline-text { white-space: pre-wrap; user-select: text; -webkit-user-select: text; background: var(--background-primary, #fff); border-radius: 3px; padding: 0 3px; }
-/* 大纲配色「按标题样式」（gogoga德米安 2026-12-10）：第几层用主题里 H几 的颜色、粗细，字号只按 3 成变化（和 gogoga Outline 一样），
+/* 大纲配色「按标题样式」（gogoga德米安 2026-12-10）：第几层用主题里 H几 的颜色、粗细，字号只按 3 成变化（和 大纲插件 一样），
    中心主题 H1、主主题 H2……第 6 层往下都是 H6；没设标题颜色的主题就只有粗细、字号的区别 */
 body.gg-mm-outline-hstyle .mm-outline-row[data-h="1"] .mm-outline-text:not(.is-placeholder) { color: var(--h1-color, inherit); font-weight: var(--h1-weight, 600); font-size: calc(1em + (var(--h1-size, 1em) - 1em) * 0.3); }
 body.gg-mm-outline-hstyle .mm-outline-row[data-h="2"] .mm-outline-text:not(.is-placeholder) { color: var(--h2-color, inherit); font-weight: var(--h2-weight, 600); font-size: calc(1em + (var(--h2-size, 1em) - 1em) * 0.3); }
@@ -3000,7 +3000,7 @@ body.mm-strike-done .gg-mm-root:not(.is-recite) .mm-label.has-done-task { text-d
 
 /* ==== gogoga-table 同步开始（scripts/sync-table.mjs 生成，别直接改） ==== */
 /*
- * gogoga Table
+ * 表格插件
  * 默认样式参考 Notion 的简单表格：直角、极淡的分隔线、表头一点浅底，靠留白分层。
  * 颜色全部取 Obsidian 主题变量，换主题、深浅色都跟着变。
  */
@@ -4077,7 +4077,7 @@ body.is-mobile .ggt-menu { z-index: 2147483000; backdrop-filter: none; -webkit-b
 /* 实时预览里格子不在 .markdown-rendered 下面，Obsidian 给行内代码的样式套不上：照它的写法补一份（阅读视图里本来就有） */
 .ggt-content :not(pre) > code { color: var(--code-normal); font-family: var(--font-monospace); background-color: var(--code-background); border-radius: var(--code-radius); font-size: var(--code-size); padding: 0.1em 0.25em; }
 
-/* ---------- 颜色「按钮 + 下拉」和色板（core/color-palette.ts，源头在 gogoga Mind Map）：表格的格式栏用；脑图的浮动工具栏、格式栏、设置页也用这一份（随同步段带过去） ---------- */
+/* ---------- 颜色「按钮 + 下拉」和色板（core/color-palette.ts，源头在 better-mind）：表格的格式栏用；脑图的浮动工具栏、格式栏、设置页也用这一份（随同步段带过去） ---------- */
 .mm-hl-chip:not([data-highlight]) { background: var(--text-highlight-bg, rgba(255, 208, 0, 0.4)); }
 /* A 在上、色条在下，右边 V 形箭头。平时没有边框（和工具栏其他按钮一样），鼠标移上去才出现一圈浅色实线框和中间的竖线。
    按钮要 all: unset 去掉 Obsidian 的按钮样式，后面的规则都挂在 .mm-color-split 下面，优先级压过它 */

@@ -791,7 +791,7 @@ const en = {
   "confirm.convert": "Convert",
   "notice.saveImageUnsupported": "Saving images isn't supported here",
   "notice.saveImageFailed": "Failed to save image: {error}",
-  "notice.oldTablePlugin": "better-mind: your gogoga Table is {version}. Selecting text in a table inside a node's note shows the format bar (highlight, colors) only with gogoga Table {min} or later. Update it under Settings → Community plugins → Check for updates.",
+  "notice.oldTablePlugin": "better-mind: your Table plugin is {version}. Selecting text in a table inside a node's note shows the format bar (highlight, colors) only with Table plugin {min} or later. Update it under Settings → Community plugins → Check for updates.",
   "notice.xmindTaken": "better-mind: another plugin already opens .xmind files, so .xmind files stay with that plugin. Mind maps in notes are not affected.",
   "notice.imageAddedToNote": "Image added to this node's note",
   "notice.noBlockId": "This node has no block ID yet; one can only be generated while editing",
@@ -878,9 +878,6 @@ const en = {
   "settings.toolbarAutoHide.name": "Hide the toolbar automatically",
   "settings.toolbarAutoHide.desc": "Keeps only a small handle. The toolbar appears when the pointer moves to the canvas edge next to it or near the handle, and hides again when the pointer leaves. On touch screens, tap the handle to show it and tap elsewhere to hide it.",
   "settings.toolbar.name": "Toolbar position",
-  "settings.support.name": "Support the author",
-  "settings.support.desc": "This plugin is free and open source. If it helps you, you can support it on afdian.",
-  "settings.support.button": "☕ Open afdian",
   "settings.touchToggles.name": "Fold buttons on touch screens",
   "settings.touchToggles.desc": "Phones and tablets have no hover, so the fold button (the circle after a node with children) is always shown by default. Choose “Only when selected” to show it like on desktop: on the selected node and on folded branches only. Folding an open branch then takes two taps: select the node, then tap the button.",
   "settings.touchToggles.always": "Always shown",
@@ -1037,7 +1034,7 @@ const en = {
   "why.crossSide": "These nodes are on different sides of the central topic, so one brace can't cover them",
   "why.crossBusy": "Both end nodes already start a cross-branch summary",
   "why.crossNoTopic": "Cross-branch summaries can't have subtopics yet; they hold text only. For subtopics, use a summary within one parent",
-  "why.needImagePlugin": "Install and turn on the gogoga Image plugin to crop, rotate, annotate or resize images in mind maps",
+  "why.needImagePlugin": "Install and turn on the Image plugin to crop, rotate, annotate or resize images in mind maps",
   "why.crossRangeEnd": "There's no node further along that this summary can reach",
   "why.crossRangeOne": "It's already as small as it can get; any smaller and it wouldn't span branches",
   "why.topicConvert": "A summary topic's level can't be changed",
@@ -1045,7 +1042,7 @@ const en = {
   "why.headingsOnly": "\"Only headings as nodes\" is on in settings, so nodes can't become list items",
   "why.splitNone": "Nothing in this node can be split this way",
   "settings.claimBlock.name": "Render ```mindmap code blocks",
-  "settings.claimBlock.desc": "```better-mindmap always works (the old ```gogoga-mindmap still works too). Turn this off if another plugin (such as Markmind) should handle ```mindmap blocks. Takes effect after reloading the plugin or restarting Obsidian.",
+  "settings.claimBlock.desc": "```better-mindmap always works. Turn this off if another plugin (such as Markmind) should handle ```mindmap blocks. Takes effect after reloading the plugin or restarting Obsidian.",
   "settings.linkOpen.name": "Open note links in",
   "settings.linkOpen.desc": "Where a click on a note link in a node or note opens it. Right split keeps the mind map on the left and reuses the same split for the next link. ⌘-click (Ctrl-click) always opens a new tab, ⌘⌥-click (Ctrl+Alt-click) the right split.",
   "settings.linkOpen.current": "Current tab",
@@ -2085,7 +2082,7 @@ const zh: Record<Key, string> = {
   "confirm.convert": "转换",
   "notice.saveImageUnsupported": "当前环境不支持保存图片",
   "notice.saveImageFailed": "保存图片失败：{error}",
-  "notice.oldTablePlugin": "better-mind：你装的 gogoga Table 是 {version}，备注里的表格选中文字出格式栏（高亮、颜色）要 gogoga Table {min} 以上。请在 设置 → 第三方插件 → 检查更新 里更新它。",
+  "notice.oldTablePlugin": "better-mind：你装的表格插件是 {version}，备注里的表格选中文字出格式栏（高亮、颜色）要表格插件 {min} 以上。请在 设置 → 第三方插件 → 检查更新 里更新它。",
   "notice.xmindTaken": "better-mind：已经有别的插件在打开 .xmind 文件，.xmind 继续交给它打开。笔记里的脑图不受影响。",
   "notice.imageAddedToNote": "图片已加到这个节点的备注里",
   "notice.noBlockId": "这个节点还没有块 id，需要在可编辑状态下生成",
@@ -2167,9 +2164,6 @@ const zh: Record<Key, string> = {
   "settings.toolbarAutoHide.name": "自动收起工具栏",
   "settings.toolbarAutoHide.desc": "平时只留一个小把手。鼠标移到工具栏那一侧的画布边缘，或靠近小把手时，工具栏就会出来，离开后自动收起。触屏上点小把手展开，点别处收起。",
   "settings.toolbar.name": "工具栏位置",
-  "settings.support.name": "支持作者",
-  "settings.support.desc": "插件免费开源。如果它帮到了你，欢迎在爱发电支持一下。",
-  "settings.support.button": "☕ 去爱发电",
   "settings.touchToggles.name": "触屏上的折叠按钮",
   "settings.touchToggles.desc": "手机和平板没有鼠标悬停，带子节点的节点后面的折叠按钮（圆圈）默认一直显示。选「只在选中和已折叠时显示」就和电脑上一样：只有选中的节点和已经折叠的分支显示。这样折叠一个展开的分支要点两下：先点节点选中，再点按钮。",
   "settings.touchToggles.always": "一直显示",
@@ -2325,7 +2319,7 @@ const zh: Record<Key, string> = {
   "why.crossSide": "这几个节点分在中心主题两边，一个括号括不到",
   "why.crossBusy": "两头的节点都已经各带一个跨分支的概要了",
   "why.crossNoTopic": "跨分支概要暂时不能加子主题，只能写文字。要挂子主题，请用同一父节点下的概要",
-  "why.needImagePlugin": "装上并启用 gogoga Image 插件后，可以在脑图里裁剪、旋转、标注、调整图片尺寸",
+  "why.needImagePlugin": "装上并启用图片插件后，可以在脑图里裁剪、旋转、标注、调整图片尺寸",
   "why.crossRangeEnd": "后面没有能再括进来的节点了",
   "why.crossRangeOne": "已经缩到最小了，再少括就不跨分支了",
   "why.topicConvert": "概要主题不能转换层级",
@@ -2333,7 +2327,7 @@ const zh: Record<Key, string> = {
   "why.headingsOnly": "设置里开了「只把标题当节点」，不能转成列表",
   "why.splitNone": "这个节点里找不到按这种方式拆的地方",
   "settings.claimBlock.name": "渲染 ```mindmap 代码块",
-  "settings.claimBlock.desc": "```better-mindmap 始终可用（旧的 ```gogoga-mindmap 也仍然有效）。如果想让 Markmind 等其他插件处理 ```mindmap 代码块，就关掉这项。重新加载插件或重启 Obsidian 后生效。",
+  "settings.claimBlock.desc": "```better-mindmap 始终可用。如果想让 Markmind 等其他插件处理 ```mindmap 代码块，就关掉这项。重新加载插件或重启 Obsidian 后生效。",
   "settings.linkOpen.name": "点链接时打开在",
   "settings.linkOpen.desc": "点节点、备注里的笔记链接时在哪里打开。选「右侧分屏」时脑图留在左边，下一个链接还在同一个分屏里打开。⌘ 点（Ctrl 点）总是新标签页，⌘⌥ 点（Ctrl+Alt 点）总是右侧分屏。",
   "settings.linkOpen.current": "当前标签页",
@@ -2618,7 +2612,7 @@ export function t(key: Key, vars?: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m));
 }
 
-/** 色板（color-palette.ts，和 gogoga Table 共用）上的文字 */
+/** 色板（color-palette.ts，和 表格插件 共用）上的文字 */
 export function paletteText(): { common: string; recent: string; alpha: string; custom: string } {
   return { common: t("palette.common"), recent: t("palette.recent"), alpha: t("palette.alpha"), custom: t("palette.custom") };
 }

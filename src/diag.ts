@@ -5,7 +5,7 @@
  *   发现异常（变空、一次少三成以上、出现拼坏的特征、合并冲突）时，把这些事件和变化前后的全文存一份「事故」。
  * - 详细诊断（默认关，打开 7 天后自动关）：每条事件都追加写进记录文件，和用户一起细查时用。
  *
- * 全部存在库外：系统给 Obsidian 的应用数据目录下的 gogoga-diagnostics/<库>/，git、网盘同步都碰不到。
+ * 全部存在库外：系统给 Obsidian 的应用数据目录下的 better-mind-diagnostics/<库>/，git、网盘同步都碰不到。
  * 开关也存在那里（config.json），脑图和表格插件共用一份，按设备各管各的。
  * 两个插件各有一份这个文件（源头在脑图，sync-table 复制给表格），各自一个实例，事故按内容去重。
  * 这里不依赖 Obsidian，记录出任何错都吞掉：诊断不能影响保存和编辑。
@@ -149,7 +149,7 @@ function nodeApi(): NodeApi | null {
   }
 }
 
-/** 系统给 Obsidian 的应用数据目录（和 Obsidian 自己的 obsidian.json 同一处）下的 gogoga-diagnostics */
+/** 系统给 Obsidian 的应用数据目录（和 Obsidian 自己的 obsidian.json 同一处）下的 better-mind-diagnostics */
 export function diagRoot(n: NodeApi): string {
   const { path, home, platform, env } = n;
   const appData =
@@ -158,7 +158,7 @@ export function diagRoot(n: NodeApi): string {
       : platform === "win32"
         ? path.join(env.APPDATA ?? path.join(home, "AppData", "Roaming"), "obsidian")
         : path.join(env.XDG_CONFIG_HOME ?? path.join(home, ".config"), "obsidian");
-  return path.join(appData, "gogoga-diagnostics");
+  return path.join(appData, "better-mind-diagnostics");
 }
 
 const stamp = (t: number) => {
@@ -416,7 +416,7 @@ export class Diag {
       }
       const out = n.path.join(this.base, "exports");
       n.fs.mkdirSync(out, { recursive: true });
-      const p = n.path.join(out, `gogoga-diagnostics-${stamp(Date.now())}.json`);
+      const p = n.path.join(out, `better-mind-diagnostics-${stamp(Date.now())}.json`);
       n.fs.writeFileSync(p, JSON.stringify({ generated: new Date().toISOString(), options: opts, config: this.config(), env: this.env(), events, logs, incidents }, null, 1));
       return p;
     } catch {

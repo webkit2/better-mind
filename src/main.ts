@@ -264,7 +264,7 @@ function previewLineAt(view: MarkdownView, target: HTMLElement): number | null {
   return li && sec.el.contains(li) ? sec.start.line + Number(li.dataset.line) : sec.start.line;
 }
 
-/** 备注表格格式栏要的 gogoga Table 最低版本（0.22.1 起在脑图备注编辑框里一直出） */
+/** 备注表格格式栏要的 表格插件 最低版本（0.22.1 起在脑图备注编辑框里一直出） */
 const MIN_TABLE_VERSION = "0.22.1";
 
 /** a 比 b 旧（只比数字段，1.2.3 这种） */
@@ -278,7 +278,7 @@ export function versionBefore(a: string, b: string): boolean {
   return false;
 }
 
-/** gogoga Image 插件的接口（只列脑图用到的） */
+/** 图片插件 插件的接口（只列脑图用到的） */
 interface ImageApi {
   savePastedFile?: (file: File, sourcePath: string) => Promise<TFile | null>;
   editItems?: (file: TFile, cb: { changed: () => void; annotated: (nf: TFile, created: boolean) => void }) => { title: string; icon: string; run: () => void }[];
@@ -327,7 +327,7 @@ export default class MindMapPlugin extends Plugin {
   private mathCache = new MathCache<HTMLElement>();
   private propertyIcons: PropertyIconDecorator | null = null;
 
-  /** 备注里的表格由 gogoga Table 画：它太旧时格子里选中文字不出格式栏（群友装着 0.19.2，以为高亮没修好）。每次启动只提示一次 */
+  /** 备注里的表格由 表格插件 画：它太旧时格子里选中文字不出格式栏（群友装着 0.19.2，以为高亮没修好）。每次启动只提示一次 */
   private oldTableWarned = false;
   private warnOldTablePlugin(): void {
     if (this.oldTableWarned) return;
@@ -418,7 +418,7 @@ export default class MindMapPlugin extends Plugin {
     return null;
   }
 
-  /** gogoga Image 给的接口（装着、启用着、版本够新才有 editItems / savePastedFile），见它的 ImageApi */
+  /** 图片插件 给的接口（装着、启用着、版本够新才有 editItems / savePastedFile），见它的 ImageApi */
   imageApi(): ImageApi | null {
     const p = (this.app as unknown as { plugins?: { plugins?: Record<string, { api?: ImageApi | null } | undefined> } }).plugins?.plugins?.["gogoga-image"];
     return p?.api ?? null;
@@ -3295,9 +3295,8 @@ export default class MindMapPlugin extends Plugin {
       );
       ctx.addChild(child);
     };
-    // better-mindmap 是专属名字，总能用；旧的 gogoga-mindmap 代码块继续兼容；mindmap 和 Markmind 撞名，设置里可以让给它（改了重新加载插件生效）
+    // better-mindmap 是专属名字，总能用；mindmap 和 Markmind 撞名，设置里可以让给它（改了重新加载插件生效）
     this.registerMarkdownCodeBlockProcessor("better-mindmap", processor);
-    this.registerMarkdownCodeBlockProcessor("gogoga-mindmap", processor);
     // mindmap 已经被别的插件（Markmind 等）登记了：让给它，不然整个插件加载失败（#34）
     if (this.settings.claimMindmapBlock)
       try {
@@ -3945,7 +3944,7 @@ export default class MindMapPlugin extends Plugin {
         const file = await this.app.vault.createBinary(path, data);
         return this.app.metadataCache.fileToLinktext(file, sourcePath());
       },
-      // gogoga Image 装着、开着：粘贴的图交给它存（命名、转格式、保存位置和 Markdown 模式一致）
+      // 图片插件 装着、开着：粘贴的图交给它存（命名、转格式、保存位置和 Markdown 模式一致）
       saveImageVia: async (f) => {
         const api = this.imageApi();
         const saved = api?.savePastedFile ? await api.savePastedFile(f, sourcePath()) : null;
@@ -3983,9 +3982,9 @@ export default class MindMapPlugin extends Plugin {
       setTooltip: (el, text, placement, delay) => setTooltip(el, text, { placement, delay: delay ?? 150 }),
       setIcon: (el, name) => setIcon(el, name),
       dailyNote: () => dailyNote(this.app),
-      // 节点表格的加密格子：用 gogoga Table 的主密码会话（两边共用主密码、一起锁定）；没装、没开就只能看到 ••••••
+      // 节点表格的加密格子：用 表格插件 的主密码会话（两边共用主密码、一起锁定）；没装、没开就只能看到 ••••••
       tableSecrets: () => (this.app as unknown as { plugins?: { plugins?: Record<string, { secrets?: SecretBox | null } | undefined> } }).plugins?.plugins?.["gogoga-table"]?.secrets ?? null,
-      // 查看备注时的表格也按 gogoga Table 的设置画（编辑时是它画的）：新版本有 styleTable 就交给它，老版本按设置自己写
+      // 查看备注时的表格也按 表格插件 的设置画（编辑时是它画的）：新版本有 styleTable 就交给它，老版本按设置自己写
       styleNoteTable: (root) => {
         type TableSettings = { preset?: string; zebra?: boolean; density?: string; fontSize?: number; align?: string; fullWidth?: boolean; fitCols?: boolean; strictStyle?: boolean; cellPadX?: number };
         const tp = (this.app as unknown as { plugins?: { plugins?: Record<string, { styleTable?: (root: HTMLElement) => void; settings?: TableSettings } | undefined> } }).plugins?.plugins?.["gogoga-table"];
@@ -4007,7 +4006,7 @@ export default class MindMapPlugin extends Plugin {
         if (s.cellPadX && s.cellPadX !== 10 && [4, 6, 8].includes(s.cellPadX)) root.style.setProperty("--ggt-pad-user", `${s.cellPadX}px`);
         root.dispatchEvent(new Event("ggt-restyle"));
       },
-      // 节点表格状态列的选项预设（#31，存在 gogoga Table 的设置里）：没装、没开就是 null，节点表格里没有预设，编辑选项照常
+      // 节点表格状态列的选项预设（#31，存在 表格插件 的设置里）：没装、没开就是 null，节点表格里没有预设，编辑选项照常
       tablePresets: () => {
         const tp = (this.app as unknown as { plugins?: { plugins?: Record<string, { optionPresets?: OptionPreset[]; saveOptionPreset?: (p: OptionPreset) => void } | undefined> } }).plugins?.plugins?.["gogoga-table"];
         return tp?.optionPresets ? { list: tp.optionPresets, save: (p: OptionPreset) => tp.saveOptionPreset?.(p) } : null;

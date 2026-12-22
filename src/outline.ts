@@ -325,7 +325,7 @@ export class OutlinePanel {
       // 搜索时命中的都露出来，不看折叠：不画箭头
       const canFold = node.children.length > 0 && !this.keep;
       chevron.className = "mm-outline-chevron" + (canFold ? "" : " is-leaf") + (this.isFolded(node) ? " is-folded" : "");
-      // 和 gogoga Outline 一样用 chevron-right 图标（以前是 11px 的 ▾ 字符，太小不好点）；没有子节点的行留空位，文字对齐
+      // 和 大纲插件 一样用 chevron-right 图标（以前是 11px 的 ▾ 字符，太小不好点）；没有子节点的行留空位，文字对齐
       if (canFold) setIcon(chevron, "chevron-right");
       chevron.addEventListener("click", (ev) => {
         ev.stopPropagation();

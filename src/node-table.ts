@@ -88,7 +88,7 @@ export function addTable(note: string, inList: boolean, rows = 3, cols = 3): str
 export type NotePart = { md: string; raw?: string; slots?: { mark: string; table: Table }[] } | { table: Table };
 
 /**
- * 备注（已去掉标注块包装）里顶格的表格单独拿出来，和节点表格一样用 gogoga 表格的样子画。
+ * 备注（已去掉标注块包装）里顶格的表格单独拿出来，和节点表格一样用 表格插件的样子画。
  * 列表里的表格不能拆出来（列表会断开）：给了 slot 就在原来的位置换成它返回的占位，同样缩进、
  * 还在那个列表项里，渲染完再换成表格；没给就留在 Markdown 里。没有要处理的就返回一整段
  */

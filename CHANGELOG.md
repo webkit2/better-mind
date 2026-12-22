@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to gogoga Mind Map are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). 中文版见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md).
+All notable changes to better-mind are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). 中文版见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md).
 
 ## [Unreleased]
 
@@ -10,8 +10,8 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Read-only support for `<font color>` and `<font style>` text colors: colored text written with `<font>` tags displays with its color on the canvas and in inline edit previews (including leading or trailing spaces inside quotes), without modifying the original Markdown, and hex color codes inside them are no longer mistaken for `#tags`.
 
 ### Changed
-- Copying nodes with relationships (gogoga-mindmap#94): copying nodes or boundaries now keeps only relationships whose endpoints are both inside the copied selection, instead of bringing along lines pointing to unselected topics or boundaries. Cutting keeps existing relationships as before, and selecting both ends together still copies the line between them.
-- Embedded tables follow gogoga Table 0.62.0: the table menu adds a **Visible columns** checklist to choose which columns to show or restore all columns at once; the column menu puts all five total options in one row of icons, with tooltips, keyboard selection, and a **No total** icon when a total is already set.
+- Copying nodes with relationships (#94): copying nodes or boundaries now keeps only relationships whose endpoints are both inside the copied selection, instead of bringing along lines pointing to unselected topics or boundaries. Cutting keeps existing relationships as before, and selecting both ends together still copies the line between them.
+- Embedded tables follow Table plugin 0.62.0: the table menu adds a **Visible columns** checklist to choose which columns to show or restore all columns at once; the column menu puts all five total options in one row of icons, with tooltips, keyboard selection, and a **No total** icon when a total is already set.
 
 ### Fixed
 - In Live Preview, pressing Tab repeatedly while typing in an embedded mind map now keeps the next child node in edit mode. Text stays in the map even when the note contains several maps or topics with the same name.
@@ -38,10 +38,10 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ### Added
 - New structure: Nested boxes, for maps with many items such as a question bank. A topic with subtopics is a box with its title in the top-left corner; a topic without any, or a folded one, is a card; boxes sit inside boxes with no connecting lines. Items run down a column and then continue in the next one, and the number of columns is chosen for you, so the map no longer turns into one long strip. Expanded notes show right under the card's title. Boxes are just a thin light outline, and each card's title bar is a light tint of the theme's main color: Rainbow and Forest follow the branch colors, and a topic with its own color uses that one. Pick it from the structure menu in the toolbar, More ▸ Branch structure, or the default structure setting; floating topics can use it too. Topics inside a box can't have their own structure yet, and callouts, boundaries and summaries aren't drawn there (they stay in the note); `.xmind` export uses a logic chart instead. In the note it's `mindmap-structure: panels` or `%%layout=panels%%`; if you sync across devices, update them all, since older versions don't know this marker and show it as plain text.
 - Relationships can now connect to boundaries: boundary to boundary, or between a boundary and a node. Right-click a boundary and choose **Add relationship**, or click its edge or title while connecting. Lines follow the boundary as it grows or moves and are removed with it. XMind imports keep relationships attached to boundaries too (#93). If you sync across devices, update them all, since editing in an older version may drop lines connected to boundaries.
-- Rotate an image while viewing it large (gogoga-image#16): a new button to the left of the close button turns it 90° clockwise per click, and you can still zoom and drag it afterwards. This only affects the current view: the image file isn't changed, and the rotation resets when you switch images or close the viewer.
+- Rotate an image while viewing it large : a new button to the left of the close button turns it 90° clockwise per click, and you can still zoom and drag it afterwards. This only affects the current view: the image file isn't changed, and the rotation resets when you switch images or close the viewer.
 
 ### Improved
-- Viewing images large on phones and tablets (gogoga-image#16): the previous / next arrows are now at the bottom, on either side of "3 / 7", so they no longer sit on top of the image, and the image stays clear of that strip. If you were typing when you opened the image, the keyboard and editing toolbar are put away first so they don't cover the arrows.
+- Viewing images large on phones and tablets : the previous / next arrows are now at the bottom, on either side of "3 / 7", so they no longer sit on top of the image, and the image stays clear of that strip. If you were typing when you opened the image, the keyboard and editing toolbar are put away first so they don't cover the arrows.
 - Pressing a button in the image viewer and releasing outside it no longer closes the viewer.
 - Status columns in node tables: clicking an option in the dropdown now saves it and finishes editing right away, with the cell still selected, just like clicking a day in a date column. Choosing with the keyboard works as before (Enter picks, Enter again finishes), and multi-select columns still stay open so you can keep picking. Options are highlighted as you move the mouse over them.
 
@@ -53,9 +53,9 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.48.0] - 2026-12-17
 
 ### Improved
-- Phones (gogoga-mindmap#92): while you type in a node with the on-screen keyboard up, the bottom toolbar steps aside so it no longer covers the node, and the node is moved back above the keyboard. The toolbar comes back when the keyboard closes or you finish editing; whether you had it collapsed is kept.
+- Phones (#92): while you type in a node with the on-screen keyboard up, the bottom toolbar steps aside so it no longer covers the node, and the node is moved back above the keyboard. The toolbar comes back when the keyboard closes or you finish editing; whether you had it collapsed is kept.
 - iPad and other touch screens: swiping a finger or pen across a node or an open note card now just moves the map; it no longer selects the node or pops up the floating toolbar. Tap a node to select it, or hold it to drag as before; a pen works like a finger. Long-pressing text in a note card selects text without opening a menu. The mouse works as before.
-- Big tables in notes open faster in reading view (from gogoga Table): the page no longer re-lays itself out several extra times right after the table is drawn.
+- Big tables in notes open faster in reading view (from Table plugin): the page no longer re-lays itself out several extra times right after the table is drawn.
 
 ### Fixed
 - Android: double-tapping a note card to edit it no longer closes the editor as soon as the keyboard comes up. If the keyboard would cover the line you're typing, the map and the editor move up together.
@@ -64,7 +64,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.47.0] - 2026-12-16
 
 ### Added
-- Tables in nodes can hide columns (matching gogoga Table 0.59.0): **Hide this column** in the column menu, or right-click a selection that spans several columns and choose **Hide these columns**. The node gets narrower, and a small mark on that header border shows the columns again with one click. The cells stay in the note; they just aren't shown.
+- Tables in nodes can hide columns (matching Table plugin 0.59.0): **Hide this column** in the column menu, or right-click a selection that spans several columns and choose **Hide these columns**. The node gets narrower, and a small mark on that header border shows the columns again with one click. The cells stay in the note; they just aren't shown.
 
 ### Improved
 - In a read-only map and in recite mode, a single click on an image in a node's table opens it large, and you can step through the table's visible images.
@@ -73,29 +73,29 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.46.0] - 2026-12-16
 
 ### Changed
-- Tables in mind maps follow gogoga Table 0.58.0: choosing **Fit** under Widths in a node table's menu now also marks the table as Fit (`"fit":1` in its comment), and the Fit button stays lit. If the note is opened in the editor with gogoga Table 0.58.0, that table keeps filling the page as it gets wider or narrower. Inside nodes and in the note panel, tables look the same as before and keep their saved widths.
+- Tables in mind maps follow Table plugin 0.58.0: choosing **Fit** under Widths in a node table's menu now also marks the table as Fit (`"fit":1` in its comment), and the Fit button stays lit. If the note is opened in the editor with Table plugin 0.58.0, that table keeps filling the page as it gets wider or narrower. Inside nodes and in the note panel, tables look the same as before and keep their saved widths.
 
 ## [1.45.0] - 2026-12-16
 
 ### Added
-- Select a whole branch at once (gogoga-mindmap#91): right-click → Fold & view → Select whole branch selects the node and every topic below it, folded ones included; with several nodes selected, it selects all their branches. Then clear colors or markers, or show or hide notes, for the whole branch in one go. It's also a command you can bind a key to in Settings → Hotkeys.
+- Select a whole branch at once (#91): right-click → Fold & view → Select whole branch selects the node and every topic below it, folded ones included; with several nodes selected, it selects all their branches. Then clear colors or markers, or show or hide notes, for the whole branch in one go. It's also a command you can bind a key to in Settings → Hotkeys.
 
 ## [1.44.0] - 2026-12-16
 
 ### Added
-- Task progress totals on any node (gogoga-mindmap#91): right-click → More → Show task summary, and the node shows how many of all the tasks below it are done, for example on the node above several groups or on the central topic. It's saved in the node's comment (`%%progress%%`); if you sync across devices, update them all, since older versions don't know this marker and treat that node's whole comment as plain text. The item appears while the Task progress setting is on.
+- Task progress totals on any node (#91): right-click → More → Show task summary, and the node shows how many of all the tasks below it are done, for example on the node above several groups or on the central topic. It's saved in the node's comment (`%%progress%%`); if you sync across devices, update them all, since older versions don't know this marker and treat that node's whole comment as plain text. The item appears while the Task progress setting is on.
 
 ### Improved
-- Task progress now also counts tasks under plain nodes in between, such as groups (gogoga-mindmap#91): if "List" has tasks A and B plus a group "To do" holding task C, "List" shows 0/3 instead of 0/2, and "To do" still shows its own 0/1. Which nodes show progress is unchanged.
+- Task progress now also counts tasks under plain nodes in between, such as groups (#91): if "List" has tasks A and B plus a group "To do" holding task C, "List" shows 0/3 instead of 0/2, and "To do" still shows its own 0/1. Which nodes show progress is unchanged.
 
 ### Fixed
 - With task progress below the text, the node's fold button sat lower than the branch line.
-- The usage guide and README said clicking a checkbox cycles through incomplete, complete and removed; it only toggles between incomplete and complete (gogoga-mindmap#91). The docs now say so: remove the checkbox with Task checkbox in the right-click menu or Ctrl/⌘ + L.
+- The usage guide and README said clicking a checkbox cycles through incomplete, complete and removed; it only toggles between incomplete and complete (#91). The docs now say so: remove the checkbox with Task checkbox in the right-click menu or Ctrl/⌘ + L.
 
 ## [1.43.0] - 2026-12-16
 
 ### Added
-- Embedded mind maps can open where you left them (gogoga-mindmap#90): set "Where embedded maps open" to "Where I left it", and `![[map]]` embeds and mindmap code blocks open at the position and zoom you last dragged to, also after restarting Obsidian; click Fit on the toolbar to go back to the whole map. "Fit and center" stays the default.
+- Embedded mind maps can open where you left them (#90): set "Where embedded maps open" to "Where I left it", and `![[map]]` embeds and mindmap code blocks open at the position and zoom you last dragged to, also after restarting Obsidian; click Fit on the toolbar to go back to the whole map. "Fit and center" stays the default.
 
 ### Improved
 - Tables in topics: with the whole table selected, Backspace clears it first; pressing it again on the now empty table deletes it (same as the Table plugin), and ⌘Z undoes.
@@ -103,10 +103,10 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.42.0] - 2026-12-15
 
 ### Added
-- Tables in mind maps get the **None** style (same as gogoga Table 0.56.0): no lines at all, handy for side-by-side layouts; faint dashed lines show while you hover to edit, none in reading view or PDF export.
+- Tables in mind maps get the **None** style (same as Table plugin 0.56.0): no lines at all, handy for side-by-side layouts; faint dashed lines show while you hover to edit, none in reading view or PDF export.
 
 ### Changed
-- The table menu for tables in mind maps is tidier (same as gogoga Table 0.56.0): style, row spacing, text size, align, column widths and header rows are each one row of buttons with names lined up on the left, and the toggles sit together. Styles are renamed Grid, Minimal, 3-line, None and Theme; "Follow settings" is gone and the button chosen in settings has a small dot; column widths are a choice of Auto, Even and Fit.
+- The table menu for tables in mind maps is tidier (same as Table plugin 0.56.0): style, row spacing, text size, align, column widths and header rows are each one row of buttons with names lined up on the left, and the toggles sit together. Styles are renamed Grid, Minimal, 3-line, None and Theme; "Follow settings" is gone and the button chosen in settings has a small dot; column widths are a choice of Auto, Even and Fit.
 
 ### Fixed
 - Buttons in the table menu for tables in mind maps showed the same tooltip twice.
@@ -120,7 +120,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.40.0] - 2026-12-15
 
 ### Added
-- Tables in mind maps can go without a header, same as gogoga Table 0.55.0 (suggested by ZhangLe_1949101 on Bilibili): pick 0 under **Header rows** in the table menu and the first row is drawn as an ordinary row, without bold text or tint. You can insert rows above it, delete it and drag it, and sorting and totals include it.
+- Tables in mind maps can go without a header, same as Table plugin 0.55.0 (suggested by ZhangLe_1949101 on Bilibili): pick 0 under **Header rows** in the table menu and the first row is drawn as an ordinary row, without bold text or tint. You can insert rows above it, delete it and drag it, and sorting and totals include it.
 
 ## [1.39.0] - 2026-12-14
 
@@ -203,7 +203,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Floating topics can now use the logic chart that grows left, and floating topics on the left of a two-sided map can use horizontal timelines. These were grayed out.
 
 ### Fixed
-- With gogoga Table installed, pasting a table into an empty note (or over a fully selected one) also added the same table to the map as a new topic (group chat feedback). It now only goes into the note.
+- With Table plugin installed, pasting a table into an empty note (or over a fully selected one) also added the same table to the map as a new topic (group chat feedback). It now only goes into the note.
 
 ## [1.32.2] - 2026-12-13
 
@@ -294,7 +294,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ### Added
 - "Outline colors" setting: rows in the outline panel can follow your theme's heading styles (the central topic in H1 color and weight, main topics in H2, and so on), or draw their indentation guides and arrows in the map's branch colors, so levels and branches are easier to tell apart. Off by default.
 - Dragging a node now previews where it will land: a dashed placeholder the size of the node appears at the drop spot, with a line from its new parent, and its old connector fades. Dropping on a thin strip at the top / bottom of a node's parent-facing half (left / right in org charts) inserts it as the previous / next sibling; anywhere else still makes it the last child. Works in mind maps, org charts, timelines and fishbone diagrams (#73, thanks to selfdialog).
-- Tables in nodes follow gogoga Table 0.47.0: individual cells can now be aligned left, center or right (right-click a cell; only the selected cells change).
+- Tables in nodes follow Table plugin 0.47.0: individual cells can now be aligned left, center or right (right-click a cell; only the selected cells change).
 
 ### Fixed
 - Switching the theme of a mindmap code block (or in its large editing window) didn't write `mindmap-theme` into the block, so the theme was lost on reopen (#79). It is now saved, and removed again when you switch back to the default theme.
@@ -306,7 +306,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Mind maps embedded with ![[map]] opened zoomed far out (#77). When the map first fitted itself, the preview box sometimes hadn't reached its full size yet, and that tiny zoom was remembered as if you had chosen it. Only zooming you do yourself (wheel, pinch, the ± buttons) is remembered now, and the toolbar's Fit button forgets the remembered zoom and goes back to fitting automatically. Zoom levels remembered by earlier versions are cleared once on update; a zoom written in the link, such as ![[map|80%]], is unaffected.
 - With "Where the outline puts the node" set to Edge, timelines now follow the branch direction too (#78): horizontal timelines (same side and alternating) put the node on the left, vertical timelines on the left for right-growing branches and on the right for left-growing ones, and alternating ones by each branch. Timelines used to always center.
 - On phones and tablets the note window's drag bar is taller: it was 10 pixels, and on an iPhone a slightly-off touch panned the canvas instead. Tapping the bar twice puts the window back beside its topic; double-tapping did nothing on iPhone before.
-- Tables in nodes follow gogoga Table 0.46.0: on phones and tablets, tap a cell and drag the round handle on its bottom edge to change the row height; tap it twice to go back to automatic. Editing a sideways-scrolled table on iPhone no longer shifts the view left. The column and row resize lines fade in after the pointer rests on a border, so moving across a table no longer makes them flash, and row height is dragged from the first column. Turning off the + buttons for an edge in gogoga Table's settings hides them in tables in notes too.
+- Tables in nodes follow Table plugin 0.46.0: on phones and tablets, tap a cell and drag the round handle on its bottom edge to change the row height; tap it twice to go back to automatic. Editing a sideways-scrolled table on iPhone no longer shifts the view left. The column and row resize lines fade in after the pointer rests on a border, so moving across a table no longer makes them flash, and row height is dragged from the first column. Turning off the + buttons for an edge in Table plugin's settings hides them in tables in notes too.
 
 ## [1.22.0] - 2026-12-10
 
@@ -320,19 +320,19 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Color legend: turn on **Color legend** in Quick settings (or Settings → Toolbars and colors) and a small legend in the top-right corner of the map lists the named colors this map uses. Off by default.
 - Move the note window (Bilibili user feedback): the window that opens from a node's note icon (for viewing and editing) has a drag bar along its top. Drag it anywhere on the canvas so it stops covering the map; a dashed line links it to its node while it's away. Next time that note opens it's on the same side of the node at the same distance, at any zoom; double-click the bar to put it back by the node. Like the window's size, the position is remembered per file by the plugin, and your note isn't changed. Dragging in the text still selects it and the bottom-right corner still resizes; on touch screens, drag the bar with a finger.
 - Boundaries around floating topics, including several at once (Bilibili user feedback): select one or more floating topics (drag a selection box, or Shift- / Ctrl- / Cmd-click) and use the floating toolbar's boundary button, Ctrl/Cmd + Shift + B, or right-click → **Add boundary**. The boundary follows its topics: it grows and shrinks as you drag, fold or delete them. Like other boundaries it can have a title, is selected with a click and removed with Delete, can be undone, and shows up in exported images and PDFs and in embedded maps. Right-click a topic in the boundary for **Take out of boundary**; select other floating topics and right-click one in the boundary for **Add selected floating topics to this boundary**. The note stores it in each topic's hidden marker (`frame=f1 "Title"`), so renaming topics doesn't affect it.
-- Tables in nodes follow gogoga Table 0.45.0: selecting several cells shows their sum, average, count, min and max under the table; freeze the first few columns with **Freeze up to this column**; drag a row's bottom edge to set its height; truncate long text in a column to one line with an ellipsis.
+- Tables in nodes follow Table plugin 0.45.0: selecting several cells shows their sum, average, count, min and max under the table; freeze the first few columns with **Freeze up to this column**; drag a row's bottom edge to set its height; truncate long text in a column to one line with an ellipsis.
 
 ### Changed
 - On phones and tablets, the keyboard's return key now adds a new line while editing a node (Bilibili feedback: on-screen keyboards have no Shift, so return confirming the edit left no way to break a line), and the key is labelled accordingly; tap elsewhere to finish. To have return confirm the edit, set **Return key on phones and tablets** (Settings → Editing and interaction, also in Quick settings) to Confirm; the key then reads Done. Desktop is unchanged.
 - The side by side button at the top right of Markdown notes now shows only on mind map notes by default, instead of on every note. **Side by side button in Markdown view** (Settings → Markdown and embeds) offers Mind map notes only, All notes and Don't show; if you had turned it off, it stays off. Any note can still be opened side by side from its ⋯ menu.
 
 ### Fixed
-- Tables in nodes follow gogoga Table 0.44.1: after another paragraph links to a table with `[[#^…]]`, its merged cells, colors, title and note no longer stop working.
+- Tables in nodes follow Table plugin 0.44.1: after another paragraph links to a table with `[[#^…]]`, its merged cells, colors, title and note no longer stop working.
 
 ## [1.21.0] - 2026-12-09
 
 ### Added
-- Edit images in nodes: with gogoga Image (0.16.0 or later) installed, right-clicking an image in a node adds **Edit image ▸** with the image plugin's tools: crop, rotate and flip; rotate left or right; annotate; resize the original; straighten perspective; and restore the version before editing (Bilibili feedback). When a node has several images, the one you right-click is edited, and the map shows the change straight away. Annotating saves a new image and switches the node's link to it (Cmd/Ctrl+Z switches back); the original is kept. Without the image plugin the item is greyed out, and clicking it explains how to get it.
+- Edit images in nodes: with Image plugin (0.16.0 or later) installed, right-clicking an image in a node adds **Edit image ▸** with the image plugin's tools: crop, rotate and flip; rotate left or right; annotate; resize the original; straighten perspective; and restore the version before editing (Bilibili feedback). When a node has several images, the one you right-click is edited, and the map shows the change straight away. Annotating saves a new image and switches the node's link to it (Cmd/Ctrl+Z switches back); the original is kept. Without the image plugin the item is greyed out, and clicking it explains how to get it.
 - Drag the outline panel's right edge to change its width; double-click to reset it. Rows cut off for length show the full text when you hover over them (zhiqiang's feedback).
 - Setting "Where the outline puts the node" (zhiqiang's feedback): Center (the default, as before), or Edge (by branch direction), which puts nodes on right-pointing branches at the left of the canvas, left-pointing ones at the right and downward ones at the top, so the map only moves along one direction.
 
@@ -340,8 +340,8 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Cross-branch summaries: when the selected nodes have different parents, nodes already under another summary can be included too. Dragging an ordinary summary's end handle past its siblings onto another branch turns it into a cross-branch summary; dragging it back turns it into an ordinary one again.
 - Cross-branch summary menu (zhiqiang's feedback): new **Extend range by one node** and **Shrink range by one node**. **Add subtopic** is greyed out for now and explains why when clicked (cross-branch summaries hold text only).
 - Nodes covered by a cross-branch summary are highlighted the same way as selected nodes (zhiqiang's feedback).
-- With gogoga Image installed, images pasted, dropped or inserted in a mind map are saved by it, with the same name, format and folder as when pasting in Markdown (Bilibili feedback). Turn off its paste handling to save them the old way.
-- The divider between the outline panel and the map is now a thin line like in gogoga Outline, showing the accent color on hover.
+- With Image plugin installed, images pasted, dropped or inserted in a mind map are saved by it, with the same name, format and folder as when pasting in Markdown (Bilibili feedback). Turn off its paste handling to save them the old way.
+- The divider between the outline panel and the map is now a thin line like in Outline plugin, showing the accent color on hover.
 
 ### Fixed
 - Several spaces in a row in a note showed as one on the note card, so the text didn't line up with the editor (zhiqiang's feedback). They now keep their width; the note's text is unchanged.
@@ -383,7 +383,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - "Color by level" has a new setting, "Use level colors for" (#72): "Background and lines" (as before), "Text", or "Both". With "Text", topic text takes its level's color, so together with "Follow Obsidian heading colors" topics match your note's H1–H6 headings. A central topic with a filled background keeps its own text color.
 - The format bar has a Highlight button after B I S U (user feedback). It writes Markdown's own `==text==`, not an HTML tag; click again to remove it. It's in the format bar for notes as well as for topics and topic notes.
 - The outline panel now has indentation guides (user feedback): like Obsidian's own outline, a vertical line runs under each parent's arrow so the levels are easier to tell apart. On by default; turn off "Indentation guides in the outline" in settings if you don't want them.
-- The expand / collapse arrows in the outline panel now use the same icon as gogoga Outline: larger and easier to click, with a hover background, and a bigger tap area on phones.
+- The expand / collapse arrows in the outline panel now use the same icon as Outline plugin: larger and easier to click, with a hover background, and a bigger tap area on phones.
 - In the outline panel, the note marker is now a sticky-note icon and the "Show levels" button a tree icon, so the two no longer look alike; the close button is an icon too.
 
 ### Fixed
@@ -409,8 +409,8 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.16.0] - 2026-12-07
 
 ### Added
-- New structures **Logic chart (leftward)** and **Org chart (upward)** ([#69](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/69)). Pick them for the whole map from the structure menu in the toolbar, or for a single branch with right-click → **More ▸ Branch structure**. In an upward org chart the subtopics sit above their parent, notes still hang below their node, summary braces sit above the branches they cover and boundary titles stay on the top row; arrow keys follow the direction. When importing .xmind files, XMind's leftward logic chart and upward org chart come across as they are.
-- Choose arrows and line style for relationship lines ([#70](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/70)). Right-click a line → **Arrows** for an arrowhead at the end (as before), at both ends or none, and **Line style** for dashed (as before) or solid. New settings **Relationship line arrows** and **Relationship line style** change the default for all lines, also in the toolbar's quick settings. A line set on its own is stored as `arrow=both` or `stroke=solid`; nothing is written when it matches the default. PNG/SVG exports draw lines as set.
+- New structures **Logic chart (leftward)** and **Org chart (upward)** (#69). Pick them for the whole map from the structure menu in the toolbar, or for a single branch with right-click → **More ▸ Branch structure**. In an upward org chart the subtopics sit above their parent, notes still hang below their node, summary braces sit above the branches they cover and boundary titles stay on the top row; arrow keys follow the direction. When importing .xmind files, XMind's leftward logic chart and upward org chart come across as they are.
+- Choose arrows and line style for relationship lines (#70). Right-click a line → **Arrows** for an arrowhead at the end (as before), at both ends or none, and **Line style** for dashed (as before) or solid. New settings **Relationship line arrows** and **Relationship line style** change the default for all lines, also in the toolbar's quick settings. A line set on its own is stored as `arrow=both` or `stroke=solid`; nothing is written when it matches the default. PNG/SVG exports draw lines as set.
 
 ### Fixed
 - When a branch with its own structure sat inside another branch with its own structure (say, a timeline branch inside an org chart branch in a logic chart), the line to the inner branch was attached where it had been before the outer branch was moved, leaving an extra segment that doubled back.
@@ -436,7 +436,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.14.0] - 2026-12-07
 
 ### Added
-- Choose per tab whether a mind map follows the current note ([#56](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/56)). The new chain button in the mind map toolbar turns following on or off for just that tab, and the tab remembers it after Obsidian restarts. The old **Follow the active note** setting is now the default for tabs you haven't set, renamed **New mind map tabs follow the active note**. With it off you can have one map follow; with it on you can keep one map fixed.
+- Choose per tab whether a mind map follows the current note (#56). The new chain button in the mind map toolbar turns following on or off for just that tab, and the tab remembers it after Obsidian restarts. The old **Follow the active note** setting is now the default for tabs you haven't set, renamed **New mind map tabs follow the active note**. With it off you can have one map follow; with it on you can keep one map fixed.
 
 ## [1.13.0] - 2026-12-06
 
@@ -464,9 +464,9 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Adding a summary to several non-adjacent siblings now makes one summary from the first to the last (it used to be split into pieces). If a node in between already has a summary, it is still split there.
 - The **Expand to level** menu lists levels by the map's real depth (at least 3, at most 9), so deep maps can be expanded all the way at once.
 - In zen mode, selecting text shows the format bar as usual; the node toolbar, main toolbar and outline panel stay hidden.
-- Tables in notes now use the defaults from gogoga Table's settings (text size, alignment, style, stripes, density) while viewing too, so they are the same size as when editing and no longer jump when you double-click to edit (updating the mind map alone is enough).
+- Tables in notes now use the defaults from Table plugin's settings (text size, alignment, style, stripes, density) while viewing too, so they are the same size as when editing and no longer jump when you double-click to edit (updating the mind map alone is enough).
 - On phones the side-by-side button and menu items are gone: Obsidian on phones can't split the screen, and tapping it used to open an invisible tab, so it looked like nothing happened. Running the command shows a hint to use the button at the top right to switch between the mind map and Markdown.
-- Tables in notes and code blocks follow gogoga Table 0.39.0: with the crosshair highlight the selected cell is darker, and clicking a cell closes a menu that was opened outside the table.
+- Tables in notes and code blocks follow Table plugin 0.39.0: with the crosshair highlight the selected cell is darker, and clicking a cell closes a menu that was opened outside the table.
 
 ### Fixed
 - On iPhone, opening a mind map a few times (for example switching between the home page and a map) made Obsidian quit and reopen. While panning and zooming on phones, the whole map was temporarily promoted to its own compositing layer, and this also happened when a map opened and zoomed out to fit; the iPhone ran out of memory and the system closed Obsidian. Phones no longer do this. Tested on an iPhone: a dozen-plus opens after a cold start with no crash, and dragging, zooming and zoomed-in text all look right.
@@ -499,11 +499,11 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ### Added
 - Tables in nodes get **Insert link** in the right-click menu (user feedback). Right-click a cell to turn its text into a link with the cursor waiting for the URL; while editing a cell, select some text and right-click to link just that text. The editing menu also has cut, copy, paste and select all.
 - With the Latex Suite plugin installed, its snippets now work while editing node text, callouts, summaries and other text edited right on the map (#67): inside `$…$`, `@a` becomes `\alpha` and `//` becomes `\frac{}{}`, just like in a note, and your own snippets work too; its math preview pops up above the cursor while it is inside a formula. Tab jumps through a snippet's tabstops; once they are done, Tab adds a child topic as before, and Enter still commits. Nothing changes if Latex Suite is not installed or not enabled.
-- Tables in nodes get gogoga Table's option editing for status columns (#31): **Edit options…** in the column menu adds, renames (every cell using it changes too), deletes unused, reorders and recolors options. With gogoga Table installed and enabled, its **Status column presets** are used too: applied by header when a column becomes a status or multi-select column, and available from **Apply preset…** in the column menu. Without it there are no presets; everything else works the same.
-- Tables in nodes can be searched too (#24 in gogoga Table): select a cell and press ⌘F / Ctrl+F, or use **Search this table** in the table menu, to show only rows that match. The header and total row stay, nothing is written to the note, and anything that could change hidden rows is turned off while searching. Esc closes it.
+- Tables in nodes get Table plugin's option editing for status columns (#31): **Edit options…** in the column menu adds, renames (every cell using it changes too), deletes unused, reorders and recolors options. With Table plugin installed and enabled, its **Status column presets** are used too: applied by header when a column becomes a status or multi-select column, and available from **Apply preset…** in the column menu. Without it there are no presets; everything else works the same.
+- Tables in nodes can be searched too (#24 in Table plugin): select a cell and press ⌘F / Ctrl+F, or use **Search this table** in the table menu, to show only rows that match. The header and total row stay, nothing is written to the note, and anything that could change hidden rows is turned off while searching. Esc closes it.
 
 ### Fixed
-- Node tables: selecting a range of cells turned the grey header of the selected column white (same issue as in gogoga Table). Headers now keep their colour.
+- Node tables: selecting a range of cells turned the grey header of the selected column white (same issue as in Table plugin). Headers now keep their colour.
 - Editing node text logged a scroll error to the console on every keystroke ("Reading the editor layout isn't allowed during an update"), and keeping the cursor in view then fell back to the default behaviour, which could scroll Obsidian's outer containers. No more errors, and only the map's or outline's own list scrolls.
 
 ## [1.9.2] - 2026-12-04
@@ -519,7 +519,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.9.0] - 2026-12-04
 
 ### Added
-- Tables in mind maps (table nodes and tables in notes) can lock their column widths: turn on **Lock column widths** in the table menu (top-left corner) and dragging or double-clicking a column edge, distribute, fit, reset to automatic and set column width no longer change them; those menu items are greyed out with the reason. Adding columns and editing content work as usual. Same as gogoga Table 0.37.0.
+- Tables in mind maps (table nodes and tables in notes) can lock their column widths: turn on **Lock column widths** in the table menu (top-left corner) and dragging or double-clicking a column edge, distribute, fit, reset to automatic and set column width no longer change them; those menu items are greyed out with the reason. Adding columns and editing content work as usual. Same as Table plugin 0.37.0.
 
 ### Fixed
 - In tables in mind maps, a selection that included header cells showed no outline or tint (user feedback). The selection outline is now drawn above the header.
@@ -530,7 +530,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.8.0] - 2026-12-04
 
 ### Added
-- Tables in mind maps (table nodes and tables in notes) can have exact column widths: **Set column width…** in the column menu takes a number of pixels (40–2000); with a selection spanning several columns, **Set column width…** in the right-click menu gives them all the same width. Matches gogoga Table.
+- Tables in mind maps (table nodes and tables in notes) can have exact column widths: **Set column width…** in the column menu takes a number of pixels (40–2000); with a selection spanning several columns, **Set column width…** in the right-click menu gives them all the same width. Matches Table plugin.
 
 ### Fixed
 - In mind map tables, text written flush left after a list and a blank line in a cell was shown indented into the last list item (user feedback). It now shows flush left as it does while editing.
@@ -538,7 +538,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.7.2] - 2026-12-04
 
 ### Changed
-- Tables in mind maps (table nodes and tables in notes) now treat zebra stripes as a separate toggle: the table menu has **Zebra stripes** below the styles, and Default, Minimal and Three-line tables can all have them. Tables that used the Zebra style switch to Default plus zebra stripes and look the same as before. Matches gogoga Table 0.35.0.
+- Tables in mind maps (table nodes and tables in notes) now treat zebra stripes as a separate toggle: the table menu has **Zebra stripes** below the styles, and Default, Minimal and Three-line tables can all have them. Tables that used the Zebra style switch to Default plus zebra stripes and look the same as before. Matches Table plugin 0.35.0.
 
 ## [1.7.1] - 2026-12-03
 
@@ -604,15 +604,15 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Clicking empty space no longer cancels adding a relationship; press Esc, click × on the hint, or right-click to cancel. You can zoom with the toolbar while connecting, and moving the pointer over a topic shows what the finished line will look like.
 
 ### Fixed
-- Pasting colored text into other colored text showed `<span …>` (user feedback). Highlighter colors and underlines had the same problem, and bold, italic, highlighted or struck-through text lost its formatting when pasted into text with the same formatting. Text with the same formatting is now merged, and text in different colors keeps its own color. A highlight pasted inside another highlight takes the outer color. Tables in topics do the same (synced from gogoga Table).
+- Pasting colored text into other colored text showed `<span …>` (user feedback). Highlighter colors and underlines had the same problem, and bold, italic, highlighted or struck-through text lost its formatting when pasted into text with the same formatting. Text with the same formatting is now merged, and text in different colors keeps its own color. A highlight pasted inside another highlight takes the outer color. Tables in topics do the same (synced from Table plugin).
 - Text that already had these extra tags now displays correctly, so you don't need to fix it by hand. Copying from it no longer adds more tags.
 - Copying from the very end of formatted text into the plain text after it no longer copies an extra closing tag.
-- In tables in topics and notes (synced from gogoga Table), a checked `[x]` at the start of a cell now crosses out only the line next to the checkbox, and checkboxes in task lists (`- [ ]`) no longer sit too close to the cell border (user feedback).
+- In tables in topics and notes (synced from Table plugin), a checked `[x]` at the start of a cell now crosses out only the line next to the checkbox, and checkboxes in task lists (`- [ ]`) no longer sit too close to the cell border (user feedback).
 
 ## [1.2.5] - 2026-12-01
 
 ### Fixed
-- If one end of the selection was inside a tag, such as a text color or highlight, formatting the text broke the tag: the style was lost, and color codes such as `#ffd43b99` could become Obsidian tags (user feedback). This was easy to run into when editing the source, or when tags were shown next to the cursor. Formatting now applies only to the selected text, and selecting only the code inside a tag changes nothing. Clearing formatting no longer breaks tags either. If the existing formatting is too tangled to change without breaking a tag, the note is left as it is. Tables in topics do the same (synced from gogoga Table).
+- If one end of the selection was inside a tag, such as a text color or highlight, formatting the text broke the tag: the style was lost, and color codes such as `#ffd43b99` could become Obsidian tags (user feedback). This was easy to run into when editing the source, or when tags were shown next to the cursor. Formatting now applies only to the selected text, and selecting only the code inside a tag changes nothing. Clearing formatting no longer breaks tags either. If the existing formatting is too tangled to change without breaking a tag, the note is left as it is. Tables in topics do the same (synced from Table plugin).
 - Tables in notes that are indented under a list item now show merged cells, background colors and column widths (user feedback). A table right after its list item, with no blank line between them, used to show as source text and now shows as a table. Tables stay in their list items.
 
 ## [1.2.4] - 2026-11-30
@@ -634,11 +634,11 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.2.2] - 2026-11-30
 
 ### Added
-- While editing a topic, typing `[[#` lists the current note's headings, and `[[note#` lists that note's headings. Keep typing to filter, use ↑↓ to choose, and press Enter to insert. Tables in topics do the same (synced from gogoga Table, table #25).
+- While editing a topic, typing `[[#` lists the current note's headings, and `[[note#` lists that note's headings. Keep typing to filter, use ↑↓ to choose, and press Enter to insert. Tables in topics do the same (synced from Table plugin, table #25).
 
 ### Fixed
 - Links to a heading now jump to its topic in a mind map even if the heading contains characters such as `|`, `#` or `:`, or has mind map markers at the end of its line (the older style).
-- Tables in topics: typing a space and `#` in an unfinished link no longer opens the tag list, and long suggestion lists scroll as you move with ↑↓ (synced from gogoga Table).
+- Tables in topics: typing a space and `#` in an unfinished link no longer opens the tag list, and long suggestion lists scroll as you move with ↑↓ (synced from Table plugin).
 
 ## [1.2.1] - 2026-11-30
 
@@ -659,14 +659,14 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - On Android phones and tablets, double-tapping a topic to edit it selected only the word you tapped, whatever "When editing a node" was set to, so typing replaced that word (#60). It now follows the setting: the cursor goes to the end, or all the text is selected.
 - On Android phones and tablets, tapping elsewhere in the text while editing a topic didn't move the cursor. It now goes where you tap.
 - On Android phones and tablets, double-tapping an image in a topic opened the full view and closed it again right away, so nothing seemed to happen. The image now stays open.
-- Tables in topics: line breaks at the start or end of a cell are no longer lost, and on Android you can tap to move the cursor while editing a cell (synced from gogoga Table).
+- Tables in topics: line breaks at the start or end of a cell are no longer lost, and on Android you can tap to move the cursor while editing a cell (synced from Table plugin).
 - After right-clicking a topic and choosing **Make floating topic**, it stayed where it was and overlapped the topics and notes that moved into its place (#64). If it would overlap, its whole branch now moves to the nearest free space, also avoiding callouts, summaries, boundaries, lines and other floating topics, and the canvas follows. One undo restores everything. Topics that don't overlap anything, and topics you drag out yourself, stay where they are.
 - When viewing an image large, long and narrow or very wide images shrank to almost nothing and couldn't be zoomed (#63). They now open at a readable size, long ones from the top and wide ones from the left; other images still show in full. Zoom with the wheel or two fingers, drag to move, and double-click to switch between the whole image and its original size. Click empty space or the × in the top-right corner, or press Esc, to close; clicking the image no longer closes it. This includes images in notes.
 
 ## [1.1.7] - 2026-11-29
 
 ### Fixed
-- Tables in topics: with Obsidian's "Strict line breaks" setting on, lines in a cell no longer run together into one line (synced from gogoga Table).
+- Tables in topics: with Obsidian's "Strict line breaks" setting on, lines in a cell no longer run together into one line (synced from Table plugin).
 
 ## [1.1.6] - 2026-11-29
 
@@ -676,7 +676,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [1.1.5] - 2026-11-29
 
 ### Fixed
-- Tables in topics: with Obsidian's "Right-to-left (RTL)" setting on, arrow keys, column resizing, the row handle, the fill handle, a frozen first column, sideways scrolling and the left / right menu items now follow the direction on screen instead of being reversed (synced from gogoga Table).
+- Tables in topics: with Obsidian's "Right-to-left (RTL)" setting on, arrow keys, column resizing, the row handle, the fill handle, a frozen first column, sideways scrolling and the left / right menu items now follow the direction on screen instead of being reversed (synced from Table plugin).
 
 ## [1.1.4] - 2026-11-28
 
@@ -695,7 +695,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ### Fixed
 - On Android tablets, branch lines didn't line up with topics and drifted further apart away from the center (Huawei and Xiaomi tablets, reported on Bilibili, #62). On screens with a fractional scale factor such as 1.75 or 2.25 the whole line layer was scaled; lines now line up with topics.
 - With "Expand notes" on, dragging a topic drew the insertion line through the middle of the previous topic's note, and you couldn't drop below the last topic when it had a note (reported on Bilibili). The line is now drawn below the note, and you can drop below it.
-- Tables in topics: selecting text in a cell and pasting a URL now turns it into `[text](url)` (synced from gogoga Table).
+- Tables in topics: selecting text in a cell and pasting a URL now turns it into `[text](url)` (synced from Table plugin).
 
 ## [1.1.2] - 2026-11-27
 
@@ -729,20 +729,20 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 
 ## [1.0.0] - 2026-11-26
 
-1.0.0 is the first stable release. Since 0.3.0 on 2026-10-14 there have been more than 160 releases in six weeks, and the plugin has passed 10,000 downloads in the community directory. 1.0 adds no big features. It does two things: the file format is written down in [File format](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/docs/format.md), with the promise that existing syntax keeps its meaning throughout 1.x and old syntax is always read; and the details you reported along the way are tidied up. Thank you to everyone in the user group, on Bilibili and on GitHub who reported problems and made suggestions. Many of the features below came from you.
+1.0.0 is the first stable release. Since 0.3.0 on 2026-10-14 there have been more than 160 releases in six weeks, and the plugin has passed 10,000 downloads in the community directory. 1.0 adds no big features. It does two things: the file format is written down in [File format](https://github.com/webkit2/better-mind/blob/main/docs/format.md), with the promise that existing syntax keeps its meaning throughout 1.x and old syntax is always read; and the details you reported along the way are tidied up. Thank you to everyone in the user group, on Bilibili and on GitHub who reported problems and made suggestions. Many of the features below came from you.
 
 ### 1.0 at a glance
 - **A mind map is Markdown**: headings and lists are the nodes, and styling like colors and folding lives in `%%…%%` comments, so notes still read fine without the plugin. A map can be its own note, a `mindmap` code block inside any note, or embedded elsewhere with `![[Note]]`. Editing in the map changes only the lines you touched and leaves the rest of the file byte for byte; on desktop, diagnostics warn you and keep a copy if a note suddenly loses content.
 - **Structures and themes**: logic chart, mind map, org chart, tree, five timelines and two fishbones, and branches and floating topics can each use their own structure; seven built-in themes, plus custom themes, a color palette and coloring by level.
 - **Edit like XMind**: XMind's shortcuts, drag and drop, multi-select, boundaries, summaries and summary topics, callouts, relationships, floating topics, numbering, task progress and splitting into subtopics; the context menu can be rearranged, and items that can't be used say why.
-- **What a node can hold**: inline formatting such as bold, colors and highlights; images, video, audio, math and links; tables (the same engine as gogoga Table, with calculated and encrypted columns); another mind map embedded in it. Notes are edited WYSIWYG and can be shown expanded on the canvas.
+- **What a node can hold**: inline formatting such as bold, colors and highlights; images, video, audio, math and links; tables (the same engine as Table plugin, with calculated and encrypted columns); another mind map embedded in it. Notes are edited WYSIWYG and can be shown expanded on the canvas.
 - **Learning**: recite mode hides the answers, and spaced review schedules them the Anki way (FSRS); PDF region clips and automatic PDF excerpts.
 - **Works with Obsidian**: Markdown and mind map side by side in sync, an outline panel, jumping between the two, Canvas cards, file list icons, export to PNG / SVG / PDF, and opening and converting `.xmind` files.
 - **Everywhere**: edit on desktop, phone and tablet, in English or Simplified Chinese.
 
 ### Changed
 - Context menu items that can't be used now say why: hover to see the reason, or click for a notice (works on phones too). For example the central topic can't have a boundary, only children of a heading can become headings, and nothing can be inserted around a summary topic. "Convert level to headings" no longer shows on headings, "Convert level to lists" no longer shows on list items, and "Reset curve" only shows when the line has been bent. Tables in nodes get the same treatment.
-- The "What's new" window now ends with a short note and a "Buy me a coffee" button (opens afdian), next to "Got it" to close it. It only appears in that window, never as a separate popup.
+- The "What's new" window has a "Got it" button to close it.
 
 ### Fixed
 - Creating a note from a template (Templater, a home dashboard, a daily-notes plugin) could trigger a false diagnostics warning that the note lost over 30% of its content, because `<% … %>` was replaced with shorter dates and links. Template expansion no longer counts as a loss; if real text disappears at the same time it still warns.
@@ -781,7 +781,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Resizing a viewed note by dragging its corner now remembers the size for that note only, instead of changing it for every note (feedback from the user group). Other notes keep the default size.
 
 ### Fixed
-- Node tables: with the Minimal theme and "Table style over theme" off, the next column no longer misaligns after merging cells down a column; the small fill handle no longer stays behind after clicking outside the table, and dragging table handles on mobile no longer opens the sidebar (fixed together with gogoga Table).
+- Node tables: with the Minimal theme and "Table style over theme" off, the next column no longer misaligns after merging cells down a column; the small fill handle no longer stays behind after clicking outside the table, and dragging table handles on mobile no longer opens the sidebar (fixed together with Table plugin).
 
 ## [0.96.0] - 2026-11-24
 
@@ -789,13 +789,13 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - "Show the map title on the canvas" setting (off by default, reported on Bilibili): the file name shows at the top left of the canvas; click it to rename the file, Enter to save, Esc to cancel, instead of having to edit the central topic.
 - "Floating toolbar and format bar position" setting (reported on Bilibili): the toolbar for a selected topic and the format bar for selected text can appear above the topic (default), below it, or fixed at the top of the canvas so they don't cover nearby topics.
 - "Folder for new mind maps" setting (reported on Bilibili): Obsidian's new file location (default), the current file's folder, or a folder of your choice. Creating one from a folder's context menu still puts it in that folder.
-- Node tables: on phones and tablets, press and hold a cell then drag to select a range (changed together with gogoga Table).
+- Node tables: on phones and tablets, press and hold a cell then drag to select a range (changed together with Table plugin).
 
 ### Changed
 - The "Drag to set the width" tooltip now appears only after the pointer rests on the handle, so it no longer covers nearby topics while you pass over or drag it (reported on Bilibili).
 
 ### Fixed
-- Node tables: on Obsidian installed with an older installer (common on Windows), the column-resize hit area and crosshair highlight were misplaced (fixed together with gogoga Table).
+- Node tables: on Obsidian installed with an older installer (common on Windows), the column-resize hit area and crosshair highlight were misplaced (fixed together with Table plugin).
 
 ## [0.95.0] - 2026-11-24
 
@@ -804,10 +804,10 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 
 ### Changed
 - In custom themes, each level's "Maximum width" now goes up to 4000 (was 1200); dragging a node's width and double-clicking the width handle to fit one line also allow up to 4000 (reported by zhiqiang).
-- Encrypted columns in node tables: the password prompt is now titled "Enter master password", and if gogoga Table's keychain entry doesn't hold the master password, the prompt says it wasn't used (changed together with gogoga Table).
+- Encrypted columns in node tables: the password prompt is now titled "Enter master password", and if Table plugin's keychain entry doesn't hold the master password, the prompt says it wasn't used (changed together with Table plugin).
 
 ### Fixed
-- Ticking a list task (`- [ ]`) in a multi-line cell of a node table wasn't saved and went back to unchecked on the next edit (fixed together with gogoga Table).
+- Ticking a list task (`- [ ]`) in a multi-line cell of a node table wasn't saved and went back to unchecked on the next edit (fixed together with Table plugin).
 - A wide map in a code block is scaled down to fit the width, but the box height was worked out from the full size, leaving large empty bands above and below (reported in the user group). The height now follows the scaled-down map and is recalculated when the window gets wider or narrower.
 - Pressing Shift+Enter at the start or end of colored text while editing a node showed a stray `</span>` in the editor (reported by zhiqiang). The line break now goes outside the color, without leaving an empty color tag behind.
 
@@ -829,7 +829,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.93.1] - 2026-11-22
 
 ### Fixed
-- Tables in nodes: left alignment no longer gets overridden by themes or CSS snippets that center all table cells (same fix as gogoga Table).
+- Tables in nodes: left alignment no longer gets overridden by themes or CSS snippets that center all table cells (same fix as Table plugin).
 
 ## [0.93.0] - 2026-11-22
 
@@ -843,26 +843,26 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Relationship lines can be straight or right-angled (#53): right-click a relationship (long-press on phones) → Line shape → Curved, Straight or Right-angled. The new Relationship line shape setting sets the default for lines you haven't changed, so if you mostly draw straight lines you only change it once.
 - Custom themes get a Canvas background (#51): pick a background color for the canvas; dark mode gets a darker version automatically, and exported images use it too.
 - New Node font setting (#48): follow the interface font (default), follow the text font, or name a font installed on the device.
-- Node tables can merge cells on phones and tablets: long-press a cell, drag the dot at its bottom-right corner to select a block, then tap "Merge cells"; the toolbar above the keyboard also gets a Table menu button (synced from gogoga Table).
+- Node tables can merge cells on phones and tablets: long-press a cell, drag the dot at its bottom-right corner to select a block, then tap "Merge cells"; the toolbar above the keyboard also gets a Table menu button (synced from Table plugin).
 
 ### Fixed
-- On phones, the table toolbar above the keyboard didn't show while editing a node table (synced from gogoga Table).
-- On phones, long-pressing a node-table cell with the keyboard up opened the menu behind the keyboard (synced from gogoga Table).
+- On phones, the table toolbar above the keyboard didn't show while editing a node table (synced from Table plugin).
+- On phones, long-pressing a node-table cell with the keyboard up opened the menu behind the keyboard (synced from Table plugin).
 
 ## [0.91.4] - 2026-11-21
 
 ### Fixed
-- Node tables on iPhone and iPad: menus couldn't be tapped, the column-width handle sat at the table's left edge, and long-pressing an empty cell while editing didn't open the table menu (synced from gogoga Table).
+- Node tables on iPhone and iPad: menus couldn't be tapped, the column-width handle sat at the table's left edge, and long-pressing an empty cell while editing didn't open the table menu (synced from Table plugin).
 
 ## [0.91.3] - 2026-11-20
 
 ### Fixed
-- Node tables: with "Show formatting while editing a cell" on, text in centered and right-aligned cells shifted left while editing (synced from gogoga Table).
+- Node tables: with "Show formatting while editing a cell" on, text in centered and right-aligned cells shifted left while editing (synced from Table plugin).
 
 ## [0.91.2] - 2026-11-20
 
 ### Fixed
-- Node tables and tables in notes: when a formatter put a blank line between a table and the comment below it, merged cells and colors were lost. The comment is now read across blank lines (synced from gogoga Table).
+- Node tables and tables in notes: when a formatter put a blank line between a table and the comment below it, merged cells and colors were lost. The comment is now read across blank lines (synced from Table plugin).
 
 ## [0.91.1] - 2026-11-20
 
@@ -890,19 +890,19 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ### Fixed
 - On phones and tablets, relationship lines couldn't be deleted (reported on Xiaohongshu): Delete needs a keyboard and long-pressing the thin line did nothing. Tapping a line now selects it with a small toolbar above it (Edit label, Delete); long-pressing a line opens its menu; and the line is easier to hit with a finger.
 - On Android with a hardware keyboard, Shift+Enter while editing a node finished the edit instead of starting a new line (reported in the user group). It now inserts a line break, as on desktop.
-- A colored span or highlight that spans lines (`<span style="color:…">a<br>b</span>`) showed its HTML tags while editing; in node tables too (from gogoga Table 0.23.1).
-- Node tables: on phones, tapping a row or column handle no longer brings up the keyboard over the menu, and long menus stay below the status bar (from gogoga Table 0.23.1).
+- A colored span or highlight that spans lines (`<span style="color:…">a<br>b</span>`) showed its HTML tags while editing; in node tables too (from Table plugin 0.23.1).
+- Node tables: on phones, tapping a row or column handle no longer brings up the keyboard over the menu, and long menus stay below the status bar (from Table plugin 0.23.1).
 - With some themes, clicking into a node table cell to edit it changed the text size (reported in the user group): the theme's editor font size applied to the cell editor. Editing now uses the same size, font and line height as viewing.
 
 ## [0.90.0] - 2026-11-20
 
 ### Added
-- Node tables support gogoga Table's encrypted columns and cells: they show ••••••, and with gogoga Table 0.23.0 or later installed you can unlock them with its master password to view, copy and edit them (the editor shows the plain text, which is encrypted when you press Enter). Both plugins share the master password and lock together. Without gogoga Table, encrypted cells only show •••••• and can't be unlocked, and Encrypted isn't offered as a column type.
+- Node tables support Table plugin's encrypted columns and cells: they show ••••••, and with Table plugin 0.23.0 or later installed you can unlock them with its master password to view, copy and edit them (the editor shows the plain text, which is encrypted when you press Enter). Both plugins share the master password and lock together. Without Table plugin, encrypted cells only show •••••• and can't be unlocked, and Encrypted isn't offered as a column type.
 
 ## [0.89.3] - 2026-11-20
 
 ### Added
-- When a node's note has a table and gogoga Table is older than 0.22.1, editing the note shows a reminder to update gogoga Table (once per launch). The format bar in note tables needs both plugins updated; with only the mind map updated, highlighting in note tables still seemed broken (reported by a user running gogoga Table 0.19.2).
+- When a node's note has a table and Table plugin is older than 0.22.1, editing the note shows a reminder to update Table plugin (once per launch). The format bar in note tables needs both plugins updated; with only the mind map updated, highlighting in note tables still seemed broken (reported by a user running Table plugin 0.19.2).
 
 ### Fixed
 - Removing a checkbox written the old way (`⭐ [ ] 🌟Example`, which 0.88 and earlier put after the markers) left a space between the marker and the emoji after it (`⭐ 🌟Example`). Both spaces were inserted back when the checkbox was added; now the marker joins an emoji or symbol directly again (`⭐🌟Example`) and keeps one space before text (#46, reported by Leolo1).
@@ -910,7 +910,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.89.2] - 2026-11-19
 
 ### Fixed
-- With gogoga Table installed, selecting text in a table cell while editing a note didn't show the format bar unless that plugin's "Format bar when selecting text in a cell" setting was on (reported by a user: highlighting worked in the note's text but not in its tables). It now always shows there, like for the rest of the note (needs gogoga Table 0.22.1 or later).
+- With Table plugin installed, selecting text in a table cell while editing a note didn't show the format bar unless that plugin's "Format bar when selecting text in a cell" setting was on (reported by a user: highlighting worked in the note's text but not in its tables). It now always shows there, like for the rest of the note (needs Table plugin 0.22.1 or later).
 - "Task checkbox" on a node that starts with markers (⭐, 🙈 and the like) put the `[ ]` after the markers (`⭐ [ ] task`), which Obsidian doesn't treat as a task (#46, reported by Leolo1). It now goes in front of all markers (`[ ] ⭐ task`), and the node shows the checkbox first. Adding a marker to a task keeps the checkbox in front too (before, it moved behind the new marker). Notes already written the old way (`⭐ [ ] task`) still work as before: their checkbox shows, checks and unchecks in place.
 
 ## [0.89.1] - 2026-11-19
@@ -942,7 +942,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.88.1] - 2026-11-18
 
 ### Fixed
-- Tables in notes with a lot of text didn't fit the note (reported by a user, after 0.87.0): the table was as wide as its longest line, so long text ran off to the side and dragging the note narrower or wider didn't change it. Tables in the note popover, expanded note cards and the note editor (when gogoga Table is installed) now fit the note's width like Obsidian's own tables, wrapping long text and following the note as you resize it. A table with too many columns to fit still scrolls sideways.
+- Tables in notes with a lot of text didn't fit the note (reported by a user, after 0.87.0): the table was as wide as its longest line, so long text ran off to the side and dragging the note narrower or wider didn't change it. Tables in the note popover, expanded note cards and the note editor (when Table plugin is installed) now fit the note's width like Obsidian's own tables, wrapping long text and following the note as you resize it. A table with too many columns to fit still scrolls sideways.
 - Double-clicking a note to edit it (in the note popover or an expanded note card) moved the text and lost your place (reported by the same user): the editor used a larger font and wider margins than the note you were reading, and put the cursor at the end, so in a long note you had to find your spot again. Now the cursor lands on the word you double-clicked, that line stays where it was on screen, and the editor uses the same font size, line spacing and margins as the note (it leaves extra room on the left only when the note has a table, for the table's controls). This applies to the plain text box too.
 
 ## [0.88.0] - 2026-11-18
@@ -963,7 +963,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.87.0] - 2026-11-18
 
 ### Added
-- Edit notes as they look (requested by a user): notes are now edited in Obsidian's own Live Preview editor, the same as writing in a note, so lists, headings, images, links, highlights and colors show as formatted while you type. With gogoga Table installed, tables in notes show their merges and colors and can be edited cell by cell. Changes save as you type; Esc, Mod+Enter or clicking outside closes the editor. Dialogs such as the rows-and-columns picker from inserting a gogoga table with the / menu, or the command palette, no longer close the note, and you can keep writing after them. Pasted or dropped images are still saved as attachments. The setting "Edit notes as they look (WYSIWYG)" is on by default; turn it off to get the plain text box back ("Preview notes while editing" applies only to the plain text box). If a future Obsidian version changes its internals and the editor can't be created, the plain text box is used automatically.
+- Edit notes as they look (requested by a user): notes are now edited in Obsidian's own Live Preview editor, the same as writing in a note, so lists, headings, images, links, highlights and colors show as formatted while you type. With Table plugin installed, tables in notes show their merges and colors and can be edited cell by cell. Changes save as you type; Esc, Mod+Enter or clicking outside closes the editor. Dialogs such as the rows-and-columns picker from inserting a table with the / menu, or the command palette, no longer close the note, and you can keep writing after them. Pasted or dropped images are still saved as attachments. The setting "Edit notes as they look (WYSIWYG)" is on by default; turn it off to get the plain text box back ("Preview notes while editing" applies only to the plain text box). If a future Obsidian version changes its internals and the editor can't be created, the plain text box is used automatically.
 - Format text in notes (requested by a user who keeps large notes for annotation and memorization instead of splitting them into child nodes): selecting text while editing a note shows the format bar (always in notes, regardless of the format bar settings), so you can make it bold, color it, highlight it or underline it. Mod+B, Mod+I, Mod+U, Mod+Shift+H (highlight) and Mod+Shift+X (strikethrough) work too, and Mod+Z undoes. Only the selected text changes; a selection across lines is wrapped line by line, leaving list, quote and heading markers out, and nothing happens without a selection. These shortcuts used to format the node text while you were editing a note; they now format the note.
 - Recite mode covers notes too: `==highlights==` in expanded note cards and in the note popover are hidden, click to reveal and click again to hide.
 
@@ -1025,7 +1025,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.81.0] - 2026-11-17
 
 ### Added
-- Tables in nodes (synced from gogoga Table): the column menu's **Column type** offers Status (single select), Multi-select tags, Date, Number and Progress bar. Date cells open a calendar and can be written as `2026-11-17`, `2026/11/17` or a daily note link; number columns apply thousands separators, percent, currency and decimals, including calculated results and the total row; progress columns draw `60%` or `3/5` as a bar; multi-select columns draw comma-separated values as colored tags. Cells stay plain text.
+- Tables in nodes (synced from Table plugin): the column menu's **Column type** offers Status (single select), Multi-select tags, Date, Number and Progress bar. Date cells open a calendar and can be written as `2026-11-17`, `2026/11/17` or a daily note link; number columns apply thousands separators, percent, currency and decimals, including calculated results and the total row; progress columns draw `60%` or `3/5` as a bar; multi-select columns draw comma-separated values as colored tags. Cells stay plain text.
 
 ## [0.80.0] - 2026-11-17
 
@@ -1049,7 +1049,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.78.3] - 2026-11-17
 
 ### Changed
-- Tables in topics: the shared table code is synced with gogoga Table 0.17.4 (its fixes for page-wide tables and the Live Preview wrapper). Tables in topics look and work the same as before.
+- Tables in topics: the shared table code is synced with Table plugin 0.17.4 (its fixes for page-wide tables and the Live Preview wrapper). Tables in topics look and work the same as before.
 
 ## [0.78.2] - 2026-11-16
 
@@ -1149,7 +1149,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 
 ### Fixed
 - Mind maps embedded in a note with a code block (#38): typing in a new node stacked the text one character per line until you pressed Enter. The node's editor picked up the note editor's own styles and was squeezed to its narrowest; it no longer is.
-- Tables in nodes (as in gogoga Table 0.15.0): the cursor couldn't be moved while editing a cell in a Canvas card.
+- Tables in nodes (as in Table plugin 0.15.0): the cursor couldn't be moved while editing a cell in a Canvas card.
 
 ## [0.71.0] - 2026-11-14
 
@@ -1158,7 +1158,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - "Markdown and mind map side by side" now keeps the current side as it is and opens the other one opposite: if the window is already split (left/right or top/bottom), it opens in the pane next to it instead of adding a third; otherwise the new setting "Mind map side in side by side" puts the map on the right (default) or left.
 - Command "Swap Markdown and mind map sides", also a button at the top right of the map while side by side: swaps the two, and the focus follows the view you were in.
 - Callouts can be formatted: while editing a callout, text color, highlight (commands, hotkeys, floating format bar) and ⌘B / ⌘I / ⌘U apply to the selected text.
-- Tables in nodes (as in gogoga Table 0.14.0): Space on a selected cell starts editing instead of clearing it; a + on the left adds a column.
+- Tables in nodes (as in Table plugin 0.14.0): Space on a selected cell starts editing instead of clearing it; a + on the left adds a column.
 
 ### Fixed
 - Several spaces in a row in a node showed as one after editing, so the text was a different length while editing and after. They now show as typed, in exported images too.
@@ -1176,7 +1176,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.69.0] - 2026-11-14
 
 ### Added
-- Tables in nodes: "Table text size" in the table menu and "Text size" in the cell menu, five steps; table and cell sizes multiply (same as gogoga Table).
+- Tables in nodes: "Table text size" in the table menu and "Text size" in the cell menu, five steps; table and cell sizes multiply (same as Table plugin).
 
 ### Fixed
 - Jumping back to a mind map from an annotation in a PDF (PDF++): the "second click opens another tab" bug fixed in 0.68.0 still happened in many cases. It recognized the jump by checking that the most recent tab was the PDF, but PDF++ creates the new tab before opening the note, so by then the most recent tab is that empty new tab. The plugin now remembers whether you were last in a PDF, so the open mind map jumps to the node whether the PDF is in the main area, a sidebar or a separate window.
@@ -1188,12 +1188,12 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Embedded maps remember their zoom (#36): zoom an embed and it opens at that zoom next time (per note and map). You can also set it in the link, e.g. ![[map|80%]].
 - Setting **Note text size**: font size of the note window and expanded note cards, 13px by default.
 - Setting **Keep blank lines in topics** (off by default): when a topic has several lines (Shift+Enter), empty lines between them are kept on save instead of removed, which helps space out longer text; empty lines at the start and end are still removed. Also in the Quick settings panel.
-- Tables in nodes: a toolbar above the keyboard while editing a cell on phones and tablets, and a drag handle on the selected column's edge to resize columns on touch screens (same as gogoga Table).
+- Tables in nodes: a toolbar above the keyboard while editing a cell on phones and tablets, and a drag handle on the selected column's edge to resize columns on touch screens (same as Table plugin).
 
 ### Fixed
 - A very long formula in a topic stuck out of the topic. Formulas now stop at the topic width and scroll sideways inside.
 - With themes whose page background is translucent (phycat with a wallpaper, for example), the toolbar, menus, note window and format bar were see-through. They now use Obsidian's menu background, like Obsidian's own menus.
-- Tables in nodes: empty lines in a cell (Shift+Enter) disappeared once you left the cell (same as gogoga Table).
+- Tables in nodes: empty lines in a cell (Shift+Enter) disappeared once you left the cell (same as Table plugin).
 - Jumping back from an annotation in a PDF to the mind map that quotes it (PDF++): clicking another annotation in the same PDF opened the map again in a new tab instead of jumping within the open one. Now the open map selects the matching topic and no extra tab opens.
 
 ## [0.67.0] - 2026-11-13
@@ -1210,23 +1210,23 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 
 ### Added
 - With several nodes selected, drag the width handle on the primary selected node to give all of them the same width (image and video nodes excepted), undone in one step; right-click one of them and choose Reset to automatic width to reset them all. With one node selected, or when dragging an unselected node's handle with hover width handles on, only that node changes, as before.
-- Tables in nodes: vertical alignment (top / middle / bottom) from the cell right-click and column menus, same as gogoga Table.
+- Tables in nodes: vertical alignment (top / middle / bottom) from the cell right-click and column menus, same as Table plugin.
 - Tables in nodes: the format bar while editing a cell now has the same text color and highlighter split buttons and palette as the mind map's format bar, sharing its last and recent colors.
 
 ### Fixed
 - In the format bar, No highlighter didn't remove a plain ==highlight== (only colored ones), and picking a highlighter color on ==highlighted== text stacked two highlights. Both now replace it.
-- Tables in nodes: themes that force a background on table headers and cells no longer hide the colors set on cells (same as gogoga Table).
+- Tables in nodes: themes that force a background on table headers and cells no longer hide the colors set on cells (same as Table plugin).
 - After restarting Obsidian, a mind map sometimes showed nodes piled on top of each other (it was laid out before the plugin's styles or fonts were ready, measured the nodes too small, and never laid out again). Node sizes are now checked after a map opens, when a background tab comes to the front and when fonts finish loading, and the map is laid out again if they're off.
-- Tables in nodes: inline code in cells had no background in Live Preview (same as gogoga Table).
+- Tables in nodes: inline code in cells had no background in Live Preview (same as Table plugin).
 
 ## [0.65.0] - 2026-11-13
 
 ### Fixed
 - A blank line between a heading and its marker line (`%%…%%`) made the markers count as note text, so relation lines broke and colors, folding and the like stopped working. Plugins such as Linter add that blank line after headings. Markers are now recognized anyway, and the blank line is kept when writing back.
 - Double-clicking a node to edit selects its text but didn't show the format bar until you selected again. With **Format bar when selecting text** on, it now appears right away. New nodes don't show it.
-- Tables in nodes: double-click an image in a cell to enlarge it; right-click an image for Copy image, the native file menu and Delete image; right-click a link for the native link menu (same as gogoga Table).
-- Tables in nodes: typing 【【 with a Chinese input method in a cell opens link suggestions too (same as gogoga Table).
-- Tables in nodes: the horizontal scroll bar could sit under the add-row button (same fix as gogoga Table).
+- Tables in nodes: double-click an image in a cell to enlarge it; right-click an image for Copy image, the native file menu and Delete image; right-click a link for the native link menu (same as Table plugin).
+- Tables in nodes: typing 【【 with a Chinese input method in a cell opens link suggestions too (same as Table plugin).
+- Tables in nodes: the horizontal scroll bar could sit under the add-row button (same fix as Table plugin).
 
 ## [0.64.0] - 2026-11-12
 
@@ -1242,7 +1242,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Tables in nodes: screenshots and copied images paste straight into a cell, saved as attachments like images pasted into nodes, with `![[image]]` inserted; images in cells are at most 320 px wide so the table doesn't blow up.
 
 ### Fixed
-- With Mind Map (lynchjames), an XMind viewer plugin or Markmind installed, the plugin could fail to load (#34): those plugins use the same names — the `mindmap` view, `.xmind` files or the `mindmap` code block — and when they load first Obsidian refuses a second registration, so the whole plugin failed. Now the mind map steps aside on a clash: its view registers under another name and works as usual, `.xmind` files stay with the other plugin (with a one-time notice), and the `mindmap` code block is left to it while `gogoga-mindmap` blocks keep working.
+- With Mind Map (lynchjames), an XMind viewer plugin or Markmind installed, the plugin could fail to load (#34): those plugins use the same names — the `mindmap` view, `.xmind` files or the `mindmap` code block — and when they load first Obsidian refuses a second registration, so the whole plugin failed. Now the mind map steps aside on a clash: its view registers under another name and works as usual, `.xmind` files stay with the other plugin (with a one-time notice), and the `mindmap` code block is left to it while `better-mindmap` blocks keep working.
 - Tables in nodes: `[[links]]` in cells did nothing when clicked. They now open like links in nodes, following the **Open note links in** setting, with Ctrl/Cmd-click for a new tab and hover preview.
 - Tables in nodes copied to Word: in a dark theme, colors no longer come along dark — they are always taken from the light theme; **Copy as Markdown table** now pastes into Word as a table instead of plain text.
 
@@ -1415,15 +1415,15 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.53.1] - 2026-11-08
 
 ### Changed
-- Big tables in nodes render faster (plain-text and number cells skip Markdown rendering, and selection only updates the cells that changed), same as the gogoga Table plugin.
+- Big tables in nodes render faster (plain-text and number cells skip Markdown rendering, and selection only updates the cells that changed), same as the Table plugin plugin.
 
 ## [0.53.0] - 2026-11-08
 
 ### Added
-- Tables in nodes can also have multi-row headers (top-left menu → **Header rows**) and a frozen header column (shown once **First column as header** is on), matching the gogoga Table plugin.
+- Tables in nodes can also have multi-row headers (top-left menu → **Header rows**) and a frozen header column (shown once **First column as header** is on), matching the Table plugin plugin.
 
 ### Changed
-- Tables in nodes that scroll sideways now fade out on the cut-off side (same as the gogoga Table plugin).
+- Tables in nodes that scroll sideways now fade out on the cut-off side (same as the Table plugin plugin).
 
 ## [0.52.0] - 2026-11-07
 
@@ -1482,7 +1482,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.46.0] - 2026-11-07
 
 ### Added
-- Tables inside nodes: right-click a node → **Insert ▸ Insert table** to put a table in the node box, under its title, and edit cells right there with the same editor as the gogoga Table plugin: Enter / Tab to move, drag column widths, cell colors, merged cells, row and column handles, copy and paste with Excel or Feishu, ⌘Z to undo. No need to install the table plugin. The table is stored in the node's note as a plain Markdown table, with `%%table%%` added after the node; for a node whose note already has a table, right-click → **Insert ▸ Show table in node** moves it into the node, and **More ▸ Move table back to note** puts it back. Nodes without the marker and existing notes don't change. Big tables don't blow up the node: columns you haven't resized are at most 240 wide and wrap their text, and a table larger than the maximum width or height in settings (640 and 480 by default, on the Notes page) scrolls inside the node with its header kept at the top; scrolling anywhere on such a node scrolls only the table, and the node stays put even at the end. One swipe (trackpad momentum included) goes to one thing: panning that starts on the canvas isn't caught by a table it passes over, and an expanded note that hits its end no longer flings the canvas.
+- Tables inside nodes: right-click a node → **Insert ▸ Insert table** to put a table in the node box, under its title, and edit cells right there with the same editor as the Table plugin plugin: Enter / Tab to move, drag column widths, cell colors, merged cells, row and column handles, copy and paste with Excel or Feishu, ⌘Z to undo. No need to install the table plugin. The table is stored in the node's note as a plain Markdown table, with `%%table%%` added after the node; for a node whose note already has a table, right-click → **Insert ▸ Show table in node** moves it into the node, and **More ▸ Move table back to note** puts it back. Nodes without the marker and existing notes don't change. Big tables don't blow up the node: columns you haven't resized are at most 240 wide and wrap their text, and a table larger than the maximum width or height in settings (640 and 480 by default, on the Notes page) scrolls inside the node with its header kept at the top; scrolling anywhere on such a node scrolls only the table, and the node stays put even at the end. One swipe (trackpad momentum included) goes to one thing: panning that starts on the canvas isn't caught by a table it passes over, and an expanded note that hits its end no longer flings the canvas.
 
 ### Changed
 - With **Resize width from the right edge on hover** on, the selected node behaves the same way: its right-edge bar stays hidden until you point at the edge.
@@ -1545,13 +1545,13 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.39.0] - 2026-11-04
 
 ### Added
-- "Floating toolbar on selected nodes" setting (on by default): turn it off if the small toolbar above the selected node gets in the way of clicking nearby nodes; everything on it is also in the node's context menu. ([#22](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/22))
+- "Floating toolbar on selected nodes" setting (on by default): turn it off if the small toolbar above the selected node gets in the way of clicking nearby nodes; everything on it is also in the node's context menu. (#22)
 
 ### Improved
-- Toolbar button tooltips show up right away instead of after a second or two. ([#22](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/22))
+- Toolbar button tooltips show up right away instead of after a second or two. (#22)
 
 ### Fixed
-- With side-by-side sync on and the cursor in Markdown, the first click on a map node didn't jump, and clicking the node the cursor was already on never jumped until you clicked another node. Clicking any node now jumps straight there. ([#22](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/22))
+- With side-by-side sync on and the cursor in Markdown, the first click on a map node didn't jump, and clicking the node the cursor was already on never jumped until you clicked another node. Clicking any node now jumps straight there. (#22)
 
 ## [0.38.0] - 2026-11-04
 
@@ -1617,8 +1617,8 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.33.0] - 2026-10-31
 
 ### Added
-- Relationships: right-click a node → "Add relationship" (also a command), then click the node to connect to. A dashed, curved arrow joins the two; double-click it to add a label, drag the label (or the dot on a selected line) to change the curve, and right-click it to edit, reverse, reset the curve or delete. Stored as `%%rel=r1 "Text"%%` on the start node and `%%id=r1%%` on the end node, so renaming or moving nodes never breaks a line. Lines are included in PNG/SVG exports, and relationships in .xmind files are now imported. ([#3](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/3))
-- "Preview notes while editing" setting (off by default): when you edit a note, the rendered note appears next to the text box (below it when the window is narrow) and updates as you type. ([#6](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/6))
+- Relationships: right-click a node → "Add relationship" (also a command), then click the node to connect to. A dashed, curved arrow joins the two; double-click it to add a label, drag the label (or the dot on a selected line) to change the curve, and right-click it to edit, reverse, reset the curve or delete. Stored as `%%rel=r1 "Text"%%` on the start node and `%%id=r1%%` on the end node, so renaming or moving nodes never breaks a line. Lines are included in PNG/SVG exports, and relationships in .xmind files are now imported. (#3)
+- "Preview notes while editing" setting (off by default): when you edit a note, the rendered note appears next to the text box (below it when the window is narrow) and updates as you type. (#6)
 
 ## [0.32.0] - 2026-10-31
 
@@ -1641,7 +1641,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 
 ### Added
 - Hide nodes from the mind map: right-click a node and choose More → Hide in mind map, or write `%%hide%%` after it in the note. The node and its branch stay in the note but leave the map; press Mod+Z to undo. When a map has hidden nodes, the toolbar shows "Show hidden nodes" (also a command): they appear faded with a dashed outline, and More → Unhide brings them back. Saving puts hidden nodes back exactly where they were, even when you move or delete the nodes around them, and boxes and summaries spanning them keep their original range.
-- "Only headings as nodes" setting (off by default): mind maps of notes show only headings as nodes, and the lists and paragraphs under a heading become its note, kept exactly as written. New nodes are written as headings one level down, up to level 6; deeper ones are saved as part of the heading's note, with a notice. Code-block mind maps are not affected. ([#14](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/14))
+- "Only headings as nodes" setting (off by default): mind maps of notes show only headings as nodes, and the lists and paragraphs under a heading become its note, kept exactly as written. New nodes are written as headings one level down, up to level 6; deeper ones are saved as part of the heading's note, with a notice. Code-block mind maps are not affected. (#14)
 
 ## [0.30.0] - 2026-10-31
 
@@ -1650,7 +1650,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Outline panel: formulas in titles render as formulas, and the "Show full titles in the outline" setting (off by default) wraps long titles instead of cutting them off.
 
 ### Fixed
-- Moving a heading before list items at the same level no longer turns it into a list item. Headings have to come after list items at the same level in Markdown, so the list items after it become headings of the same level instead (block IDs and paragraphs before them are kept), with a notice; press Mod+Z to undo. Moving a list item after a heading likewise makes it a heading, so saving no longer reorders them. Dragging a heading onto a node keeps it a heading. ([#10](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/10))
+- Moving a heading before list items at the same level no longer turns it into a list item. Headings have to come after list items at the same level in Markdown, so the list items after it become headings of the same level instead (block IDs and paragraphs before them are kept), with a notice; press Mod+Z to undo. Moving a list item after a heading likewise makes it a heading, so saving no longer reorders them. Dragging a heading onto a node keeps it a heading. (#10)
 
 ## [0.29.0] - 2026-10-30
 
@@ -1663,7 +1663,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.28.2] - 2026-10-30
 
 ### Fixed
-- Typing with a Chinese input method: pressing Enter to commit the Latin letters you typed (for example `cc`) no longer saves the pinyin separators too (`c c` with the macOS input method, `c'c` with Sogou). Enter, Esc and Tab now go to the input method while it is composing, in node editing, outline renames, callouts, summaries, box titles and the search box. Esc during composition only cancels the composition instead of closing the editor. ([#18](https://github.com/JackWeiGogoga/gogoga-mindmap/issues/18))
+- Typing with a Chinese input method: pressing Enter to commit the Latin letters you typed (for example `cc`) no longer saves the pinyin separators too (`c c` with the macOS input method, `c'c` with Sogou). Enter, Esc and Tab now go to the input method while it is composing, in node editing, outline renames, callouts, summaries, box titles and the search box. Esc during composition only cancels the composition instead of closing the editor. (#18)
 
 ## [0.28.1] - 2026-10-30
 
@@ -1813,7 +1813,7 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 ## [0.16.2] - 2026-10-25
 
 ### Added
-- Code block name `gogoga-mindmap`, and a setting to leave ```` ```mindmap ```` blocks to other plugins such as Markmind.
+- Code block name `better-mindmap`, and a setting to leave ```` ```mindmap ```` blocks to other plugins such as Markmind.
 
 ### Fixed
 - Coexists with Markmind: CSS classes no longer clash.
@@ -1968,11 +1968,6 @@ All notable changes to gogoga Mind Map are listed here. The format follows [Keep
 - Pin main topics to the left or right side in the mind map structure.
 - Commands for fold, show-to-level, zoom-to-branch and boundary, so they can have hotkeys.
 
-## [0.8.1] - 2026-10-18
-
-### Added
-- Funding link.
-
 ## [0.8.0] - 2026-10-18
 
 ### Added
@@ -2041,251 +2036,251 @@ First public release.
 - Export as PNG or SVG, with math and images embedded.
 - Configurable toolbar position; file list icon with an icon picker; "New mind map" in the folder menu and Notebook Navigator.
 
-[Unreleased]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.51.0...HEAD
-[1.51.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.50.1...1.51.0
-[1.50.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.50.0...1.50.1
-[1.50.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.49.0...1.50.0
-[1.49.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.48.0...1.49.0
-[1.48.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.47.0...1.48.0
-[1.47.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.46.0...1.47.0
-[1.46.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.45.0...1.46.0
-[1.45.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.44.0...1.45.0
-[1.44.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.43.0...1.44.0
-[1.43.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.42.0...1.43.0
-[1.42.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.41.0...1.42.0
-[1.41.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.40.0...1.41.0
-[1.40.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.39.0...1.40.0
-[1.39.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.38.0...1.39.0
-[1.38.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.37.2...1.38.0
-[1.37.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.37.1...1.37.2
-[1.37.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.37.0...1.37.1
-[1.37.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.36.0...1.37.0
-[1.36.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.35.1...1.36.0
-[1.35.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.35.0...1.35.1
-[1.35.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.34.0...1.35.0
-[1.34.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.33.0...1.34.0
-[1.33.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.32.2...1.33.0
-[1.32.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.32.1...1.32.2
-[1.32.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.32.0...1.32.1
-[1.32.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.31.0...1.32.0
-[1.31.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.30.0...1.31.0
-[1.30.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.29.0...1.30.0
-[1.29.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.28.0...1.29.0
-[1.28.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.27.0...1.28.0
-[1.27.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.26.0...1.27.0
-[1.26.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.25.0...1.26.0
-[1.25.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.24.0...1.25.0
-[1.24.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.23.0...1.24.0
-[1.23.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.22.1...1.23.0
-[1.22.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.22.0...1.22.1
-[1.22.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.21.0...1.22.0
-[1.21.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.20.0...1.21.0
-[1.20.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.19.0...1.20.0
-[1.19.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.18.0...1.19.0
-[1.18.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.17.2...1.18.0
-[1.17.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.17.1...1.17.2
-[1.17.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.17.0...1.17.1
-[1.17.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.16.1...1.17.0
-[1.16.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.16.0...1.16.1
-[1.16.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.15.0...1.16.0
-[1.15.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.14.1...1.15.0
-[1.14.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.14.0...1.14.1
-[1.14.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.13.0...1.14.0
-[1.13.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.12.1...1.13.0
-[1.12.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.12.0...1.12.1
-[1.12.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.11.1...1.12.0
-[1.11.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.11.0...1.11.1
-[1.11.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.10.0...1.11.0
-[1.10.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.9.2...1.10.0
-[1.9.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.9.1...1.9.2
-[1.9.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.9.0...1.9.1
-[1.9.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.8.0...1.9.0
-[1.8.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.7.2...1.8.0
-[1.7.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.7.1...1.7.2
-[1.7.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.7.0...1.7.1
-[1.7.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.6.0...1.7.0
-[1.6.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.5.0...1.6.0
-[1.5.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.4.0...1.5.0
-[1.4.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.3.1...1.4.0
-[1.3.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.3.0...1.3.1
-[1.3.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.2.5...1.3.0
-[1.2.5]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.2.4...1.2.5
-[1.2.4]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.2.3...1.2.4
-[1.2.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.2.2...1.2.3
-[1.2.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.2.1...1.2.2
-[1.2.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.2.0...1.2.1
-[1.2.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.7...1.2.0
-[1.1.7]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.6...1.1.7
-[1.1.6]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.5...1.1.6
-[1.1.5]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.4...1.1.5
-[1.1.4]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.3...1.1.4
-[1.1.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.2...1.1.3
-[1.1.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.1...1.1.2
-[1.1.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.1.0...1.1.1
-[1.1.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/1.0.0...1.1.0
-[1.0.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.99.0...1.0.0
-[0.99.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.98.0...0.99.0
-[0.98.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.97.0...0.98.0
-[0.97.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.96.0...0.97.0
-[0.96.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.95.0...0.96.0
-[0.95.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.94.0...0.95.0
-[0.94.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.93.1...0.94.0
-[0.93.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.93.0...0.93.1
-[0.93.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.92.0...0.93.0
-[0.92.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.91.4...0.92.0
-[0.91.4]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.91.3...0.91.4
-[0.91.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.91.2...0.91.3
-[0.91.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.91.1...0.91.2
-[0.91.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.91.0...0.91.1
-[0.91.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.90.1...0.91.0
-[0.90.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.90.0...0.90.1
-[0.90.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.89.3...0.90.0
-[0.89.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.89.2...0.89.3
-[0.89.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.89.1...0.89.2
-[0.89.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.89.0...0.89.1
-[0.89.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.88.3...0.89.0
-[0.88.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.88.2...0.88.3
-[0.88.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.88.1...0.88.2
-[0.88.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.88.0...0.88.1
-[0.88.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.87.2...0.88.0
-[0.87.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.87.1...0.87.2
-[0.87.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.87.0...0.87.1
-[0.87.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.86.0...0.87.0
-[0.86.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.85.0...0.86.0
-[0.85.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.84.0...0.85.0
-[0.84.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.83.0...0.84.0
-[0.83.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.82.0...0.83.0
-[0.82.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.81.0...0.82.0
-[0.81.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.80.0...0.81.0
-[0.80.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.79.0...0.80.0
-[0.79.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.78.4...0.79.0
-[0.78.4]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.78.3...0.78.4
-[0.78.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.78.2...0.78.3
-[0.78.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.78.1...0.78.2
-[0.78.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.78.0...0.78.1
-[0.78.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.77.0...0.78.0
-[0.77.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.76.0...0.77.0
-[0.76.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.75.1...0.76.0
-[0.75.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.75.0...0.75.1
-[0.75.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.74.0...0.75.0
-[0.74.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.73.0...0.74.0
-[0.73.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.72.1...0.73.0
-[0.72.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.72.0...0.72.1
-[0.72.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.71.1...0.72.0
-[0.71.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.71.0...0.71.1
-[0.71.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.70.0...0.71.0
-[0.70.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.69.0...0.70.0
-[0.69.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.68.0...0.69.0
-[0.68.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.67.0...0.68.0
-[0.67.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.66.0...0.67.0
-[0.66.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.65.0...0.66.0
-[0.65.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.64.0...0.65.0
-[0.64.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.63.1...0.64.0
-[0.63.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.63.0...0.63.1
-[0.63.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.62.0...0.63.0
-[0.62.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.8...0.62.0
-[0.61.8]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.7...0.61.8
-[0.61.7]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.6...0.61.7
-[0.61.6]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.5...0.61.6
-[0.61.5]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.4...0.61.5
-[0.61.4]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.3...0.61.4
-[0.61.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.2...0.61.3
-[0.61.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.1...0.61.2
-[0.61.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.61.0...0.61.1
-[0.61.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.60.1...0.61.0
-[0.60.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.60.0...0.60.1
-[0.60.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.59.1...0.60.0
-[0.59.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.59.0...0.59.1
-[0.59.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.58.0...0.59.0
-[0.58.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.57.0...0.58.0
-[0.57.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.56.0...0.57.0
-[0.56.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.55.0...0.56.0
-[0.55.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.54.0...0.55.0
-[0.54.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.53.1...0.54.0
-[0.53.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.53.0...0.53.1
-[0.53.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.52.0...0.53.0
-[0.52.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.51.0...0.52.0
-[0.51.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.50.0...0.51.0
-[0.50.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.49.0...0.50.0
-[0.49.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.48.0...0.49.0
-[0.48.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.47.0...0.48.0
-[0.47.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.46.0...0.47.0
-[0.46.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.45.0...0.46.0
-[0.45.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.44.0...0.45.0
-[0.44.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.43.0...0.44.0
-[0.43.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.42.0...0.43.0
-[0.42.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.41.0...0.42.0
-[0.41.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.40.0...0.41.0
-[0.40.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.39.0...0.40.0
-[0.39.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.38.0...0.39.0
-[0.38.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.37.0...0.38.0
-[0.37.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.36.0...0.37.0
-[0.36.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.35.0...0.36.0
-[0.35.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.34.0...0.35.0
-[0.34.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.33.2...0.34.0
-[0.33.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.33.1...0.33.2
-[0.33.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.33.0...0.33.1
-[0.33.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.32.0...0.33.0
-[0.32.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.31.1...0.32.0
-[0.31.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.31.0...0.31.1
-[0.31.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.30.0...0.31.0
-[0.30.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.29.0...0.30.0
-[0.29.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.28.2...0.29.0
-[0.28.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.28.1...0.28.2
-[0.28.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.28.0...0.28.1
-[0.28.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.27.0...0.28.0
-[0.27.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.26.0...0.27.0
-[0.26.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.25.1...0.26.0
-[0.25.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.25.0...0.25.1
-[0.25.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.24.0...0.25.0
-[0.24.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.23.0...0.24.0
-[0.23.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.22.0...0.23.0
-[0.22.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.21.1...0.22.0
-[0.21.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.21.0...0.21.1
-[0.21.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.20.1...0.21.0
-[0.20.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.20.0...0.20.1
-[0.20.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.19.0...0.20.0
-[0.19.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.18.1...0.19.0
-[0.18.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.18.0...0.18.1
-[0.18.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.17.1...0.18.0
-[0.17.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.17.0...0.17.1
-[0.17.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.16.3...0.17.0
-[0.16.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.16.2...0.16.3
-[0.16.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.16.1...0.16.2
-[0.16.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.16.0...0.16.1
-[0.16.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.15.2...0.16.0
-[0.15.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.15.1...0.15.2
-[0.15.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.15.0...0.15.1
-[0.15.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.14.1...0.15.0
-[0.14.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.14.0...0.14.1
-[0.14.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.13.3...0.14.0
-[0.13.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.13.2...0.13.3
-[0.13.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.13.1...0.13.2
-[0.13.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.13.0...0.13.1
-[0.13.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.12.2...0.13.0
-[0.12.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.12.1...0.12.2
-[0.12.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.12.0...0.12.1
-[0.12.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.11.1...0.12.0
-[0.11.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.11.0...0.11.1
-[0.11.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.6...0.11.0
-[0.10.6]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.5...0.10.6
-[0.10.5]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.4...0.10.5
-[0.10.4]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.3...0.10.4
-[0.10.3]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.2...0.10.3
-[0.10.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.1...0.10.2
-[0.10.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.10.0...0.10.1
-[0.10.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.9.1...0.10.0
-[0.9.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.9.0...0.9.1
-[0.9.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.8.1...0.9.0
-[0.8.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.8.0...0.8.1
-[0.8.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.7.1...0.8.0
-[0.7.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.7.0...0.7.1
-[0.7.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.6.1...0.7.0
-[0.6.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.6.0...0.6.1
-[0.6.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.5.0...0.6.0
-[0.5.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.4.1...0.5.0
-[0.4.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.4.0...0.4.1
-[0.4.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.3.2...0.4.0
-[0.3.2]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.3.1...0.3.2
-[0.3.1]: https://github.com/JackWeiGogoga/gogoga-mindmap/compare/0.3.0...0.3.1
-[0.3.0]: https://github.com/JackWeiGogoga/gogoga-mindmap/releases/tag/0.3.0
+[Unreleased]: https://github.com/webkit2/better-mind/compare/1.51.0...HEAD
+[1.51.0]: https://github.com/webkit2/better-mind/compare/1.50.1...1.51.0
+[1.50.1]: https://github.com/webkit2/better-mind/compare/1.50.0...1.50.1
+[1.50.0]: https://github.com/webkit2/better-mind/compare/1.49.0...1.50.0
+[1.49.0]: https://github.com/webkit2/better-mind/compare/1.48.0...1.49.0
+[1.48.0]: https://github.com/webkit2/better-mind/compare/1.47.0...1.48.0
+[1.47.0]: https://github.com/webkit2/better-mind/compare/1.46.0...1.47.0
+[1.46.0]: https://github.com/webkit2/better-mind/compare/1.45.0...1.46.0
+[1.45.0]: https://github.com/webkit2/better-mind/compare/1.44.0...1.45.0
+[1.44.0]: https://github.com/webkit2/better-mind/compare/1.43.0...1.44.0
+[1.43.0]: https://github.com/webkit2/better-mind/compare/1.42.0...1.43.0
+[1.42.0]: https://github.com/webkit2/better-mind/compare/1.41.0...1.42.0
+[1.41.0]: https://github.com/webkit2/better-mind/compare/1.40.0...1.41.0
+[1.40.0]: https://github.com/webkit2/better-mind/compare/1.39.0...1.40.0
+[1.39.0]: https://github.com/webkit2/better-mind/compare/1.38.0...1.39.0
+[1.38.0]: https://github.com/webkit2/better-mind/compare/1.37.2...1.38.0
+[1.37.2]: https://github.com/webkit2/better-mind/compare/1.37.1...1.37.2
+[1.37.1]: https://github.com/webkit2/better-mind/compare/1.37.0...1.37.1
+[1.37.0]: https://github.com/webkit2/better-mind/compare/1.36.0...1.37.0
+[1.36.0]: https://github.com/webkit2/better-mind/compare/1.35.1...1.36.0
+[1.35.1]: https://github.com/webkit2/better-mind/compare/1.35.0...1.35.1
+[1.35.0]: https://github.com/webkit2/better-mind/compare/1.34.0...1.35.0
+[1.34.0]: https://github.com/webkit2/better-mind/compare/1.33.0...1.34.0
+[1.33.0]: https://github.com/webkit2/better-mind/compare/1.32.2...1.33.0
+[1.32.2]: https://github.com/webkit2/better-mind/compare/1.32.1...1.32.2
+[1.32.1]: https://github.com/webkit2/better-mind/compare/1.32.0...1.32.1
+[1.32.0]: https://github.com/webkit2/better-mind/compare/1.31.0...1.32.0
+[1.31.0]: https://github.com/webkit2/better-mind/compare/1.30.0...1.31.0
+[1.30.0]: https://github.com/webkit2/better-mind/compare/1.29.0...1.30.0
+[1.29.0]: https://github.com/webkit2/better-mind/compare/1.28.0...1.29.0
+[1.28.0]: https://github.com/webkit2/better-mind/compare/1.27.0...1.28.0
+[1.27.0]: https://github.com/webkit2/better-mind/compare/1.26.0...1.27.0
+[1.26.0]: https://github.com/webkit2/better-mind/compare/1.25.0...1.26.0
+[1.25.0]: https://github.com/webkit2/better-mind/compare/1.24.0...1.25.0
+[1.24.0]: https://github.com/webkit2/better-mind/compare/1.23.0...1.24.0
+[1.23.0]: https://github.com/webkit2/better-mind/compare/1.22.1...1.23.0
+[1.22.1]: https://github.com/webkit2/better-mind/compare/1.22.0...1.22.1
+[1.22.0]: https://github.com/webkit2/better-mind/compare/1.21.0...1.22.0
+[1.21.0]: https://github.com/webkit2/better-mind/compare/1.20.0...1.21.0
+[1.20.0]: https://github.com/webkit2/better-mind/compare/1.19.0...1.20.0
+[1.19.0]: https://github.com/webkit2/better-mind/compare/1.18.0...1.19.0
+[1.18.0]: https://github.com/webkit2/better-mind/compare/1.17.2...1.18.0
+[1.17.2]: https://github.com/webkit2/better-mind/compare/1.17.1...1.17.2
+[1.17.1]: https://github.com/webkit2/better-mind/compare/1.17.0...1.17.1
+[1.17.0]: https://github.com/webkit2/better-mind/compare/1.16.1...1.17.0
+[1.16.1]: https://github.com/webkit2/better-mind/compare/1.16.0...1.16.1
+[1.16.0]: https://github.com/webkit2/better-mind/compare/1.15.0...1.16.0
+[1.15.0]: https://github.com/webkit2/better-mind/compare/1.14.1...1.15.0
+[1.14.1]: https://github.com/webkit2/better-mind/compare/1.14.0...1.14.1
+[1.14.0]: https://github.com/webkit2/better-mind/compare/1.13.0...1.14.0
+[1.13.0]: https://github.com/webkit2/better-mind/compare/1.12.1...1.13.0
+[1.12.1]: https://github.com/webkit2/better-mind/compare/1.12.0...1.12.1
+[1.12.0]: https://github.com/webkit2/better-mind/compare/1.11.1...1.12.0
+[1.11.1]: https://github.com/webkit2/better-mind/compare/1.11.0...1.11.1
+[1.11.0]: https://github.com/webkit2/better-mind/compare/1.10.0...1.11.0
+[1.10.0]: https://github.com/webkit2/better-mind/compare/1.9.2...1.10.0
+[1.9.2]: https://github.com/webkit2/better-mind/compare/1.9.1...1.9.2
+[1.9.1]: https://github.com/webkit2/better-mind/compare/1.9.0...1.9.1
+[1.9.0]: https://github.com/webkit2/better-mind/compare/1.8.0...1.9.0
+[1.8.0]: https://github.com/webkit2/better-mind/compare/1.7.2...1.8.0
+[1.7.2]: https://github.com/webkit2/better-mind/compare/1.7.1...1.7.2
+[1.7.1]: https://github.com/webkit2/better-mind/compare/1.7.0...1.7.1
+[1.7.0]: https://github.com/webkit2/better-mind/compare/1.6.0...1.7.0
+[1.6.0]: https://github.com/webkit2/better-mind/compare/1.5.0...1.6.0
+[1.5.0]: https://github.com/webkit2/better-mind/compare/1.4.0...1.5.0
+[1.4.0]: https://github.com/webkit2/better-mind/compare/1.3.1...1.4.0
+[1.3.1]: https://github.com/webkit2/better-mind/compare/1.3.0...1.3.1
+[1.3.0]: https://github.com/webkit2/better-mind/compare/1.2.5...1.3.0
+[1.2.5]: https://github.com/webkit2/better-mind/compare/1.2.4...1.2.5
+[1.2.4]: https://github.com/webkit2/better-mind/compare/1.2.3...1.2.4
+[1.2.3]: https://github.com/webkit2/better-mind/compare/1.2.2...1.2.3
+[1.2.2]: https://github.com/webkit2/better-mind/compare/1.2.1...1.2.2
+[1.2.1]: https://github.com/webkit2/better-mind/compare/1.2.0...1.2.1
+[1.2.0]: https://github.com/webkit2/better-mind/compare/1.1.7...1.2.0
+[1.1.7]: https://github.com/webkit2/better-mind/compare/1.1.6...1.1.7
+[1.1.6]: https://github.com/webkit2/better-mind/compare/1.1.5...1.1.6
+[1.1.5]: https://github.com/webkit2/better-mind/compare/1.1.4...1.1.5
+[1.1.4]: https://github.com/webkit2/better-mind/compare/1.1.3...1.1.4
+[1.1.3]: https://github.com/webkit2/better-mind/compare/1.1.2...1.1.3
+[1.1.2]: https://github.com/webkit2/better-mind/compare/1.1.1...1.1.2
+[1.1.1]: https://github.com/webkit2/better-mind/compare/1.1.0...1.1.1
+[1.1.0]: https://github.com/webkit2/better-mind/compare/1.0.0...1.1.0
+[1.0.0]: https://github.com/webkit2/better-mind/compare/0.99.0...1.0.0
+[0.99.0]: https://github.com/webkit2/better-mind/compare/0.98.0...0.99.0
+[0.98.0]: https://github.com/webkit2/better-mind/compare/0.97.0...0.98.0
+[0.97.0]: https://github.com/webkit2/better-mind/compare/0.96.0...0.97.0
+[0.96.0]: https://github.com/webkit2/better-mind/compare/0.95.0...0.96.0
+[0.95.0]: https://github.com/webkit2/better-mind/compare/0.94.0...0.95.0
+[0.94.0]: https://github.com/webkit2/better-mind/compare/0.93.1...0.94.0
+[0.93.1]: https://github.com/webkit2/better-mind/compare/0.93.0...0.93.1
+[0.93.0]: https://github.com/webkit2/better-mind/compare/0.92.0...0.93.0
+[0.92.0]: https://github.com/webkit2/better-mind/compare/0.91.4...0.92.0
+[0.91.4]: https://github.com/webkit2/better-mind/compare/0.91.3...0.91.4
+[0.91.3]: https://github.com/webkit2/better-mind/compare/0.91.2...0.91.3
+[0.91.2]: https://github.com/webkit2/better-mind/compare/0.91.1...0.91.2
+[0.91.1]: https://github.com/webkit2/better-mind/compare/0.91.0...0.91.1
+[0.91.0]: https://github.com/webkit2/better-mind/compare/0.90.1...0.91.0
+[0.90.1]: https://github.com/webkit2/better-mind/compare/0.90.0...0.90.1
+[0.90.0]: https://github.com/webkit2/better-mind/compare/0.89.3...0.90.0
+[0.89.3]: https://github.com/webkit2/better-mind/compare/0.89.2...0.89.3
+[0.89.2]: https://github.com/webkit2/better-mind/compare/0.89.1...0.89.2
+[0.89.1]: https://github.com/webkit2/better-mind/compare/0.89.0...0.89.1
+[0.89.0]: https://github.com/webkit2/better-mind/compare/0.88.3...0.89.0
+[0.88.3]: https://github.com/webkit2/better-mind/compare/0.88.2...0.88.3
+[0.88.2]: https://github.com/webkit2/better-mind/compare/0.88.1...0.88.2
+[0.88.1]: https://github.com/webkit2/better-mind/compare/0.88.0...0.88.1
+[0.88.0]: https://github.com/webkit2/better-mind/compare/0.87.2...0.88.0
+[0.87.2]: https://github.com/webkit2/better-mind/compare/0.87.1...0.87.2
+[0.87.1]: https://github.com/webkit2/better-mind/compare/0.87.0...0.87.1
+[0.87.0]: https://github.com/webkit2/better-mind/compare/0.86.0...0.87.0
+[0.86.0]: https://github.com/webkit2/better-mind/compare/0.85.0...0.86.0
+[0.85.0]: https://github.com/webkit2/better-mind/compare/0.84.0...0.85.0
+[0.84.0]: https://github.com/webkit2/better-mind/compare/0.83.0...0.84.0
+[0.83.0]: https://github.com/webkit2/better-mind/compare/0.82.0...0.83.0
+[0.82.0]: https://github.com/webkit2/better-mind/compare/0.81.0...0.82.0
+[0.81.0]: https://github.com/webkit2/better-mind/compare/0.80.0...0.81.0
+[0.80.0]: https://github.com/webkit2/better-mind/compare/0.79.0...0.80.0
+[0.79.0]: https://github.com/webkit2/better-mind/compare/0.78.4...0.79.0
+[0.78.4]: https://github.com/webkit2/better-mind/compare/0.78.3...0.78.4
+[0.78.3]: https://github.com/webkit2/better-mind/compare/0.78.2...0.78.3
+[0.78.2]: https://github.com/webkit2/better-mind/compare/0.78.1...0.78.2
+[0.78.1]: https://github.com/webkit2/better-mind/compare/0.78.0...0.78.1
+[0.78.0]: https://github.com/webkit2/better-mind/compare/0.77.0...0.78.0
+[0.77.0]: https://github.com/webkit2/better-mind/compare/0.76.0...0.77.0
+[0.76.0]: https://github.com/webkit2/better-mind/compare/0.75.1...0.76.0
+[0.75.1]: https://github.com/webkit2/better-mind/compare/0.75.0...0.75.1
+[0.75.0]: https://github.com/webkit2/better-mind/compare/0.74.0...0.75.0
+[0.74.0]: https://github.com/webkit2/better-mind/compare/0.73.0...0.74.0
+[0.73.0]: https://github.com/webkit2/better-mind/compare/0.72.1...0.73.0
+[0.72.1]: https://github.com/webkit2/better-mind/compare/0.72.0...0.72.1
+[0.72.0]: https://github.com/webkit2/better-mind/compare/0.71.1...0.72.0
+[0.71.1]: https://github.com/webkit2/better-mind/compare/0.71.0...0.71.1
+[0.71.0]: https://github.com/webkit2/better-mind/compare/0.70.0...0.71.0
+[0.70.0]: https://github.com/webkit2/better-mind/compare/0.69.0...0.70.0
+[0.69.0]: https://github.com/webkit2/better-mind/compare/0.68.0...0.69.0
+[0.68.0]: https://github.com/webkit2/better-mind/compare/0.67.0...0.68.0
+[0.67.0]: https://github.com/webkit2/better-mind/compare/0.66.0...0.67.0
+[0.66.0]: https://github.com/webkit2/better-mind/compare/0.65.0...0.66.0
+[0.65.0]: https://github.com/webkit2/better-mind/compare/0.64.0...0.65.0
+[0.64.0]: https://github.com/webkit2/better-mind/compare/0.63.1...0.64.0
+[0.63.1]: https://github.com/webkit2/better-mind/compare/0.63.0...0.63.1
+[0.63.0]: https://github.com/webkit2/better-mind/compare/0.62.0...0.63.0
+[0.62.0]: https://github.com/webkit2/better-mind/compare/0.61.8...0.62.0
+[0.61.8]: https://github.com/webkit2/better-mind/compare/0.61.7...0.61.8
+[0.61.7]: https://github.com/webkit2/better-mind/compare/0.61.6...0.61.7
+[0.61.6]: https://github.com/webkit2/better-mind/compare/0.61.5...0.61.6
+[0.61.5]: https://github.com/webkit2/better-mind/compare/0.61.4...0.61.5
+[0.61.4]: https://github.com/webkit2/better-mind/compare/0.61.3...0.61.4
+[0.61.3]: https://github.com/webkit2/better-mind/compare/0.61.2...0.61.3
+[0.61.2]: https://github.com/webkit2/better-mind/compare/0.61.1...0.61.2
+[0.61.1]: https://github.com/webkit2/better-mind/compare/0.61.0...0.61.1
+[0.61.0]: https://github.com/webkit2/better-mind/compare/0.60.1...0.61.0
+[0.60.1]: https://github.com/webkit2/better-mind/compare/0.60.0...0.60.1
+[0.60.0]: https://github.com/webkit2/better-mind/compare/0.59.1...0.60.0
+[0.59.1]: https://github.com/webkit2/better-mind/compare/0.59.0...0.59.1
+[0.59.0]: https://github.com/webkit2/better-mind/compare/0.58.0...0.59.0
+[0.58.0]: https://github.com/webkit2/better-mind/compare/0.57.0...0.58.0
+[0.57.0]: https://github.com/webkit2/better-mind/compare/0.56.0...0.57.0
+[0.56.0]: https://github.com/webkit2/better-mind/compare/0.55.0...0.56.0
+[0.55.0]: https://github.com/webkit2/better-mind/compare/0.54.0...0.55.0
+[0.54.0]: https://github.com/webkit2/better-mind/compare/0.53.1...0.54.0
+[0.53.1]: https://github.com/webkit2/better-mind/compare/0.53.0...0.53.1
+[0.53.0]: https://github.com/webkit2/better-mind/compare/0.52.0...0.53.0
+[0.52.0]: https://github.com/webkit2/better-mind/compare/0.51.0...0.52.0
+[0.51.0]: https://github.com/webkit2/better-mind/compare/0.50.0...0.51.0
+[0.50.0]: https://github.com/webkit2/better-mind/compare/0.49.0...0.50.0
+[0.49.0]: https://github.com/webkit2/better-mind/compare/0.48.0...0.49.0
+[0.48.0]: https://github.com/webkit2/better-mind/compare/0.47.0...0.48.0
+[0.47.0]: https://github.com/webkit2/better-mind/compare/0.46.0...0.47.0
+[0.46.0]: https://github.com/webkit2/better-mind/compare/0.45.0...0.46.0
+[0.45.0]: https://github.com/webkit2/better-mind/compare/0.44.0...0.45.0
+[0.44.0]: https://github.com/webkit2/better-mind/compare/0.43.0...0.44.0
+[0.43.0]: https://github.com/webkit2/better-mind/compare/0.42.0...0.43.0
+[0.42.0]: https://github.com/webkit2/better-mind/compare/0.41.0...0.42.0
+[0.41.0]: https://github.com/webkit2/better-mind/compare/0.40.0...0.41.0
+[0.40.0]: https://github.com/webkit2/better-mind/compare/0.39.0...0.40.0
+[0.39.0]: https://github.com/webkit2/better-mind/compare/0.38.0...0.39.0
+[0.38.0]: https://github.com/webkit2/better-mind/compare/0.37.0...0.38.0
+[0.37.0]: https://github.com/webkit2/better-mind/compare/0.36.0...0.37.0
+[0.36.0]: https://github.com/webkit2/better-mind/compare/0.35.0...0.36.0
+[0.35.0]: https://github.com/webkit2/better-mind/compare/0.34.0...0.35.0
+[0.34.0]: https://github.com/webkit2/better-mind/compare/0.33.2...0.34.0
+[0.33.2]: https://github.com/webkit2/better-mind/compare/0.33.1...0.33.2
+[0.33.1]: https://github.com/webkit2/better-mind/compare/0.33.0...0.33.1
+[0.33.0]: https://github.com/webkit2/better-mind/compare/0.32.0...0.33.0
+[0.32.0]: https://github.com/webkit2/better-mind/compare/0.31.1...0.32.0
+[0.31.1]: https://github.com/webkit2/better-mind/compare/0.31.0...0.31.1
+[0.31.0]: https://github.com/webkit2/better-mind/compare/0.30.0...0.31.0
+[0.30.0]: https://github.com/webkit2/better-mind/compare/0.29.0...0.30.0
+[0.29.0]: https://github.com/webkit2/better-mind/compare/0.28.2...0.29.0
+[0.28.2]: https://github.com/webkit2/better-mind/compare/0.28.1...0.28.2
+[0.28.1]: https://github.com/webkit2/better-mind/compare/0.28.0...0.28.1
+[0.28.0]: https://github.com/webkit2/better-mind/compare/0.27.0...0.28.0
+[0.27.0]: https://github.com/webkit2/better-mind/compare/0.26.0...0.27.0
+[0.26.0]: https://github.com/webkit2/better-mind/compare/0.25.1...0.26.0
+[0.25.1]: https://github.com/webkit2/better-mind/compare/0.25.0...0.25.1
+[0.25.0]: https://github.com/webkit2/better-mind/compare/0.24.0...0.25.0
+[0.24.0]: https://github.com/webkit2/better-mind/compare/0.23.0...0.24.0
+[0.23.0]: https://github.com/webkit2/better-mind/compare/0.22.0...0.23.0
+[0.22.0]: https://github.com/webkit2/better-mind/compare/0.21.1...0.22.0
+[0.21.1]: https://github.com/webkit2/better-mind/compare/0.21.0...0.21.1
+[0.21.0]: https://github.com/webkit2/better-mind/compare/0.20.1...0.21.0
+[0.20.1]: https://github.com/webkit2/better-mind/compare/0.20.0...0.20.1
+[0.20.0]: https://github.com/webkit2/better-mind/compare/0.19.0...0.20.0
+[0.19.0]: https://github.com/webkit2/better-mind/compare/0.18.1...0.19.0
+[0.18.1]: https://github.com/webkit2/better-mind/compare/0.18.0...0.18.1
+[0.18.0]: https://github.com/webkit2/better-mind/compare/0.17.1...0.18.0
+[0.17.1]: https://github.com/webkit2/better-mind/compare/0.17.0...0.17.1
+[0.17.0]: https://github.com/webkit2/better-mind/compare/0.16.3...0.17.0
+[0.16.3]: https://github.com/webkit2/better-mind/compare/0.16.2...0.16.3
+[0.16.2]: https://github.com/webkit2/better-mind/compare/0.16.1...0.16.2
+[0.16.1]: https://github.com/webkit2/better-mind/compare/0.16.0...0.16.1
+[0.16.0]: https://github.com/webkit2/better-mind/compare/0.15.2...0.16.0
+[0.15.2]: https://github.com/webkit2/better-mind/compare/0.15.1...0.15.2
+[0.15.1]: https://github.com/webkit2/better-mind/compare/0.15.0...0.15.1
+[0.15.0]: https://github.com/webkit2/better-mind/compare/0.14.1...0.15.0
+[0.14.1]: https://github.com/webkit2/better-mind/compare/0.14.0...0.14.1
+[0.14.0]: https://github.com/webkit2/better-mind/compare/0.13.3...0.14.0
+[0.13.3]: https://github.com/webkit2/better-mind/compare/0.13.2...0.13.3
+[0.13.2]: https://github.com/webkit2/better-mind/compare/0.13.1...0.13.2
+[0.13.1]: https://github.com/webkit2/better-mind/compare/0.13.0...0.13.1
+[0.13.0]: https://github.com/webkit2/better-mind/compare/0.12.2...0.13.0
+[0.12.2]: https://github.com/webkit2/better-mind/compare/0.12.1...0.12.2
+[0.12.1]: https://github.com/webkit2/better-mind/compare/0.12.0...0.12.1
+[0.12.0]: https://github.com/webkit2/better-mind/compare/0.11.1...0.12.0
+[0.11.1]: https://github.com/webkit2/better-mind/compare/0.11.0...0.11.1
+[0.11.0]: https://github.com/webkit2/better-mind/compare/0.10.6...0.11.0
+[0.10.6]: https://github.com/webkit2/better-mind/compare/0.10.5...0.10.6
+[0.10.5]: https://github.com/webkit2/better-mind/compare/0.10.4...0.10.5
+[0.10.4]: https://github.com/webkit2/better-mind/compare/0.10.3...0.10.4
+[0.10.3]: https://github.com/webkit2/better-mind/compare/0.10.2...0.10.3
+[0.10.2]: https://github.com/webkit2/better-mind/compare/0.10.1...0.10.2
+[0.10.1]: https://github.com/webkit2/better-mind/compare/0.10.0...0.10.1
+[0.10.0]: https://github.com/webkit2/better-mind/compare/0.9.1...0.10.0
+[0.9.1]: https://github.com/webkit2/better-mind/compare/0.9.0...0.9.1
+[0.9.0]: https://github.com/webkit2/better-mind/compare/0.8.1...0.9.0
+[0.8.1]: https://github.com/webkit2/better-mind/compare/0.8.0...0.8.1
+[0.8.0]: https://github.com/webkit2/better-mind/compare/0.7.1...0.8.0
+[0.7.1]: https://github.com/webkit2/better-mind/compare/0.7.0...0.7.1
+[0.7.0]: https://github.com/webkit2/better-mind/compare/0.6.1...0.7.0
+[0.6.1]: https://github.com/webkit2/better-mind/compare/0.6.0...0.6.1
+[0.6.0]: https://github.com/webkit2/better-mind/compare/0.5.0...0.6.0
+[0.5.0]: https://github.com/webkit2/better-mind/compare/0.4.1...0.5.0
+[0.4.1]: https://github.com/webkit2/better-mind/compare/0.4.0...0.4.1
+[0.4.0]: https://github.com/webkit2/better-mind/compare/0.3.2...0.4.0
+[0.3.2]: https://github.com/webkit2/better-mind/compare/0.3.1...0.3.2
+[0.3.1]: https://github.com/webkit2/better-mind/compare/0.3.0...0.3.1
+[0.3.0]: https://github.com/webkit2/better-mind/releases/tag/0.3.0

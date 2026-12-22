@@ -1,12 +1,12 @@
 # better-mind
 
-**English** | [简体中文](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/README.zh-CN.md)
+**English** | [简体中文](https://github.com/webkit2/better-mind/blob/main/README.zh-CN.md)
 
 XMind-style mind maps for Obsidian. **Markdown is the single source of truth**: headings and list items are the nodes, and the mind map is just another editor for the same note, so an edit on either side shows up on the other.
 
-![Typing in Markdown on the left updates the map on the right; adding a node in the map updates the Markdown](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/sync-en.gif)
+![Typing in Markdown on the left updates the map on the right; adding a node in the map updates the Markdown](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/sync-en.gif)
 
-**Website** [obsidian.gogoga.top](https://obsidian.gogoga.top/en/plugins/gogoga-mindmap/) — try it live in your browser · Interface in English or Simplified Chinese, following Obsidian · Desktop and mobile · No runtime dependencies
+**Repository** [webkit2/better-mind](https://github.com/webkit2/better-mind) · Interface in English or Simplified Chinese, following Obsidian · Desktop and mobile · No runtime dependencies
 
 ## Highlights
 
@@ -14,31 +14,31 @@ XMind-style mind maps for Obsidian. **Markdown is the single source of truth**: 
 
 Tab adds a child, Enter adds a sibling, drag a node to move it. Undo and redo, search, and copying whole branches are all there, and everything works on a phone too.
 
-![Adding a child and a sibling from the keyboard, then dragging a node to another branch](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/editing-en.gif)
+![Adding a child and a sibling from the keyboard, then dragging a node to another branch](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/editing-en.gif)
 
 ### Many structures, seven themes
 
 Logic chart, mind map, org chart, tree, timelines, fishbone, table and nested boxes, one click apart; different branches of one map can even use different structures. Every theme has a dark version, and you can build your own.
 
-![The same map switched through several structures and themes, ending in dark mode](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/structures-en.gif)
+![The same map switched through several structures and themes, ending in dark mode](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/structures-en.gif)
 
 ### Rich content in nodes
 
 Math, images, video, tables and notes; boundaries, summaries, callouts, relationships and task progress. Most of what you use in XMind is here, and all of it lives in the note.
 
-![A physics review map with math, a table in a node, an image, a boundary, a summary, a callout, a relationship and task progress](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/rich-en.png)
+![A physics review map with math, a table in a node, an image, a boundary, a summary, a callout, a relationship and task progress](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/rich-en.png)
 
 ### Recite mode and spaced review
 
 Highlighted text is covered up; click to reveal it, and the map becomes a set of flashcards. Add a whole map to spaced review, scheduled with FSRS, the algorithm Anki uses.
 
-![Recite mode covers highlighted text; clicking reveals it](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/recite-en.gif)
+![Recite mode covers highlighted text; clicking reveals it](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/recite-en.gif)
 
 ### Embed maps in any note
 
 A `mindmap` code block in an ordinary note is a small map you can edit in place; `![[Mind map note]]` embeds an existing map.
 
-![A weekly meeting note with a small mind map embedded in it](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/embed-en.png)
+![A weekly meeting note with a small mind map embedded in it](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/embed-en.png)
 
 ### And more
 
@@ -61,7 +61,7 @@ Settings → Community plugins → turn off **Restricted mode** → **Browse**, 
 
 For offline machines (such as a company network) or to pin a specific version:
 
-1. Open the [Releases page](https://github.com/JackWeiGogoga/gogoga-mindmap/releases/latest) and download the three files `main.js`, `manifest.json`, `styles.css` under **Assets**. **Don't download the Source code archives**: they are the source code, which Obsidian can't load.
+1. Open the [Releases page](https://github.com/webkit2/better-mind/releases/latest) and download the three files `main.js`, `manifest.json`, `styles.css` under **Assets**. **Don't download the Source code archives**: they are the source code, which Obsidian can't load.
 2. In your vault's folder, go to `.obsidian/plugins/`, create a folder named `better-mindmap`, and put the files in it, so you end up with paths like `<vault>/.obsidian/plugins/better-mindmap/main.js`.
    - `.obsidian` is a hidden folder: press `⌘ ⇧ .` in Finder on macOS; on Windows, tick **Hidden items** under **View** in File Explorer.
 3. Restart Obsidian (or click the refresh button under Settings → Community plugins), then enable **better-mind** in the list of installed plugins.
@@ -84,9 +84,9 @@ Every feature is described in detail below; open a category to read it.
 <summary><b>Opening, switching and exporting</b></summary>
 
 > [!TIP]
-> For a quick start, run "**better-mind: Open the user guide**" from the command palette: the guide goes into a "Mind Map examples" folder in your vault and opens as a mind map. Or copy the [`examples/`](https://github.com/JackWeiGogoga/gogoga-mindmap/tree/main/examples) folder into your vault (the notes are in Chinese).
-> [Mind Map 使用指南](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/examples/Mind%20Map%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md) (Mind Map user guide), opened as a mind map, is a clickable, foldable map of every feature, demonstrated by the plugin itself.
-> [脑图代码块嵌入示例](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/examples/%E8%84%91%E5%9B%BE%E4%BB%A3%E7%A0%81%E5%9D%97%E5%B5%8C%E5%85%A5%E7%A4%BA%E4%BE%8B.md) (code block example) is an ordinary note with `mindmap` blocks embedded in it. The folder also has a typical mind map, a meeting note with an embedded map, and an `.xmind` file to try the import.
+> For a quick start, run "**better-mind: Open the user guide**" from the command palette: the guide goes into a "Mind Map examples" folder in your vault and opens as a mind map. Or copy the [`examples/`](https://github.com/webkit2/better-mind/tree/main/examples) folder into your vault (the notes are in Chinese).
+> [Mind Map 使用指南](https://github.com/webkit2/better-mind/blob/main/examples/Mind%20Map%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md) (Mind Map user guide), opened as a mind map, is a clickable, foldable map of every feature, demonstrated by the plugin itself.
+> [脑图代码块嵌入示例](https://github.com/webkit2/better-mind/blob/main/examples/%E8%84%91%E5%9B%BE%E4%BB%A3%E7%A0%81%E5%9D%97%E5%B5%8C%E5%85%A5%E7%A4%BA%E4%BE%8B.md) (code block example) is an ordinary note with `mindmap` blocks embedded in it. The folder also has a typical mind map, a meeting note with an embedded map, and an `.xmind` file to try the import.
 
 1. Command palette → **New mind map**, or add `mindmap: true` to the frontmatter of any note. To start new maps from your own structure, pick a note in the "Template for new mind maps" setting: its content is copied in, with `{{title}}`, `{{date}}` and `{{time}}` (also `{{date:YYYY-MM-DD}}` with a format) filled in like the core Templates plugin, and `mindmap: true` added to its frontmatter. Leave it empty to start with Topic 1/2/3.
 
@@ -166,7 +166,7 @@ To show a mind map you already have, embed the file like any other note: `![[Pro
 <details>
 <summary><b>Letting AI write mind maps</b></summary>
 
-Since a mind map is plain Markdown, any AI that can write a note can write a map. [`skills/gogoga-mindmap/SKILL.md`](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/skills/gogoga-mindmap/SKILL.md) tells it the rest: which lines become nodes, the frontmatter for structure and theme, and how to write colors, folding, boundaries, summaries and callouts. In Claude Code, or another tool that supports Agent Skills, copy the `skills/gogoga-mindmap` folder into its skills folder (for Claude Code, `~/.claude/skills/`), then ask for a mind map of a topic or a note. With other AI tools, paste the file's content into the conversation as instructions.
+Since a mind map is plain Markdown, any AI that can write a note can write a map. [`skills/better-mindmap/SKILL.md`](https://github.com/webkit2/better-mind/blob/main/skills/better-mindmap/SKILL.md) tells it the rest: which lines become nodes, the frontmatter for structure and theme, and how to write colors, folding, boundaries, summaries and callouts. In Claude Code, or another tool that supports Agent Skills, copy the `skills/better-mindmap` folder into its skills folder (for Claude Code, `~/.claude/skills/`), then ask for a mind map of a topic or a note. With other AI tools, paste the file's content into the conversation as instructions.
 
 </details>
 
@@ -206,7 +206,7 @@ Since a mind map is plain Markdown, any AI that can write a note can write a map
 - Click ≡ on a node to view its note, or use the note button in the toolbar to edit it. Notes support Markdown and stay directly under the node when written back. While editing a note you can paste or drop images: they are saved as attachments and inserted at the cursor. Pasting an image while editing a node's text adds it to that node's note. Drag the bottom-right corner of the note popover to resize it (the size is remembered); double-click the text or click **Edit** to edit it right there, keeping the popover where it is and at the same size (double-clicking an image doesn't count). Click an image in a note to view it large, with the same zooming and dragging as images in nodes. `[[Links]]` in a note open when clicked (⌘/Ctrl-click for a new tab) and show a page preview on hover. To remove a note, right-click the node → **Delete note**. Turn on "Preview notes while editing" (off by default) to see the rendered note next to the text box as you type (below it when the window is narrow).
 - **Reading PDFs**: copy a selection in PDF++ (the default format is fine), select a node in the map and press ⌘V. It pastes as one node: the quoted text, linked to that selection in the PDF. With the PDF open in a tab beside the map, clicking the node jumps there and highlights the passage, and the map stays put. A rectangle copied from PDF++ (`![[book.pdf#page=…&rect=…]]`) shows as the cropped image, resizable and viewable full-size like other images; the ↗ button in its corner (shown on hover or when selected) jumps back to that spot in the PDF (crops need PDF++; without it they show as a link to the page). To excerpt in a row, run **Toggle PDF auto-excerpt into this mind map**: every link PDF++ copies is then added under the selected node with no pasting, the selection stays put, and clicking another node sends the next ones there. With Auto-copy on in PDF++, making a selection is enough. The highlighted button in the view header stops it.
 - **Numbering**: right-click a node → **Numbering**: turn **Number siblings** and **Number children** on or off, and pick a style — 1. 2. 3., A. B. C., a. b. c., I. II. III., i. ii. iii., or hierarchical 1 / 1.1 / 1.1.1 (numbers every level below at once and keeps numbering children you add later; on the central topic it styles its children). Each of these is a command you can bind a key to (**Number the selected nodes and their siblings (on / off)**, **Number the children of the selected nodes (on / off)**, **Numbering style for the selected nodes and their siblings: …**, plus separate add / remove numbering commands). Numbers show in front of the text and update when you add, delete or move nodes; list items stay a plain Markdown ordered list `1. 2. 3.` (other apps still show them numbered), headings get `%%num%%` after their parent heading, and the style is stored on the parent as `%%num=A%%` (`A` `a` `I` `i` `1.1`). With "Start numbering by typing 1." on, typing "1. " at the start while editing also starts numbering.
-- **Tables inside nodes**: right-click a node → **Insert ▸ Insert table** to draw a table in the node box, under its title, and edit cells right there: type to replace, double-click or Enter to edit the existing text, Enter / Tab to move, Esc to go back to the canvas and keep moving between nodes with the arrow keys. Column widths, cell colors, merged cells, row and column handles (drag to reorder, click for the menu), the right-click table menu, copy and paste with Excel or Feishu and ⌘Z all work like in the gogoga Table plugin, without installing it. The cell and column menus set vertical alignment; the table menu has **Table text size** and the cell menu **Text size**, which multiply; **Fold table (header only)** in the table menu leaves just the header and a "▸ Show N rows" line. The table lives in the node's note as a plain Markdown table (widths and colors go in one comment line under it), with `%%table%%` added after the node; for a node that holds only a table, right-click → **Insert ▸ Child node with a table** (no title needed); the menu of the table's top-left button can delete the table and keep the node, and dragging that button onto another node moves the table there; for a node whose note already has a table, right-click → **Insert ▸ Show table in node**, and **More ▸ Move table back to note / Delete table**. The rest of the note stays a note. Tables are read-only while the map is locked. Columns you haven't resized are at most 240 wide and wrap their text; a table larger than "Maximum width / height of tables in nodes" (640 / 480 by default, on the Notes settings page) scrolls inside the node with its header kept at the top; scrolling anywhere on such a node scrolls only the table, and the node stays put.
+- **Tables inside nodes**: right-click a node → **Insert ▸ Insert table** to draw a table in the node box, under its title, and edit cells right there: type to replace, double-click or Enter to edit the existing text, Enter / Tab to move, Esc to go back to the canvas and keep moving between nodes with the arrow keys. Column widths, cell colors, merged cells, row and column handles (drag to reorder, click for the menu), the right-click table menu, copy and paste with Excel or Feishu and ⌘Z all work like in the Table plugin plugin, without installing it. The cell and column menus set vertical alignment; the table menu has **Table text size** and the cell menu **Text size**, which multiply; **Fold table (header only)** in the table menu leaves just the header and a "▸ Show N rows" line. The table lives in the node's note as a plain Markdown table (widths and colors go in one comment line under it), with `%%table%%` added after the node; for a node that holds only a table, right-click → **Insert ▸ Child node with a table** (no title needed); the menu of the table's top-left button can delete the table and keep the node, and dragging that button onto another node moves the table there; for a node whose note already has a table, right-click → **Insert ▸ Show table in node**, and **More ▸ Move table back to note / Delete table**. The rest of the note stays a note. Tables are read-only while the map is locked. Columns you haven't resized are at most 240 wide and wrap their text; a table larger than "Maximum width / height of tables in nodes" (640 / 480 by default, on the Notes settings page) scrolls inside the node with its header kept at the top; scrolling anywhere on such a node scrolls only the table, and the node stays put.
 - **Expanded notes**: click the note button in the toolbar (or the command **Expand / collapse notes**) to show notes in a box right under their nodes. The nodes around make room, so a note never covers nodes or lines; a note wider than its node that would get in the way of the child lines goes below the whole branch, with a dotted line back to the node. In org charts and trees the lines to the children start below the note. Notes taller than the maximum height (setting "Maximum height of expanded notes", 240 by default) scroll inside the box, and the canvas moves once you scroll past the end. Double-click a box to edit it in place; click ≡ on the node or the collapse button on the box to hide just that one. Boxes are at most 320 px wide (setting "Maximum width of expanded notes"; wider boxes show images larger); drag the bottom-right corner of a box to give that note its own size, double-click the corner to reset. Which notes you hid and the sizes you dragged are remembered per file, and follow a node when you rename or move it in the map. Each file remembers whether its notes are expanded, and the "Expand notes" setting (off by default) is the default for files you haven't switched; the per-file choice is kept in `state.json` in the plugin folder, separate from the settings, not in your notes. PNG/SVG exports include the expanded notes.
 - **Notes as cards**: the setting "Expanded note style" (Settings ▸ Notes) chooses how expanded notes look. "Separate box" is the default; "One card with the title" turns the title into a light title bar as wide as the note with the note attached right below it, like the cards in the Nested boxes structure. It works in every structure (the table structure doesn't expand notes) and for notes you keep shown; nothing is written to the note.
 - **Keep a few notes shown**: without expanding every note, you can keep chosen notes shown under their nodes. Click ≡ to open a note and click **Keep shown**, or right-click a node and choose **Keep note shown** (with several nodes selected, all of them; also while the map is locked). Click ≡ or choose **Collapse note** to hide one again. Kept notes behave like expanded ones: the nodes around make room, you can resize them and double-click to edit. They are remembered per file and never written into your notes. Turning on **Expand notes** shows every note; turning it off goes back to the kept ones.
@@ -328,7 +328,7 @@ The node context menu has these too, so you don't need to remember the keys: **I
 <details>
 <summary><b>File format: how Markdown maps to the mind map</b></summary>
 
-The complete rules (every frontmatter key and marker, what the plugin changes when it writes, what's kept outside the note, and the compatibility promise) are in [File format](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/docs/format.md).
+The complete rules (every frontmatter key and marker, what the plugin changes when it writes, what's kept outside the note, and the compatibility promise) are in [File format](https://github.com/webkit2/better-mind/blob/main/docs/format.md).
 
 ```markdown
 ---
@@ -369,10 +369,10 @@ Desktop only. Notes are occasionally damaged by sync tools, git or an editor mer
 
 - **Keep diagnostics when a note goes wrong** (on by default): recent read/write events are kept in memory — time, which note, length, a hash and how many lines changed, **never the note content** — and nothing is written to disk. Only when a note suddenly becomes empty, loses over 30% at once or looks garbled are copies from before and after saved along with those events. If it doesn't look like your own edit, a notice appears with a one-click "Restore as a new note".
 - **Detailed diagnostics** (off by default): turn on when the developer asks; every read/write event is written to a log file, and it turns itself off after 7 days.
-- **Everything stays on your computer**, in Obsidian's app data folder (`~/Library/Application Support/obsidian/gogoga-diagnostics/` on macOS, `%APPDATA%\obsidian\gogoga-diagnostics\` on Windows) — outside your vault, untouched by git or cloud sync. The plugin never uploads anything.
+- **Everything stays on your computer**, in Obsidian's app data folder (`~/Library/Application Support/obsidian/better-mind-diagnostics/` on macOS, `%APPDATA%\obsidian\better-mind-diagnostics\` on Windows) — outside your vault, untouched by git or cloud sync. The plugin never uploads anything.
 - **You decide what to share**: Settings → "Diagnostics" lets you turn it off, clear it, open the folder, or export a bundle to send to the developer, optionally without note content and with file names hidden.
 
-better-mind and gogoga Table share the same records and switches.
+better-mind and Table plugin share the same records and switches.
 
 ## Development
 
@@ -430,14 +430,14 @@ BRAT users can install it by entering the repository URL. To install manually, p
 
 </details>
 
-## Community
+## Feedback
 
-Bugs and feature requests: please open an [issue](https://github.com/webkit2/better-mind/issues) with a screenshot or recording and the version. Usage questions are welcome in [GitHub Discussions](https://github.com/JackWeiGogoga/gogoga-site/discussions/categories/q-a). Chinese-speaking users can also join the WeChat group: add `JackWeiGogoga` with the note “gogoga”, or scan the QR code on the [community page](https://obsidian.gogoga.top/en/community/).
+Bugs and feature requests: please open an [issue](https://github.com/webkit2/better-mind/issues) with a screenshot or recording and the version.
 
-## Support
+## Attribution
 
-gogoga is free and open source. If this plugin helps you, you can support its development on [afdian (爱发电)](https://afdian.com/a/jackweigogoga). Obsidian also shows a support button for it in the community directory. Bug reports and ideas help just as much.
+better-mind is a modified fork of [gogoga Mind Map](https://github.com/JackWeiGogoga/gogoga-mindmap) by [JackWeiGogoga](https://github.com/JackWeiGogoga). Thanks to the original author for their work; both the original project and this fork are MIT licensed.
 
 ## License
 
-MIT, see [LICENSE](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/LICENSE).
+MIT, see [LICENSE](https://github.com/webkit2/better-mind/blob/main/LICENSE).

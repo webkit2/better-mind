@@ -1,5 +1,5 @@
 /**
- * [[ 补全的候选排序。脑图节点、脑图里的表格、gogoga Table 的格子共用（随 scripts/sync-table.mjs 复制到表格）。
+ * [[ 补全的候选排序。脑图节点、脑图里的表格、表格插件 的格子共用（随 scripts/sync-table.mjs 复制到表格）。
  * 不依赖 Obsidian：调用方传进来按最近修改排好的文件列表。
  */
 

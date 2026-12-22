@@ -1,12 +1,12 @@
 # better-mind
 
-[English](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/README.md) | **简体中文**
+[English](https://github.com/webkit2/better-mind/blob/main/README.md) | **简体中文**
 
 XMind 风格的 Obsidian 思维导图。**Markdown 是唯一数据源**：标题和列表就是节点，脑图只是同一篇笔记的另一种编辑器，改哪边，另一边都跟着变。
 
-![左边写 Markdown，右边的脑图跟着变；在脑图里加节点，Markdown 也跟着变](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/sync-zh.gif)
+![左边写 Markdown，右边的脑图跟着变；在脑图里加节点，Markdown 也跟着变](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/sync-zh.gif)
 
-**官网** [obsidian.gogoga.top](https://obsidian.gogoga.top/plugins/gogoga-mindmap/) 可以在浏览器里直接试用 · 界面跟随 Obsidian 的语言（简体中文 / 英文） · 桌面端、移动端都能用 · 零运行时依赖
+**仓库** [webkit2/better-mind](https://github.com/webkit2/better-mind) · 界面跟随 Obsidian 的语言（简体中文 / 英文） · 桌面端、移动端都能用 · 零运行时依赖
 
 ## 功能亮点
 
@@ -14,31 +14,31 @@ XMind 风格的 Obsidian 思维导图。**Markdown 是唯一数据源**：标题
 
 Tab 加子节点、Enter 加兄弟节点，拖一下就换位置。撤销重做、搜索、复制粘贴整个分支都有，手机上也能完整编辑。
 
-![键盘加子节点和兄弟节点，再把节点拖到另一个分支](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/editing-zh.gif)
+![键盘加子节点和兄弟节点，再把节点拖到另一个分支](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/editing-zh.gif)
 
 ### 多种结构，七套主题
 
 逻辑图、思维导图、组织结构图、树形图、时间轴、鱼骨图、表格、框图，一键切换；一张图里的不同分支还能用不同结构。每个主题都配了深色模式，也可以自己调一套主题。
 
-![同一张图依次切换成几种结构和主题，最后是深色模式](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/structures-zh.gif)
+![同一张图依次切换成几种结构和主题，最后是深色模式](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/structures-zh.gif)
 
 ### 节点里能放的东西
 
 公式、图片、视频、表格、备注；外框、概要、标注、关联线、任务完成度。XMind 里常用的元素，这里基本都有，而且都存在笔记里。
 
-![一张物理复习脑图：公式、节点里的表格、图片、外框、概要、标注、关联线和任务进度](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/rich-zh.png)
+![一张物理复习脑图：公式、节点里的表格、图片、外框、概要、标注、关联线和任务进度](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/rich-zh.png)
 
 ### 背诵模式和间隔复习
 
 高亮的字自动遮住，点一下揭开，脑图直接当复习卡用。整张图还能加入间隔复习，按 Anki 用的 FSRS 算法排期。
 
-![打开背诵模式，高亮的字被遮住，点一下揭开](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/recite-zh.gif)
+![打开背诵模式，高亮的字被遮住，点一下揭开](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/recite-zh.gif)
 
 ### 嵌进任何笔记
 
 在普通笔记里写一个 `mindmap` 代码块，就是一张能就地编辑的小脑图；也可以用 `![[脑图笔记]]` 引用一张已有的脑图。
 
-![一篇周会纪要里嵌着一张小脑图](https://raw.githubusercontent.com/JackWeiGogoga/gogoga-mindmap/main/docs/readme/embed-zh.png)
+![一篇周会纪要里嵌着一张小脑图](https://raw.githubusercontent.com/webkit2/better-mind/main/docs/readme/embed-zh.png)
 
 ### 还有这些
 
@@ -61,7 +61,7 @@ Tab 加子节点、Enter 加兄弟节点，拖一下就换位置。撤销重做�
 
 不能联网（比如公司内网）、或者想装指定版本时用：
 
-1. 打开 [Releases 页面](https://github.com/JackWeiGogoga/gogoga-mindmap/releases/latest)，在 **Assets** 里下载 `main.js`、`manifest.json`、`styles.css` 这三个文件。**不要下载 Source code 压缩包**：那是源码，Obsidian 用不了。
+1. 打开 [Releases 页面](https://github.com/webkit2/better-mind/releases/latest)，在 **Assets** 里下载 `main.js`、`manifest.json`、`styles.css` 这三个文件。**不要下载 Source code 压缩包**：那是源码，Obsidian 用不了。
 2. 打开你的库（vault）所在文件夹，进到 `.obsidian/plugins/`，新建一个叫 `better-mindmap` 的文件夹，把下载的文件放进去，最后是 `<库>/.obsidian/plugins/better-mindmap/main.js` 这样的路径。
    - `.obsidian` 是隐藏文件夹：macOS 在访达里按 `⌘ ⇧ .` 显示；Windows 在资源管理器的「查看」里勾选「隐藏的项目」。
 3. 重启 Obsidian（或在 设置 → 第三方插件 里点刷新按钮），在「已安装插件」列表里启用 **better-mind**。
@@ -84,9 +84,9 @@ Tab 加子节点、Enter 加兄弟节点，拖一下就换位置。撤销重做�
 <summary><b>打开、切换与导出</b></summary>
 
 > [!TIP]
-> 想快速上手，在命令面板运行「**better-mind: 打开使用指南**」，指南会放进库里的「脑图示例」文件夹并用脑图打开。也可以把 [`examples/`](https://github.com/JackWeiGogoga/gogoga-mindmap/tree/main/examples) 整个文件夹复制进 vault：
-> [Mind Map 使用指南](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/examples/Mind%20Map%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md) 用脑图打开就是一张可以点开、可以折叠的功能地图，插件的每个能力都在上面，而且用它自己演示了一遍；
-> [脑图代码块嵌入示例](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/examples/%E8%84%91%E5%9B%BE%E4%BB%A3%E7%A0%81%E5%9D%97%E5%B5%8C%E5%85%A5%E7%A4%BA%E4%BE%8B.md) 是一篇插了几块 `mindmap` 的普通笔记。另外还有一张常规脑图、一篇带小脑图的会议纪要，和一个用来试导入的 `.xmind` 文件。
+> 想快速上手，在命令面板运行「**better-mind: 打开使用指南**」，指南会放进库里的「脑图示例」文件夹并用脑图打开。也可以把 [`examples/`](https://github.com/webkit2/better-mind/tree/main/examples) 整个文件夹复制进 vault：
+> [Mind Map 使用指南](https://github.com/webkit2/better-mind/blob/main/examples/Mind%20Map%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md) 用脑图打开就是一张可以点开、可以折叠的功能地图，插件的每个能力都在上面，而且用它自己演示了一遍；
+> [脑图代码块嵌入示例](https://github.com/webkit2/better-mind/blob/main/examples/%E8%84%91%E5%9B%BE%E4%BB%A3%E7%A0%81%E5%9D%97%E5%B5%8C%E5%85%A5%E7%A4%BA%E4%BE%8B.md) 是一篇插了几块 `mindmap` 的普通笔记。另外还有一张常规脑图、一篇带小脑图的会议纪要，和一个用来试导入的 `.xmind` 文件。
 
 1. 命令面板 → **新建思维导图**，或者给任意笔记的 frontmatter 加上 `mindmap: true`。想按自己的结构新建，可以在设置「新建思维导图的模板」里选一篇笔记：新建时照搬它的内容，`{{title}}`、`{{date}}`、`{{time}}`（也可以写 `{{date:YYYY-MM-DD}}` 指定格式）和核心插件「模板」一样替换，frontmatter 里自动补上 `mindmap: true`。留空就是默认的「主题 1/2/3」。
 
@@ -168,7 +168,7 @@ mindmap-theme: business
 <details>
 <summary><b>让 AI 来写脑图</b></summary>
 
-脑图就是普通 Markdown，能写笔记的 AI 就能写脑图。[`skills/gogoga-mindmap/SKILL.md`](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/skills/gogoga-mindmap/SKILL.md) 把剩下的告诉它：哪些行会变成节点，结构和主题写在 frontmatter 的哪个键，颜色、折叠、外框、概要、标注怎么写。在 Claude Code 或其他支持 Agent Skills 的工具里，把 `skills/gogoga-mindmap` 文件夹复制到它的 skills 目录（Claude Code 是 `~/.claude/skills/`），然后让它把某个主题或某篇笔记做成脑图就行。别的 AI 工具，把这个文件的内容当提示词贴进对话即可。
+脑图就是普通 Markdown，能写笔记的 AI 就能写脑图。[`skills/better-mindmap/SKILL.md`](https://github.com/webkit2/better-mind/blob/main/skills/better-mindmap/SKILL.md) 把剩下的告诉它：哪些行会变成节点，结构和主题写在 frontmatter 的哪个键，颜色、折叠、外框、概要、标注怎么写。在 Claude Code 或其他支持 Agent Skills 的工具里，把 `skills/better-mindmap` 文件夹复制到它的 skills 目录（Claude Code 是 `~/.claude/skills/`），然后让它把某个主题或某篇笔记做成脑图就行。别的 AI 工具，把这个文件的内容当提示词贴进对话即可。
 
 </details>
 
@@ -208,7 +208,7 @@ mindmap-theme: business
 - 点节点上的 ≡ 查看备注，工具栏里的备注按钮直接编辑；备注支持 Markdown，写回时保持在节点下方。编辑备注时可以直接粘贴或拖入图片，自动存成附件并插在光标处；编辑节点文字时粘贴图片，图片会加到这个节点的备注里。查看备注的弹窗右下角可以拖动改大小，会记住上次的尺寸；双击正文或点「编辑」直接在原处编辑，窗口位置和大小保持不变（双击图片不算）。备注里的图片点一下全屏放大，Esc 或点任意处关闭；备注里的 `[[双链]]` 点击就能打开（⌘/Ctrl 点击在新标签页打开），悬停能预览。不要的备注，右键节点 →「删除备注」。打开设置「编辑备注时分栏预览」（默认关），编辑时输入框旁边（窗口窄时在下面）实时显示渲染效果。
 - **PDF 边读边记**：在 PDF++ 里复制选区（默认格式就行），到脑图里选中节点按 ⌘V，粘贴成一个节点：文字是选中的原文，整个链接到 PDF 里那段选区；PDF 已经在旁边的标签页开着时，点这个节点就在那边跳到原文并高亮，脑图不动。PDF++ 框选区域复制出来的 `![[书.pdf#page=…&rect=…]]` 粘进来直接显示成裁切的图，和普通图片一样能改大小、双击看大图；鼠标移上去或选中时角上出现 ↗ 按钮，点它跳回 PDF 里这块区域（截区需要装 PDF++，没装时显示成指向那一页的链接）。想连着摘，在脑图里运行命令「PDF 自动摘录到这张脑图（开/关）」：之后 PDF++ 每复制一次就直接加到选中节点下面，不用回脑图粘贴，选中留在原节点上，点别的节点就换个地方加；PDF++ 里再打开 Auto-copy，选中文字就加进来。标题栏的高亮按钮点一下停止。
 - **编号**：右键节点 →「编号」：「同级编号」「子节点编号」开关，还能选样式 1. 2. 3.、A. B. C.、a. b. c.、I. II. III.、i. ii. iii. 和层级编号 1 / 1.1 / 1.1.1（下面各级一起编，之后新加的子节点也接着编；右键中心主题选的是它的子节点）。这些都是命令（「选中节点的同级编号（开 / 关）」「选中节点的子节点编号（开 / 关）」「选中节点的同级编号样式：…」，还有分开的「设置 / 移除选中节点的同级编号」），可以各绑一个键。编号显示在文字前面，加、删、挪动后自动重排；列表项照旧存成 Markdown 有序列表 `1. 2. 3.`（别的软件里还是带编号），标题在上一级标题后面记 `%%num%%`，样式记在父节点的 `%%num=A%%`（`A` `a` `I` `i` `1.1`）。设置里打开「打「1.」开始编号」后，编辑时在开头打「1. 」也能开始编号。
-- **节点里的表格**：右键节点 →「插入 ▸ 插入表格」，表格画在节点框里、标题下面，点格子直接改：打字替换，双击或 Enter 在原内容上改，Enter / Tab 跳格，Esc 回到画布接着用方向键在节点间走。拖列宽、底色、合并单元格、行列手柄（拖动换位置、点开菜单）、右键格子的表格菜单、和 Excel / 飞书互相复制粘贴、⌘Z 撤销，都和 gogoga Table 插件一样，不用另外装。格子右键、列菜单里能设垂直对齐；表格菜单里有「整表文字大小」，格子右键有「文字大小」，两者相乘；表格菜单的「折叠表格（只显示表头）」只留表头和一条「▸ 展开 N 行」。表格存在节点的备注里，是标准 Markdown 表格（列宽、颜色存在表格下面的一行注释里），节点后面多一个 `%%table%%`；想要一个只放表格的节点，右键 →「插入 ▸ 表格子节点」，不用先写标题。表格左上角按钮的菜单里能删除表格（节点留着）；按住这个按钮拖到别的节点，表格就挪过去。备注里本来就有表格的节点，右键 →「插入 ▸ 表格显示在节点里」放进节点，「更多 ▸ 表格放回备注 / 删除表格」。备注里表格以外的文字照旧是备注。锁定脑图时表格只读。没拖过宽度的列最宽 240、文字换行；表格超过「节点里表格的最大宽度 / 高度」（默认 640 / 480，「备注」设置页）就在节点里滚动，表头留在顶上；鼠标在这种节点上任何位置滑动都只滚表格，节点不动。
+- **节点里的表格**：右键节点 →「插入 ▸ 插入表格」，表格画在节点框里、标题下面，点格子直接改：打字替换，双击或 Enter 在原内容上改，Enter / Tab 跳格，Esc 回到画布接着用方向键在节点间走。拖列宽、底色、合并单元格、行列手柄（拖动换位置、点开菜单）、右键格子的表格菜单、和 Excel / 飞书互相复制粘贴、⌘Z 撤销，都和 表格插件 插件一样，不用另外装。格子右键、列菜单里能设垂直对齐；表格菜单里有「整表文字大小」，格子右键有「文字大小」，两者相乘；表格菜单的「折叠表格（只显示表头）」只留表头和一条「▸ 展开 N 行」。表格存在节点的备注里，是标准 Markdown 表格（列宽、颜色存在表格下面的一行注释里），节点后面多一个 `%%table%%`；想要一个只放表格的节点，右键 →「插入 ▸ 表格子节点」，不用先写标题。表格左上角按钮的菜单里能删除表格（节点留着）；按住这个按钮拖到别的节点，表格就挪过去。备注里本来就有表格的节点，右键 →「插入 ▸ 表格显示在节点里」放进节点，「更多 ▸ 表格放回备注 / 删除表格」。备注里表格以外的文字照旧是备注。锁定脑图时表格只读。没拖过宽度的列最宽 240、文字换行；表格超过「节点里表格的最大宽度 / 高度」（默认 640 / 480，「备注」设置页）就在节点里滚动，表头留在顶上；鼠标在这种节点上任何位置滑动都只滚表格，节点不动。
 - **备注展开显示**：点工具栏的备注按钮（或命令「展开 / 收起备注」），备注直接显示在节点下方的框里，周围的节点自动让开，不会压到节点和连线；备注比节点宽、又会挡到子节点时，放到整个分支下面，用一根虚线连回节点。组织结构图和树形图里子节点的连线从备注框下面出来。内容超过最大高度（设置「展开备注的最大高度」，默认 240）就在框里滚动，滚到底再滚才移动画布。双击框原位编辑，点节点上的 ≡ 或框右上角的收起按钮只收起这一条。框最宽 320（设置「展开备注的最大宽度」，框越宽备注里的图片显示得越大）；拖框的右下角可以单独调这一条的宽高，双击右下角恢复默认。单独收起了哪几条、拖过的大小都按文件记住，在脑图里改名、挪动节点时跟着走。每个文件各自记住展开还是收起，设置「备注展开显示」（默认关）是没切换过的文件的默认值；按文件的选择记在插件目录的 `state.json` 里（和设置分开），不写进笔记。导出 PNG/SVG 时展开的备注一起带上。
 - **备注和标题连成一张卡片**：设置 ▸ 备注的「展开的备注」决定展开后的样子。默认「单独一个框」；选「和标题连成一张卡片」时，标题变成和备注一样宽的浅色标题条，备注紧接在下面，和框图结构里的卡片一样。各种结构（表格不展开备注）、单独固定显示的备注都按它来，不往笔记里写任何东西。
 - **只固定几条备注**：不展开整张图的备注，也能挑几条一直显示在节点下面：点 ≡ 弹出备注后点「固定显示」，或右键节点选「固定显示备注」（选中几个节点时一起固定，锁定时也能用）。固定的点 ≡ 或右键「收起备注」收起。和展开的备注框一样让开节点、能拖大小、双击编辑，按文件记住，不写进笔记；打开「展开备注」时全部显示，关掉后回到只显示固定的那几条。
@@ -333,7 +333,7 @@ mindmap-theme: business
 <details>
 <summary><b>文件格式：Markdown 怎么映射成脑图</b></summary>
 
-完整规则（所有 frontmatter 键和标记、插件改文件时动哪些东西、哪些数据不在笔记里、兼容承诺）见[文件格式说明](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/docs/format.zh-CN.md)。
+完整规则（所有 frontmatter 键和标记、插件改文件时动哪些东西、哪些数据不在笔记里、兼容承诺）见[文件格式说明](https://github.com/webkit2/better-mind/blob/main/docs/format.zh-CN.md)。
 
 ```markdown
 ---
@@ -374,7 +374,7 @@ mindmap-background: "#f7f5ef" # 可选：只给这张图设的画布背景，颜
 
 - **记录异常时的诊断信息**（默认开）：在内存里记下最近的读写事件，只有时间、哪篇笔记、长度、摘要和改了几行，**不含笔记内容**，也不写盘。笔记突然变空、一次少了三成以上、或出现拼坏的特征时，才自动保存变化前后的副本和这些事件；看起来不是你自己删的，会弹出提示，可以一键「恢复为新笔记」。
 - **详细诊断**（默认关）：排查问题时按开发者的要求打开，把读写事件持续写进记录文件，7 天后自动关闭。
-- **全部存在本机**：放在 Obsidian 的应用数据目录（macOS 是 `~/Library/Application Support/obsidian/gogoga-diagnostics/`，Windows 是 `%APPDATA%\obsidian\gogoga-diagnostics\`），不在库里，不会被 git、网盘同步，插件也不会上传任何东西。
+- **全部存在本机**：放在 Obsidian 的应用数据目录（macOS 是 `~/Library/Application Support/obsidian/better-mind-diagnostics/`，Windows 是 `%APPDATA%\obsidian\better-mind-diagnostics\`），不在库里，不会被 git、网盘同步，插件也不会上传任何东西。
 - **由你决定给不给**：设置 →「诊断」里可以关掉、清空、打开文件夹，或导出一个诊断包发给开发者；导出时可以选择不含笔记内容、隐藏文件名。
 
 脑图和表格插件共用这一套记录和开关。
@@ -436,14 +436,14 @@ pnpm gen-bench 3000  # 生成压测用的大脑图笔记到 vault 的 inbox
 
 </details>
 
-## 交流
+## 反馈
 
-用法问题、建议可以加微信 `JackWeiGogoga`（备注「gogoga」），我拉你进交流群，二维码在[官网交流页](https://obsidian.gogoga.top/community/)。bug 和功能建议请在本仓库的 [Issues](https://github.com/webkit2/better-mind/issues) 里提，附上截图或录屏和版本号。
+bug 和功能建议请在本仓库的 [Issues](https://github.com/webkit2/better-mind/issues) 里提，附上截图或录屏和版本号。
 
-## 支持作者
+## 致谢
 
-gogoga 系列全部免费开源。如果这个插件帮到了你，欢迎在 [爱发电](https://afdian.com/a/jackweigogoga) 支持一下，Obsidian 社区插件页面里也有赞助按钮。反馈 bug、提建议同样是很大的支持。
+better-mind 基于 [JackWeiGogoga](https://github.com/JackWeiGogoga) 的原始项目 [gogoga Mind Map](https://github.com/JackWeiGogoga/gogoga-mindmap) 修改而来。感谢原作者的工作；原项目与本项目都采用 MIT 许可证。
 
 ## 许可
 
-MIT，见 [LICENSE](https://github.com/JackWeiGogoga/gogoga-mindmap/blob/main/LICENSE)。
+MIT，见 [LICENSE](https://github.com/webkit2/better-mind/blob/main/LICENSE)。
