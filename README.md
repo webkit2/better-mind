@@ -62,7 +62,7 @@ Settings → Community plugins → turn off **Restricted mode** → **Browse**, 
 For offline machines (such as a company network) or to pin a specific version:
 
 1. Open the [Releases page](https://github.com/webkit2/better-mind/releases/latest) and download the three files `main.js`, `manifest.json`, `styles.css` under **Assets**. **Don't download the Source code archives**: they are the source code, which Obsidian can't load.
-2. In your vault's folder, go to `.obsidian/plugins/`, create a folder named `better-mindmap`, and put the files in it, so you end up with paths like `<vault>/.obsidian/plugins/better-mindmap/main.js`.
+2. In your vault's folder, go to `.obsidian/plugins/`, create a folder named `better-mind`, and put the files in it, so you end up with paths like `<vault>/.obsidian/plugins/better-mind/main.js`.
    - `.obsidian` is a hidden folder: press `⌘ ⇧ .` in Finder on macOS; on Windows, tick **Hidden items** under **View** in File Explorer.
 3. Restart Obsidian (or click the refresh button under Settings → Community plugins), then enable **better-mind** in the list of installed plugins.
 
@@ -426,7 +426,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md) ([中文](CHANGE
 
 Pushing a tag publishes a release: `git tag 0.3.1 && git push --tags` (the tag must match `version` in manifest.json exactly, without a `v`). GitHub Actions builds the plugin and attaches `main.js`, `manifest.json`, and `styles.css` to the release.
 BRAT users can install it by entering the repository URL. To install manually, put these three files in
-`<vault>/.obsidian/plugins/better-mindmap/`. Node isn't needed at runtime.
+`<vault>/.obsidian/plugins/better-mind/`. Node isn't needed at runtime.
 
 </details>
 

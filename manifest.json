@@ -1,10 +1,10 @@
 {
-  "id": "better-mindmap",
+  "id": "better-mind",
   "name": "better-mind",
   "version": "1.51.0",
   "minAppVersion": "1.8.7",
   "description": "Edit Markdown notes as XMind-style mind maps. Headings and list items become nodes, and edits on either side stay in sync.",
-  "author": "jackwei",
+  "author": "webkit2",
   "isDesktopOnly": false,
-  "authorUrl": "https://github.com/JackWeiGogoga"
+  "authorUrl": "https://github.com/webkit2/better-mind"
 }

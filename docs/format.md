@@ -251,7 +251,7 @@ None of this is written into notes. Deleting it doesn't affect a map's content o
 | Viewport (pan, zoom, selected node) | This device only, in the vault's browser storage; not synced | The map opens centered |
 | Spaced review schedule | `review/` in the plugin folder, one `.json` per deck | Review progress starts over; the cards are still in the notes |
 
-The plugin folder is `<vault>/.obsidian/plugins/better-mindmap/` (or under your renamed config folder).
+The plugin folder is `<vault>/.obsidian/plugins/better-mind/` (or under your renamed config folder).
 
 ## Without the plugin
 

@@ -1,7 +1,7 @@
 /**
  * 从 CHANGELOG.zh-CN.md / CHANGELOG.md 取最近几个版本的条目，生成 src/whatsnew-data.ts（更新后的「更新内容」用）。
  * 构建前自动跑（package.json 的 build / dev），生成的文件也提交进仓库（lint、类型检查不用先构建）。
- * 两个插件各一份（源头在 better-mindmap/scripts，改了复制给 gogoga-table）。
+ * 两个插件各一份（源头在 better-mind/scripts，改了复制给 gogoga-table）。
  */
 import { readFileSync, writeFileSync } from "node:fs";
 

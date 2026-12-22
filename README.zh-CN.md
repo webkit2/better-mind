@@ -62,7 +62,7 @@ Tab 加子节点、Enter 加兄弟节点，拖一下就换位置。撤销重做�
 不能联网（比如公司内网）、或者想装指定版本时用：
 
 1. 打开 [Releases 页面](https://github.com/webkit2/better-mind/releases/latest)，在 **Assets** 里下载 `main.js`、`manifest.json`、`styles.css` 这三个文件。**不要下载 Source code 压缩包**：那是源码，Obsidian 用不了。
-2. 打开你的库（vault）所在文件夹，进到 `.obsidian/plugins/`，新建一个叫 `better-mindmap` 的文件夹，把下载的文件放进去，最后是 `<库>/.obsidian/plugins/better-mindmap/main.js` 这样的路径。
+2. 打开你的库（vault）所在文件夹，进到 `.obsidian/plugins/`，新建一个叫 `better-mind` 的文件夹，把下载的文件放进去，最后是 `<库>/.obsidian/plugins/better-mind/main.js` 这样的路径。
    - `.obsidian` 是隐藏文件夹：macOS 在访达里按 `⌘ ⇧ .` 显示；Windows 在资源管理器的「查看」里勾选「隐藏的项目」。
 3. 重启 Obsidian（或在 设置 → 第三方插件 里点刷新按钮），在「已安装插件」列表里启用 **better-mind**。
 
@@ -432,7 +432,7 @@ pnpm gen-bench 3000  # 生成压测用的大脑图笔记到 vault 的 inbox
 
 推 tag 即发布：`git tag 0.3.1 && git push --tags`（tag 必须与 manifest.json 的 version 完全一致，不带 v），GitHub Actions 会构建并把 `main.js`、`manifest.json`、`styles.css`
 挂到 Release。用 BRAT 的人填仓库地址就能装；手动安装把这三个文件放进
-`<vault>/.obsidian/plugins/better-mindmap/`。运行时不需要 Node。
+`<vault>/.obsidian/plugins/better-mind/`。运行时不需要 Node。
 
 </details>
 
