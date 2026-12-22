@@ -85,6 +85,15 @@ test("链接到笔记：保留原文字，文件名用斜杠追加在后面，�
   assert.equal(linkTitleText("", "文件"), "[[文件]]");
   assert.deepEqual(wikilinkOf("⭐ [[文件 甲|旧标题/文件 甲]]"), { target: "文件 甲", alias: "旧标题/文件 甲" });
   assert.deepEqual(wikilinkOf("[ ] ⭐ [[文件|待办/文件]]"), { target: "文件", alias: "待办/文件" });
+  // 取消链接还原原文字，末尾追加的 `/文件名` 一起删掉
+  assert.equal(unlinkText(linkTitleText("普通文字", "笔记"), "笔记"), "普通文字");
+  assert.equal(unlinkText(linkTitleText("**粗体**和颜色", "笔记"), "笔记"), "**粗体**和颜色");
+  assert.equal(unlinkText(linkTitleText("⭐ 旧标题", "文件 甲"), "文件 甲"), "⭐ 旧标题");
+  assert.equal(unlinkText(linkTitleText("[ ] ⭐ 待办", "文件"), "文件"), "[ ] ⭐ 待办");
+  const colored = `我是，${RED}红色的字</span>`;
+  assert.equal(unlinkText(linkTitleText(colored, "笔记"), "笔记"), colored);
+  // 只删末尾追加的这一份，原文字里的斜杠保留
+  assert.equal(unlinkText(linkTitleText("甲/文件", "文件"), "文件"), "甲/文件");
 });
 
 test("加粗、高亮颜色、斜体留在链接外面", () => {

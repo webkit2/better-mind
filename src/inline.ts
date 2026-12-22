@@ -371,11 +371,16 @@ export function linkRange(text: string, from: number, to: number, target: string
   return joined.replace(/<(span|mark|font|u|sup|sub)\b[^>]*><\/\1>/gi, "");
 }
 
-/** 取消链接：指向 target 的 [[target|文字]] 换回文字，[[target]] 换回 target，[文字](target.md) 换回文字；格式原样留着 */
+/**
+ * 取消链接：指向 target 的 [[target|文字]] 换回文字，[[target]] 换回 target，[文字](target.md) 换回文字；格式原样留着。
+ * 「链接到笔记」在末尾追加的 `/文件名` 也一起删掉，只删末尾这一份，节点原来的文字保留。
+ */
 export function unlinkText(text: string, target: string): string {
-  return text
+  const out = text
     .replace(WIKILINK_G, (all, tg: string, alias?: string) => (tg.trim() === target ? (alias ?? tg).trim() : all))
     .replace(MDLINK_G, (all, label: string, href: string) => (!isUrl(href) && noteHref(href) === target ? label.replace(/\\([[\]])/g, "$1") : all));
+  const suffix = `/${target}`;
+  return out.endsWith(suffix) ? out.slice(0, -suffix.length) : out;
 }
 
 const BR_RE = /<br\s*\/?>/i;
