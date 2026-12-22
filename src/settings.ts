@@ -195,7 +195,7 @@ export interface MindMapSettings {
   minimap: "auto" | "always" | "never";
   /** 大图优化：节点很多时只给视口附近的节点建 DOM */
   virtualize: boolean;
-  /** 左键拖空白处：pan 平移（Shift+拖框选），select 框选（右键或中键拖平移，XMind 的习惯） */
+  /** 左键拖空白处：select 框选（默认，XMind 习惯；macOS 三指拖移按左键处理，所以三指从空白处拖也能框选），pan 平移（Shift+拖框选） */
   leftDrag: "pan" | "select";
   /** 进入编辑节点时：select 全选文字（打字直接替换），end 光标放在末尾 */
   editCaret: "select" | "end";
@@ -365,7 +365,7 @@ export const DEFAULT_SETTINGS: MindMapSettings = {
   wheelAction: "pan",
   minimap: "auto",
   virtualize: true,
-  leftDrag: "pan",
+  leftDrag: "select",
   editCaret: "select",
   mobileEnter: "newline",
   autoPair: false,
