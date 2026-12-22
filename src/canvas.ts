@@ -169,6 +169,7 @@ import {
 import { unwrapPunct, wrapPunct } from "./recite-punct";
 import { baseThemeOf, BRANCH_COLOR_COUNT, EdgeOptions, EdgeStyle, isThemeName, isUnderlineAt, resolveTheme, ThemeId, themeIds, themeLabel, themeShortLabel } from "./theme";
 import { Key, paletteText, t } from "./i18n";
+import { defaultNewNodeText } from "./new-node";
 import { alignedTiers, CANVAS_COLORS, canvasColor, darkVariant, tierOf } from "./custom-theme";
 import { clampCard, NOTE_CARD_MAX, type NoteCards, type NoteCardState } from "./state";
 import { TableEditor, type EditorHost } from "./table/editor/editor";
@@ -501,7 +502,7 @@ export interface CanvasOptions {
   virtualize?: () => boolean;
   /** 大图节点尺寸的本机缓存：take 在文件刚读入时交出存下来的（只交一次），changed 是量到了新尺寸、该存了 */
   sizeCache?: { take: () => Record<string, [number, number]> | null; changed: () => void };
-  /** 新建的节点自带名字「主题1」「主题2」…：不写字直接确认也留着（默认关：没写字的新节点不保留） */
+  /** 新建的节点自动填名字（主主题层「新主题」、更低层「新节点」）：不写字直接确认也留着 */
   newNodeName?: () => boolean;
   /** 和 Markdown 分屏联动的开关（工具栏按钮，同一篇的 Markdown 开着时才出现） */
   splitSync?: { on: () => boolean; toggle: () => void };
@@ -12126,6 +12127,7 @@ export class MindMapCanvas {
     if (this.editing) this.commitEdit();
     const created = addSibling(node, "", true);
     if (!created) return null;
+    if (this.opts.newNodeName?.() && !created.text) created.text = defaultNewNodeText(created.depth);
     this.select(created);
     this.render();
     return created;
@@ -12137,6 +12139,7 @@ export class MindMapCanvas {
     if (node.folded) node.folded = false;
     continueHierarchy(node);
     const created = addChild(node, this.doc.style, "");
+    if (this.opts.newNodeName?.() && !created.text) created.text = defaultNewNodeText(created.depth);
     this.select(created);
     this.render();
     return created;
@@ -12383,6 +12386,7 @@ export class MindMapCanvas {
     // 概要主题不在兄弟里，给它插父节点没有意义
     const made = insertParents([...this.selected].filter((n) => !isSummaryTopic(n)), this.doc.style);
     if (!made.length) return;
+    if (this.opts.newNodeName?.()) for (const n of made) if (!n.text) n.text = defaultNewNodeText(n.depth);
     // 时间轴（左右两侧）：新节点留在收进去的第一个原来那边
     for (const n of made) {
       const side = n.children[0] && this.sideOfKid(n.children[0]);
@@ -12393,7 +12397,7 @@ export class MindMapCanvas {
     this.setPrimary(made[0]);
     this.render();
     this.notify();
-    if (made.length === 1) this.startEdit(made[0]);
+    if (made.length === 1) this.startEdit(made[0], false, undefined, true);
     this.followSelection(made[0]);
   }
 
@@ -12431,7 +12435,7 @@ export class MindMapCanvas {
   /** 编辑节点文字时自动配对引号、括号（大纲面板的编辑框也用它） */
   readonly autoPairOn = (): boolean => !!this.opts.autoPair?.();
 
-  startEdit(node: MindNode, isNew = false, caret?: "start" | "end"): void {
+  startEdit(node: MindNode, isNew = false, caret?: "start" | "end", offerName = isNew): void {
     if (!this.opts.editable) return;
     if (this.editing === node) return;
     if (this.editing) this.commitEdit();
@@ -12442,15 +12446,15 @@ export class MindMapCanvas {
     this.select(node);
     this.editing = node;
     this.editingIsNew = isNew;
-    // 新建节点自带名字（设置打开时）：名字先写进节点，编辑时整个选中，打字就替换；不改直接确认、按 Esc 都留着
-    const named = isNew && !node.text && !!this.opts.newNodeName?.();
-    if (named) node.text = this.defaultNodeName(node);
+    // 新建节点预填名字（设置打开时）：主主题层「新主题」、更低层「新节点」，编辑时整个选中，打字就替换；不改直接确认、按 Esc 都留着
+    const offered = offerName && !!this.opts.newNodeName?.();
+    if (offered && !node.text) node.text = defaultNewNodeText(node.depth);
     this.positionNodebar();
     el.classList.add("is-editing");
     this.nodeEditor = new InlineEditor(label, {
       text: this.toEdit(node.text),
       // 默认全选，打字直接替换；设置里可以改成光标放在末尾接着写
-      selectAll: !caret && (named || !this.opts.caretAtEnd?.()),
+      selectAll: !caret && (offered || !this.opts.caretAtEnd?.()),
       autoPair: this.autoPairOn,
       multiline: true,
       // 键盘上的回车键写「换行」还是「完成」（不然安卓显示成「发送」，看着像会确认）
@@ -12518,19 +12522,6 @@ export class MindMapCanvas {
     if (this.el.ownerDocument.body.classList.contains("is-mobile")) {
       for (const ms of [350, 700]) window.setTimeout(() => this.editing === node && this.updateKeyboardEditing(), ms);
     }
-  }
-
-  /** 新节点的默认名字：主题1、主题2……，接着同级里已有的最大编号往下排 */
-  private defaultNodeName(node: MindNode): string {
-    const siblings = node.parent ? node.parent.children : [];
-    const re = new RegExp(`^${t("canvas.newTopicName", { n: "(\\d+)" })}$`);
-    let max = 0;
-    for (const s of siblings) {
-      if (s === node) continue;
-      const m = re.exec(s.text.trim());
-      if (m) max = Math.max(max, Number(m[1]));
-    }
-    return t("canvas.newTopicName", { n: max + 1 });
   }
 
   /** 交给行内编辑框：粘贴网页地址时抓标题 */

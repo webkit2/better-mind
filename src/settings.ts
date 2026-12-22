@@ -106,7 +106,7 @@ export interface MindMapSettings {
   crossHover: boolean;
   /** 触屏上的折叠按钮：一直显示（默认）/ 只在选中和已折叠时显示 */
   touchToggles: "always" | "selected";
-  /** 新建的节点自带名字「主题1」，不写字也留着（默认关） */
+  /** 新建的节点自动填名字（默认开）：主主题层「新主题」、更低层「新节点」，不写字也留着 */
   newNodeName: boolean;
   /** 编辑时开头打「1.」就给这组同级编号（默认开：关着时手打的「1.」写进文件是 `- 1. 文字`，Markdown 里显示不对） */
   numberByTyping: boolean;
@@ -452,7 +452,7 @@ export const DEFAULT_SETTINGS: MindMapSettings = {
   crossGuides: true,
   crossHover: true,
   touchToggles: "always",
-  newNodeName: false,
+  newNodeName: true,
   numberByTyping: true,
   strikeDoneTasks: false,
   textColors: DEFAULT_TEXT_COLORS,
@@ -741,7 +741,7 @@ export class MindMapSettingTab extends PluginSettingTab {
         toggle("widthHandleOnHover", t("settings.widthHandleOnHover.name"), t("settings.widthHandleOnHover.desc"), ["width", "宽度", "手柄"]),
         toggle("crossGuides", t("settings.crossGuides.name"), t("settings.crossGuides.desc"), ["summary", "概要", "跨分支", "虚线", "括号"]),
         toggle("crossHover", t("settings.crossHover.name"), t("settings.crossHover.desc"), ["summary", "概要", "跨分支", "悬停", "高亮", "括号"]),
-        toggle("newNodeName", t("settings.newNodeName.name"), t("settings.newNodeName.desc"), ["new node", "新建", "默认名字", "主题1"]),
+        toggle("newNodeName", t("settings.newNodeName.name"), t("settings.newNodeName.desc"), ["new node", "新建", "默认名字", "新主题", "新节点", "预填"]),
         toggle("numberByTyping", t("settings.autoNumber.name"), t("settings.autoNumber.desc"), ["number", "编号", "序号", "有序列表"]),
         toggle("strikeDoneTasks", t("settings.strikeDoneTasks.name"), t("settings.strikeDoneTasks.desc"), ["task", "任务", "删除线", "strikethrough"]),
         toggle("copyPlain", t("settings.copyPlain.name"), t("settings.copyPlain.desc"), ["clipboard", "剪贴板"]),
