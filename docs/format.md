@@ -257,7 +257,7 @@ The plugin folder is `<vault>/.obsidian/plugins/better-mindmap/` (or under your 
 
 - **Obsidian Reading view**: a note with headings and lists; markers are invisible. A map in a code block shows as plain code.
 - **GitHub, Typora and other Markdown editors**: the same outline. `%%…%%` isn't standard Markdown, so some editors show it as text.
-- **XMind**: Markdown exported from XMind uses the same heading levels and opens directly; such a note also imports into XMind (markers like colors and boundaries don't carry over). The plugin can also open `.xmind` files directly; that's XMind's own format and outside this page.
+- **XMind**: Markdown exported from XMind uses the same heading levels and opens directly; such a note also imports into XMind (markers like colors and boundaries don't carry over). The plugin can also open newer `.xmind` files (content.json) directly, edit them, and save the changes back into the same file; that's XMind's own format and outside this page.
 
 ## Full example
 

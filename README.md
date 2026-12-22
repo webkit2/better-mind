@@ -42,7 +42,7 @@ A `mindmap` code block in an ordinary note is a small map you can edit in place;
 
 ### And more
 
-- **XMind import**: Open `.xmind` files directly and convert them to Markdown notes in one click
+- **Edit XMind directly**: Open a `.xmind` (newer content.json format), edit it on the mind map canvas, and changes save back to the same file automatically; or convert it to a Markdown note in one click. When the file contains something the plugin doesn't support (video, audio, attachments, comments, markers…), it marks the reason and disables saving back to `.xmind`
 - **Export**: PNG, SVG, PDF, XMind files, or copy as an image
 - **Side by side**: Markdown and the map next to each other, with selection and cursor following each other
 - **Outline panel**: A tree list and all your notes beside the canvas, on either side, synced both ways
@@ -99,7 +99,7 @@ Every feature is described in detail below; open a category to read it.
    It's read-only by default. Click the pencil in the toolbar or double-click a node to start editing. Changes are written straight back into the code block, and undo and redo only apply within the block.
    When the block is too small to work in, click **Edit in a large window** next to the pencil to edit it in a box that fills the Obsidian window: full toolbar, the wheel pans directly, and changes are written back to the code block as you go. Close it (× in the top-right corner or click outside) to get back to the note.
    Choose the toolbar of embedded maps (code blocks and `![[note]]` embeds) under "Toolbar" in Settings → Toolbars and colors → Toolbar of embedded maps: Full (default, the same as an opened mind map) or Custom (pick the buttons; only the open / edit button by default, so tick **Edit in a large window** yourself); turn on **Auto-hide toolbar** below it to show the toolbar only while the mouse is over the map or while you edit it, in reading and editing view alike.
-4. Put an `.xmind` file in your vault and open it directly: it renders read-only, you can switch between sheets, and one click in the top-right corner does **Convert to Markdown note**.
+4. Put an `.xmind` file in your vault and open it directly: newer XMind files (content.json) can be edited on the mind map canvas and save back to the same `.xmind` automatically; notes, summaries, boundaries, callouts, relationships, floating topics, images and styles are kept. If the file has content the plugin doesn't support (video, audio, attachments, comments, markers…), the affected topics show a ⚠ icon, the top-right banner explains why, and saving back to `.xmind` is disabled — use **Convert to Markdown note** to edit it instead. Older XMind 8 files (content.xml) stay read-only.
    Both `content.json` (XMind Zen / 2020 and later) and `content.xml` (XMind 8) are supported. Boundaries, summaries (including topics hanging off a summary), callouts, relationships, floating topics on the central topic, images and hyperlinks come along (web links become Markdown links, attachments are saved into the vault, links to other topics become links within the note); comments aren't supported yet, and a note in the top-right corner says how many were left out.
 5. From the view menu (⋯ in the top-right corner) or the command palette: **Export as PNG**, **Export as SVG**, **Export as PDF**, **Export as XMind**, **Copy as image**.
    PNG is exported at 2× resolution, and Obsidian's bundled Inter font is embedded, so the export matches what you see on screen. A PDF puts the whole map on one page sized to the map, with text as vectors. Large tables in nodes are exported in full, not just the part visible in the node.
@@ -407,8 +407,9 @@ Rendering reuses DOM elements by node ID and only rebuilds elements whose conten
 | `src/codeblock.ts` | Locates and replaces the mindmap code block in the host note |
 | `src/export.ts` | SVG / PNG export with embedded fonts |
 | `src/xmind.ts` | .xmind reading (built-in zip and XML parsing) → Markdown |
-| `src/xmind-view.ts` | Read-only .xmind view and conversion |
+| `src/xmind-view.ts` | Editable / read-only .xmind view, autosave and conversion |
 | `src/xmind-export.ts` | Mind map → .xmind (data and built-in zip writer) |
+| `src/xmind-edit.ts` | Saving edits back into the original .xmind (keeps styles, other sheets…) |
 | `src/xmind-images.ts` | Reads and converts images for .xmind export |
 | `src/outline.ts` | Outline panel |
 | `src/note-picker.ts` | Picker modal for linking notes |

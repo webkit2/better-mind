@@ -395,6 +395,8 @@ export interface CanvasOptions {
   host?: CanvasHost;
   /** 树被编辑后调用（折叠、改文字、增删移节点、颜色、备注） */
   onChange?: (doc: MindDoc) => void;
+  /** 节点上有插件不支持的内容时返回原因；显示在节点上的警告图标和悬停说明里 */
+  nodeWarning?: (node: MindNode) => string | null;
   /** 中心主题不是来自一级标题时显示什么（笔记视图是文件名；代码块里是空串） */
   fallbackTitle?: () => string;
   onUndo?: () => void;
@@ -2537,8 +2539,9 @@ export class MindMapCanvas {
       const progText = prog ? progressLabel(prog, progMode) : "";
       const progBelow = !!prog && this.opts.taskProgressPos?.() === "below";
       const contentSig = [node.text, num ?? "", progText + (progBelow ? "\u0002" : ""), this.noteShown(node) ? "n" : "", tableSig, node.folded ? "f" : "", node.children.length, this.opts.theme, node.callout && this.calloutsHidden ? "c" : "", node.hidden ? "h" : "", node.imgSide ? "is" : ""].join("\u0001");
+      const warn = this.opts.nodeWarning?.(node) ?? "";
       const sig = [
-        contentSig,
+        contentSig + (warn ? `\u0001w:${warn}` : ""),
         node.color ?? "",
         node.width ?? "",
         node.textScale ?? "",
@@ -2551,10 +2554,10 @@ export class MindMapCanvas {
       ].join("\u0001");
       // 尺寸签名：内容加上会改变大小的外观（颜色、宽度、文字缩放、下划线、层级），选中、搜索、分支配色不改大小
       const sizeKey = [contentSig, node.color ?? "", node.width ?? "", node.textScale ?? "", underline ? "u" : (role ?? ""), Math.min(rel, 3), this.recite ? "r" : ""].join("\u0001");
-      return { rel, branch, role, underline, nt, num, prog, progText, progBelow, contentSig, sig, sizeKey };
+      return { rel, branch, role, underline, nt, num, prog, progText, progBelow, contentSig, sig, sizeKey, warn };
     };
     const build = (node: MindNode, d: ReturnType<typeof describe>) => {
-      const { branch, role, underline, nt, num, prog, progText, progBelow, contentSig, sig } = d;
+      const { branch, role, underline, nt, num, prog, progText, progBelow, contentSig, sig, warn } = d;
       const rel = d.rel;
       // 事件里用的节点按编号现查：重新解析后没变的节点沿用编号、DOM 留着，事件绑定时的 node 已经不在树里了
       const live = (): MindNode => this.nodeById.get(node.id) ?? node;
@@ -2742,6 +2745,14 @@ export class MindMapCanvas {
           else this.toggleNotePopover(live());
         });
         el.append(n);
+      }
+
+      if (!keepChildren && warn) {
+        const w = createSpan({ cls: "mm-warning-icon", text: "⚠" });
+        w.setAttr("aria-label", warn);
+        this.tip(w, warn);
+        w.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+        el.append(w);
       }
 
       // 标注隐藏时节点上留个小图标，点一下临时看这一条

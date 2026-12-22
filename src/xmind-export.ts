@@ -29,6 +29,14 @@ export interface XmindExportOptions {
   thumbWidth?: number;
   /** 图片宽度的上限（设置里的） */
   maxWidth?: number;
+  /** 编辑 .xmind：已有节点继续用原来的主题 id，新节点才随机生成 */
+  topicId?: (node: MindNode) => string | undefined;
+  /** 每个主题生成完后回调；编辑保存时用来合并原文件里的标题、样式、备注等 */
+  onTopic?: (node: MindNode, topic: Record<string, unknown>) => void;
+  /** 编辑 .xmind：文字没改过时直接给原文件的 title，不再按 Markdown 解析（避免把普通文字当成链接等） */
+  preserveTitle?: (node: MindNode) => string | undefined;
+  /** 编辑 .xmind：备注没改过时跳过备注整理，由 onTopic 把原 notes 原样放回 */
+  preserveNote?: (node: MindNode) => boolean;
 }
 
 /** 带不过去、或者换了样子的内容，按条数统计，导出完提示用户 */
@@ -297,7 +305,9 @@ export async function docToXmind(doc: MindDoc, opts: XmindExportOptions): Promis
         .catch(() => null)
         .then((f) => {
           if (!f || !(f.width > 0) || !(f.height > 0)) return null;
-          const path = `resources/${newXmindId()}.${f.ext}`;
+          // 按内容和图片链接命名：同一处图片反复保存不会在包里堆出一堆重复资源，不同位置的图片仍各存一份
+          const linkHash = crc32(new TextEncoder().encode(link));
+          const path = `resources/${crc32(f.data).toString(16).padStart(8, "0")}-${linkHash.toString(16).padStart(8, "0")}.${f.ext}`;
           resources.set(path, f.data);
           return { src: `xap:${path}`, width: f.width, height: f.height };
         });
@@ -336,13 +346,14 @@ export async function docToXmind(doc: MindDoc, opts: XmindExportOptions): Promis
 
   const roles = panelRoles(doc.root, opts.structure);
   const build = async (node: MindNode): Promise<Json> => {
-    const id = newXmindId();
+    const id = opts.topicId?.(node) ?? newXmindId();
     ids.set(node, id);
     const f = newFlat();
     const isRoot = !node.parent;
     const float = isFloatTopic(node);
     const num = numberLabel(node);
-    let title = titleText(node.text, f);
+    const keptTitle = opts.preserveTitle?.(node);
+    let title = keptTitle ?? titleText(node.text, f);
     const topic: Json = { id, class: "topic" };
 
     const extra: Json[] = [];
@@ -363,7 +374,7 @@ export async function docToXmind(doc: MindDoc, opts: XmindExportOptions): Promis
       title ||= t("xmind.export.tableTitle");
     }
     topic.title = num ? `${num} ${title}`.trim() : title;
-    if (node.note) {
+    if (node.note && !opts.preserveNote?.(node)) {
       const nf = newFlat();
       const plain = noteToPlain(node.note, nf);
       tally(nf);
@@ -440,6 +451,7 @@ export async function docToXmind(doc: MindDoc, opts: XmindExportOptions): Promis
     if (node.xsummary) lost.summaries++;
     if (float && node.summary) lost.summaries++;
     if (float && node.frame) frames.set(node.frame.id, [...(frames.get(node.frame.id) ?? []), node]);
+    opts.onTopic?.(node, topic);
     return topic;
   };
 

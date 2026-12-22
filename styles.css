@@ -743,6 +743,15 @@ body { --gg-mm-styles-loaded: 1; }
 .mm-note-icon:hover { opacity: 1; }
 .mm-note-icon.is-expanded { opacity: 0.9; }
 
+/* 含插件不支持内容的节点（只读的 .xmind 视图）：悬停看原因 */
+.mm-warning-icon {
+  font-size: 0.95em;
+  line-height: 1;
+  color: var(--text-error, #d33);
+  cursor: help;
+  opacity: 0.9;
+}
+
 /* 折叠按钮：挂在节点外侧，短线连到节点 */
 .mm-toggle {
   all: unset;
@@ -1397,6 +1406,7 @@ body.is-mobile .gg-mm-root .mm-popover, body.is-mobile .mm-popover.mm-popover { 
   background: var(--background-primary, #fff);
   border: 1px solid var(--background-modifier-border, #e3e3e3);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  white-space: pre-line;
 }
 .mm-sheets {
   position: absolute;

@@ -36,6 +36,47 @@ export interface XmindTopic {
   /** XMind 的结构（structureClass / structure-class），原样留着，转换时再对应到插件的结构 */
   structure?: string;
   children: XmindTopic[];
+  /** 原始 content.json 里的主题对象（只读视图不靠它，编辑保存时用来保留原来的样式、富文本标题等） */
+  raw?: Record<string, unknown>;
+  /** 插件显示不了 / 编辑保存时会丢的内容，按主题记下来，编辑时在节点上显示错误图标 */
+  issues?: XmindIssue[];
+}
+
+/** 插件不支持的内容类型（打开时提示、禁止保存回 .xmind） */
+export type XmindIssueKind =
+  | "comments"
+  | "labels"
+  | "markers"
+  | "extension"
+  | "audio"
+  | "video"
+  | "attachment"
+  | "nestedDetached"
+  | "missingImage"
+  | "brokenLink"
+  | "brokenRelationship"
+  | "unsupportedChildren"
+  | "unsupportedStructure"
+  | "legacyFormat";
+
+export interface XmindIssue {
+  kind: XmindIssueKind;
+  /** 有几个这样的内容 */
+  count?: number;
+  /** 扩展功能的 provider、不支持的结构名等细节 */
+  detail?: string;
+}
+
+interface IssueHolder {
+  issues?: XmindIssue[];
+}
+
+function addIssue(holder: IssueHolder, issue: XmindIssue): void {
+  const count = Math.max(1, issue.count ?? 1);
+  const list = (holder.issues ??= []);
+  const same = list.find((i) => i.kind === issue.kind && i.detail === issue.detail);
+  if (same) same.count = (same.count ?? 1) + count;
+  else list.push({ ...issue, count });
 }
 
 /**
@@ -111,6 +152,14 @@ export interface XmindSheet {
   images?: Map<string, Uint8Array>;
   /** 主题上的附件（超链接是 xap:attachments/…）：包内路径 → 文件内容 */
   files?: Map<string, Uint8Array>;
+  /** content.json 里的原始工作表对象（编辑保存时保留主题、样式等） */
+  rawSheet?: Record<string, unknown>;
+  /** 在原始 content.json 数组里的下标（过滤掉没有中心主题的 sheet 后仍能对上） */
+  rawIndex?: number;
+  /** json = XMind Zen / 2020+（可编辑保存）；xml = XMind 8（只读） */
+  format?: "json" | "xml";
+  /** 整张工作表上的不支持内容（关联线、旧格式等） */
+  issues?: XmindIssue[];
 }
 
 const noLoss = (): XmindLost => ({ detached: 0, relationships: 0, summaries: 0, comments: 0, images: 0, links: 0 });
@@ -213,9 +262,13 @@ export async function readZip(buf: ArrayBuffer): Promise<Map<string, Uint8Array>
 interface JsonTopic {
   id?: string;
   title?: string;
+  attributedTitle?: unknown;
+  titleUnedited?: boolean;
+  customWidth?: number;
   boundaries?: { id?: string; range?: string; title?: string }[];
   summaries?: { range?: string; topicId?: string }[];
   comments?: unknown[];
+  markers?: unknown[];
   notes?: { plain?: { content?: string } };
   image?: { src?: string; width?: number; height?: number; align?: string };
   children?: { attached?: JsonTopic[]; detached?: JsonTopic[]; summary?: JsonTopic[]; callout?: JsonTopic[] };
@@ -225,6 +278,7 @@ interface JsonTopic {
   style?: { properties?: Record<string, string> };
   labels?: string[];
   href?: string;
+  extensions?: { provider?: string; content?: unknown }[];
 }
 
 interface JsonSheet {
@@ -249,6 +303,25 @@ function calloutText(titles: (string | undefined)[]): string | undefined {
 /** 自由主题的位置；文件里没写就在中心主题右下方依次往下排 */
 function floatPos(x: number | undefined, y: number | undefined, i: number): { x: number; y: number } {
   return Number.isFinite(x) && Number.isFinite(y) ? { x: Math.round(x!), y: Math.round(y!) } : { x: 360, y: 160 + i * 80 };
+}
+
+/** 这些 XMind 扩展只是在记录结构 / 电子表格，没有额外的、插件显示不了的内容 */
+const BENIGN_EXTENSIONS = new Set(["org.xmind.ui.map.unbalanced", "org.xmind.ui.spreadsheet"]);
+const VIDEO_EXT = new Set(["mp4", "mov", "avi", "mkv", "webm", "wmv", "flv", "m4v", "3gp", "mpeg", "mpg"]);
+const AUDIO_EXT = new Set(["mp3", "wav", "m4a", "aac", "flac", "ogg", "oga", "wma", "m4b", "mid", "midi"]);
+
+function attachmentIssue(path: string): XmindIssue {
+  const ext = /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? "";
+  if (VIDEO_EXT.has(ext)) return { kind: "video" };
+  if (AUDIO_EXT.has(ext)) return { kind: "audio" };
+  return { kind: "attachment" };
+}
+
+function extensionIssue(provider: string): XmindIssue | null {
+  if (!provider || BENIGN_EXTENSIONS.has(provider)) return null;
+  if (/audio|录音|语音/i.test(provider)) return { kind: "audio", detail: provider };
+  if (/video|视频/i.test(provider)) return { kind: "video", detail: provider };
+  return { kind: "extension", detail: provider };
 }
 
 function fromJsonTopic(t: JsonTopic, lost: XmindLost = noLoss(), isRoot = false): XmindTopic {
@@ -278,7 +351,20 @@ function fromJsonTopic(t: JsonTopic, lost: XmindLost = noLoss(), isRoot = false)
       ...(t.children?.attached ?? []).map((c) => fromJsonTopic(c, lost)),
       ...(isRoot ? detached.map((d, i) => ({ ...fromJsonTopic(d, lost), float: floatPos(d.position?.x, d.position?.y, i) })) : []),
     ],
+    raw: t as unknown as Record<string, unknown>,
   };
+  if (!isRoot && detached.length) addIssue(topic, { kind: "nestedDetached", count: detached.length });
+  if (t.comments?.length) addIssue(topic, { kind: "comments", count: t.comments.length });
+  if (t.labels?.length) addIssue(topic, { kind: "labels", count: t.labels.length });
+  if (t.markers?.length) addIssue(topic, { kind: "markers", count: t.markers.length });
+  for (const ext of t.extensions ?? []) {
+    const issue = extensionIssue(typeof ext?.provider === "string" ? ext.provider : "");
+    if (issue) addIssue(topic, issue);
+  }
+  const knownGroups = new Set(["attached", "detached", "summary", "callout"]);
+  const unknownGroups = Object.keys(t.children ?? {}).filter((k) => !knownGroups.has(k));
+  if (unknownGroups.length) addIssue(topic, { kind: "unsupportedChildren", detail: unknownGroups.join(", ") });
+  if (t.structureClass && !XMIND_STRUCTURES[t.structureClass]) addIssue(topic, { kind: "unsupportedStructure", detail: t.structureClass });
   for (const b of t.boundaries ?? []) applyBoundary(topic, b.range, b.title ?? "", b.id);
   for (const s of t.summaries ?? []) {
     const st = t.children?.summary?.find((x) => x.id === s.topicId);
@@ -293,6 +379,7 @@ function withRelationships(sheet: XmindSheet, rels: XmindRelationship[]): XmindS
   collectIds(sheet.root, ids);
   const ok = rels.filter((r) => r.from && r.to && r.from !== r.to && ids.has(r.from) && ids.has(r.to));
   sheet.lost.relationships += rels.length - ok.length;
+  if (rels.length > ok.length) addIssue(sheet, { kind: "brokenRelationship", count: rels.length - ok.length });
   if (ok.length) sheet.relationships = ok;
   return sheet;
 }
@@ -305,7 +392,11 @@ function parseContentJson(text: string): XmindSheet[] {
       const lost = noLoss();
       const relationships = (s.relationships ?? []).map((r) => ({ from: r.end1Id ?? "", to: r.end2Id ?? "", title: cleanTitle(r.title) }));
       const root = fromJsonTopic(s.rootTopic!, lost, true);
-      return withRelationships({ title: cleanTitle(s.title) || t("xmind.sheet", { n: i + 1 }), root, lost }, relationships);
+      const sheet = withRelationships({ title: cleanTitle(s.title) || t("xmind.sheet", { n: i + 1 }), root, lost }, relationships);
+      sheet.rawSheet = s as unknown as Record<string, unknown>;
+      sheet.rawIndex = i;
+      sheet.format = "json";
+      return sheet;
     });
 }
 
@@ -468,7 +559,9 @@ function parseContentXml(text: string): XmindSheet[] {
         .flatMap((r) => childrenByName(r, "relationship"))
         .map((r) => ({ from: r.attrs["end1"] ?? "", to: r.attrs["end2"] ?? "", title: cleanTitle(childrenByName(r, "title")[0]?.text ?? "") }));
       const root = fromXmlTopic(topic, lost, true);
-      return withRelationships({ title: cleanTitle(childrenByName(s, "title")[0]?.text ?? "") || t("xmind.sheet", { n: i + 1 }), root, lost }, relationships);
+      const sheet = withRelationships({ title: cleanTitle(childrenByName(s, "title")[0]?.text ?? "") || t("xmind.sheet", { n: i + 1 }), root, lost }, relationships);
+      sheet.format = "xml";
+      return sheet;
     })
     .filter((s): s is XmindSheet => !!s);
 }
@@ -491,7 +584,9 @@ export async function parseXmind(buf: ArrayBuffer): Promise<XmindSheet[]> {
     for (const sheet of sheets) {
       const ids = new Set<string>();
       collectIds(sheet.root, ids);
-      sheet.lost.comments += targets.filter((id) => ids.has(id)).length;
+      const n = targets.filter((id) => ids.has(id)).length;
+      sheet.lost.comments += n;
+      if (n) addIssue(sheet, { kind: "comments", count: n });
     }
   }
   return sheets;
@@ -504,10 +599,12 @@ function attachImages(sheet: XmindSheet, topic: XmindTopic, entries: Map<string,
     if (data) (sheet.images ??= new Map()).set(topic.image.src, data);
     else {
       sheet.lost.images += 1;
+      addIssue(topic, { kind: "missingImage" });
       topic.image = undefined;
     }
   }
   for (const c of topic.children) attachImages(sheet, c, entries);
+  if (topic.summary?.topic) attachImages(sheet, topic.summary.topic, entries);
 }
 
 /** 这张图里所有主题（含概要主题） */
@@ -539,9 +636,13 @@ function attachFiles(sheet: XmindSheet, entries: Map<string, Uint8Array>): void 
     const path = packagePath(t.href);
     if (path) {
       const data = entries.get(path);
-      if (data) (sheet.files ??= new Map()).set(path, data);
+      if (data) {
+        (sheet.files ??= new Map()).set(path, data);
+        addIssue(t, attachmentIssue(path));
+      }
       else {
         sheet.lost.links += 1;
+        addIssue(t, { kind: "brokenLink" });
         t.href = undefined;
       }
       return;
@@ -551,6 +652,7 @@ function attachFiles(sheet: XmindSheet, entries: Map<string, Uint8Array>): void 
     const to = id === null ? undefined : byId.get(id);
     if (!to || to === t || unlinkable.has(to)) {
       sheet.lost.links += 1;
+      addIssue(t, { kind: "brokenLink" });
       t.href = undefined;
     }
   });
@@ -665,6 +767,7 @@ export function xmindSheetToDoc(
   style: Partial<DocStyle> = {},
   imageLink?: (src: string) => string | null,
   fileLink?: (src: string) => string | null,
+  onNode?: (node: MindNode, topic: XmindTopic) => void,
 ): MindDoc {
   const st: DocStyle = { ...DEFAULT_STYLE, ...style };
   const maxHeading = Math.min(headingMax(), Math.max(1, st.maxHeadingLevel));
@@ -724,6 +827,7 @@ export function xmindSheetToDoc(
     const kidsInner = mine ?? (axis ? below(inner) : ctx);
     const kidsAxis = !!mine && axisOf(mine);
     node.children = t.children.map((c) => build(c, node, depth + 1, kidsInner, kidsAxis));
+    onNode?.(node, t);
     return node;
   };
   const root = build(sheet.root, null, 0);
@@ -756,6 +860,20 @@ export function xmindSheetToDoc(
   // XMind 里设了整张图的结构：记进 frontmatter（和在结构菜单里选的一样）
   const fm = rootStructure ? `---\nmindmap: true\nmindmap-structure: ${rootStructure}\n---` : "---\nmindmap: true\n---";
   return { root, frontmatter: fm, preamble: "", rootFromHeading: true, style: st };
+}
+
+/** 把一条不支持内容翻译成给用户看的说明 */
+export function describeIssue(issue: XmindIssue): string {
+  return t(`xmind.issue.${issue.kind}`, { n: issue.count ?? 1, detail: issue.detail ?? "" });
+}
+
+/** 这张工作表上所有不支持内容（工作表级 + 每个主题级）；没有就是空数组 */
+export function sheetIssues(sheet: XmindSheet): XmindIssue[] {
+  const all: XmindIssue[] = [...(sheet.issues ?? [])];
+  eachTopic(sheet.root, (t) => {
+    if (t.issues?.length) all.push(...t.issues);
+  });
+  return all;
 }
 
 export function xmindSheetToMarkdown(
