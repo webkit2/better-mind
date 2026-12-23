@@ -4,6 +4,21 @@ better-mind 每个版本的主要变化都记在这里。格式参照 [Keep a Ch
 
 ## [Unreleased]
 
+## [1.52.1] - 2026-12-22
+
+### 修复
+- 修复了在节点内置表格里按方向键切格时，脑图根容器可能跟着滚偏，导致主工具栏拖不到最底端、停在上方蓝线位置的问题。现在焦点格超出可见区域时，画布会自动平移跟随，并避开工具栏、状态栏和键盘。
+- 修复了背诵模式「只留标点」下，同一段横线里混有彩色文字或其他行内格式时，需要分多次点击才能全部显示的问题。现在点击横线任意位置即可一次性将整段全部揭开或盖回。
+
+## [1.52.0] - 2026-12-22
+
+### 改进
+- 在脑图的内置表格里手动调小行高时，单元格里的图片会等比缩小，保持完整显示。原有列宽、图片链接和嵌入宽度设置都不变。
+
+### 修复
+- 修复了背诵模式下横线两端或不同格式文字交界处可能出现细竖线的问题。开启「只留标点」或遮住高亮、加粗文字时都可能遇到这个问题。
+- 修复了在 Obsidian 运行期间更新或重载插件后，笔记被外部程序清空时可能不弹出恢复提示的问题。
+
 ## [1.51.0] - 2026-12-21
 
 ### 新增
@@ -2036,7 +2051,9 @@ better-mind 每个版本的主要变化都记在这里。格式参照 [Keep a Ch
 - 导出 PNG / SVG，公式和图片一起嵌入。
 - 工具栏位置可选；文件列表图标和图标选择器；文件夹右键和 Notebook Navigator 里可以新建思维导图。
 
-[Unreleased]: https://github.com/webkit2/better-mind/compare/1.51.0...HEAD
+[Unreleased]: https://github.com/webkit2/better-mind/compare/1.52.1...HEAD
+[1.52.1]: https://github.com/webkit2/better-mind/compare/1.52.0...1.52.1
+[1.52.0]: https://github.com/webkit2/better-mind/compare/1.51.0...1.52.0
 [1.51.0]: https://github.com/webkit2/better-mind/compare/1.50.1...1.51.0
 [1.50.1]: https://github.com/webkit2/better-mind/compare/1.50.0...1.50.1
 [1.50.0]: https://github.com/webkit2/better-mind/compare/1.49.0...1.50.0

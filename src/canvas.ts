@@ -7,6 +7,7 @@ import { imagePosOf, layoutImageSide, withImagePos, type ImagePos } from "./img-
 import { boxGap, dragEdgePath, dropLink, nearReach } from "./drop-near";
 import { childSide, dropSlot, nodeZone, slotGaps } from "./drop-slot";
 import { anchorMap, crossCovered, crossProblem, ownerStructure, type PlacedCross } from "./cross-summary";
+import { tablePan } from "./table-pan";
 import { BAR_MARGIN, dragBar, fromFraction, inBarZone, nearestEdge, toFraction } from "./bar-drag";
 import { SETTLE_STEP, settleWatch } from "./settle";
 import { type HeadingCandidate, linkInput, rankHeadings, rankLinkTargets } from "./link-rank";
@@ -166,7 +167,7 @@ import {
   isReciteBold,
   setReciteBold,
 } from "./inline";
-import { unwrapPunct, wrapPunct } from "./recite-punct";
+import { togglePunct, unwrapPunct, wrapPunct } from "./recite-punct";
 import { baseThemeOf, BRANCH_COLOR_COUNT, EdgeOptions, EdgeStyle, isThemeName, isUnderlineAt, resolveTheme, ThemeId, themeIds, themeLabel, themeShortLabel } from "./theme";
 import { Key, paletteText, t } from "./i18n";
 import { defaultNewNodeText } from "./new-node";
@@ -1357,6 +1358,8 @@ export class MindMapCanvas {
     this.buildToolbar();
     this.setToolbarHidden(!!opts.toolbarHidden?.());
     this.bindEvents();
+    // 旧 WebView 不支持 overflow: clip；只复位根容器，不干涉备注和表格内部滚动。
+    this.on(this.el, "scroll", () => this.resetRootScroll());
     this.on(this.el, "pointermove", (ev) => this.onBarPointer(ev), { capture: true });
     this.on(this.el, "pointerleave", () => {
       if (this.barPeek && !this.barKept && this.isToolbarAuto()) this.scheduleBar("hide");
@@ -7981,6 +7984,7 @@ export class MindMapCanvas {
         return;
       }
     }
+    if (this.punctActive() && togglePunct(target, clozeSelector())) return;
     // 节点文字里的、展开的备注卡片和查看备注窗口里的 ==高亮==（开了「加粗也遮」再加上加粗）：点一下揭开，再点盖回
     const scopes = [".mm-label", ".mm-note-card-body", ".mm-popover.is-view .mm-popover-body"];
     const mark = target.closest<HTMLElement>(scopes.flatMap((sc) => clozeSelector().split(", ").map((x) => `${sc} ${x}`)).join(", "));
@@ -7988,12 +7992,6 @@ export class MindMapCanvas {
       const open = mark.classList.toggle("is-revealed");
       // 只留标点时高亮、加粗里面也拆成了一段段，跟着整个揭开 / 盖回
       for (const pb of mark.querySelectorAll(".mm-pb")) pb.classList.toggle("is-revealed", open);
-      return;
-    }
-    // 只留标点：点一段揭开一段，再点盖回
-    const pb = target.closest<HTMLElement>(".mm-label .mm-pb");
-    if (pb && this.punctActive()) {
-      pb.classList.toggle("is-revealed");
       return;
     }
     const answerEl = target.closest<HTMLElement>(".gg-mm-node.is-answer, .gg-mm-node.is-answer-covered");
@@ -15596,6 +15594,29 @@ export class MindMapCanvas {
     return noteCardParts(note, mode).join("\n\n<!-- -->\n\n");
   }
 
+  private resetRootScroll(): void {
+    if (this.el.scrollTop || this.el.scrollLeft) {
+      this.el.scrollTop = 0;
+      this.el.scrollLeft = 0;
+    }
+  }
+
+  /** 表格已滚过宽表、让开冻结列。扩选时 is-selected 仍是移动端点。 */
+  private revealTableCell(wrap: HTMLElement): void {
+    const cell = wrap.querySelector<HTMLElement>(".ggt-cell.is-selected");
+    if (!cell?.getClientRects().length) return;
+    // 旧内核的 scrollIntoView 已改变坐标，scroll 事件却还没派发。
+    this.resetRootScroll();
+    const inset = parseFloat(this.el.style.getPropertyValue("--mm-bottom-inset")) || 0;
+    const rect = !this.isToolbarHidden() && this.toolbar?.getBoundingClientRect();
+    const bar = rect && rect.width && rect.height ? { edge: this.toolbarPos, rect } : undefined;
+    const { dx, dy } = tablePan(cell.getBoundingClientRect(), this.el.getBoundingClientRect(), inset, this.keyboardTop(), bar);
+    if (!dx && !dy) return;
+    this.tx += dx;
+    this.ty += dy;
+    this.applyTransform(); // 同时调用 positionNodebar
+  }
+
   /** 在节点里（标题下面）挂一张表格编辑器 */
   private mountTable(first: MindNode, el: HTMLElement, table: Table): void {
     // 节点沿用编号重新解析后对象会换：事件里按编号取当前的
@@ -15635,6 +15656,7 @@ export class MindMapCanvas {
     });
     const host = this.opts.host;
     const tableHost: EditorHost = {
+      onFocus: () => this.revealTableCell(wrap),
       renderMarkdown: host?.renderNote ? (cell, md) => host.renderNote!(cell, md) : undefined,
       setIcon: host?.setIcon,
       onChange: (next) => this.onTableEdit(live(), next),

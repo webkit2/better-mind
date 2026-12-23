@@ -18,7 +18,7 @@ The original copyright notice and MIT license are preserved in full, and this pr
 
 ## My changes
 
-This branch is currently based on version 1.51.0 of the original project. The main changes are as follows.
+This branch is currently based on version 1.52.1 of the original project. The main changes are as follows.
 
 ### 1. Edit XMind files directly
 
